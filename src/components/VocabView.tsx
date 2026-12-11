@@ -15,6 +15,7 @@ import type {
   VocabCategory,
   VocabItem,
 } from '../types/learning';
+import { SenaMascot } from './SenaMascot';
 import { SpeakButton } from './SpeakButton';
 
 interface VocabViewProps {
@@ -248,13 +249,16 @@ export function VocabView({
         </p>
 
         {filteredVocab.length === 0 ? (
-          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-6 text-center space-y-2">
-            <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
-              Kosakata tidak ditemukan
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Ubah filter atau tekan tombol &ldquo;+&rdquo; di kanan atas untuk menambah kosakata pribadi.
-            </p>
+          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-6 text-center space-y-3">
+            <SenaMascot pose="bingung" size="md" className="mx-auto" />
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                Kosakata tidak ditemukan
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Ubah filter atau tekan tombol &ldquo;+&rdquo; di kanan atas untuk menambah kosakata pribadi.
+              </p>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

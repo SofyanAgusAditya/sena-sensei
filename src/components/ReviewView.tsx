@@ -8,7 +8,6 @@ import {
   Lightbulb,
   PauseCircle,
   RotateCcw,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import {
@@ -31,6 +30,7 @@ import type {
 } from '../types/learning';
 import { triggerHaptic } from '../utils/haptic';
 import { getNewCardsIntroducedToday } from '../utils/storage';
+import { SenaMascot } from './SenaMascot';
 import { SpeakButton } from './SpeakButton';
 
 interface ReviewViewProps {
@@ -549,9 +549,11 @@ export function ReviewView({
         {/* Empty State when 0 due items */}
         {isQueueEmptyInitially && (
           <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-[22px] p-6 text-center space-y-4 shadow-sm">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6] flex items-center justify-center">
-              <Sparkles className="w-7 h-7" />
-            </div>
+            <SenaMascot
+              pose={isLeechMode ? 'kagum' : 'tersipu'}
+              size="md"
+              className="mx-auto"
+            />
             <div className="space-y-1.5">
               <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
                 {isLeechMode
@@ -604,9 +606,7 @@ export function ReviewView({
         {/* Session Finished */}
         {isFinished && (
           <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-[22px] p-6 text-center space-y-4 shadow-sm">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-linear-to-br from-[#00BFA6] to-[#00897B] text-white flex items-center justify-center shadow-xs">
-              <Sparkles className="w-7 h-7" />
-            </div>
+            <SenaMascot pose="semangat" size="lg" className="mx-auto" />
             <div className="space-y-1">
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
                 Otsukaresama! (お疲れ様)

@@ -14,6 +14,7 @@ import type {
   MinnaLevel,
   UserProgress,
 } from '../types/learning';
+import { SenaMascot } from './SenaMascot';
 import { SpeakButton } from './SpeakButton';
 
 interface BunpoViewProps {
@@ -261,13 +262,16 @@ export function BunpoView({
         </p>
 
         {filteredBunpo.length === 0 ? (
-          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-6 text-center space-y-2">
-            <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
-              Belum ada pola bunpou di filter ini
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Tekan tombol &ldquo;+&rdquo; di kanan atas untuk menambahkan catatan pola kalimat pribadi.
-            </p>
+          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-6 text-center space-y-3">
+            <SenaMascot pose="bingung" size="md" className="mx-auto" />
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                Belum ada pola bunpou di filter ini
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Tekan tombol &ldquo;+&rdquo; di kanan atas untuk menambahkan catatan pola kalimat pribadi.
+              </p>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">

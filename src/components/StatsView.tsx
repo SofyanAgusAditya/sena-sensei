@@ -11,7 +11,6 @@ import {
   PauseCircle,
   PlayCircle,
   RotateCcw,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import {
@@ -37,6 +36,7 @@ import {
   getDaysBetweenDates,
   getLocalDateString,
 } from '../utils/storage';
+import { SenaMascot } from './SenaMascot';
 
 interface StatsViewProps {
   progress: UserProgress;
@@ -807,19 +807,24 @@ export function StatsView({
         {/* 6. Daftar Kartu Bandel (Leech) */}
         <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3.5 shadow-2xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <div className="flex items-center gap-2 flex-wrap">
-                <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
-                <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                  Kartu Bandel (Leech)
-                </h2>
-                <span className="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold">
-                  {leechEntries.length} kartu
-                </span>
+            <div className="flex items-center gap-3 min-w-0">
+              {leechEntries.length > 0 && <SenaMascot pose="marah" size="sm" />}
+              <div className="space-y-0.5 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  {leechEntries.length === 0 && (
+                    <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
+                  )}
+                  <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                    Kartu Bandel (Leech)
+                  </h2>
+                  <span className="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold">
+                    {leechEntries.length} kartu
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Kartu dengan salah ≥ 4 kali yang butuh perhatian &amp; bantuan ekstra.
+                </p>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Kartu dengan salah ≥ 4 kali yang butuh perhatian &amp; bantuan ekstra.
-              </p>
             </div>
 
             <button
@@ -835,7 +840,7 @@ export function StatsView({
 
           {leechEntries.length === 0 ? (
             <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 p-4 flex items-center gap-3 text-emerald-800 dark:text-emerald-200">
-              <Sparkles className="w-5 h-5 shrink-0" />
+              <SenaMascot pose="kagum" size="sm" />
               <p className="text-xs font-semibold">
                 Hebat! Tidak ada kartu bandel saat ini. Terus jaga konsistensi reviewmu!
               </p>

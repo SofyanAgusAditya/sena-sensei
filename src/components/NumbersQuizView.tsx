@@ -7,7 +7,6 @@ import {
   Lightbulb,
   RotateCcw,
   Sparkles,
-  Trophy,
   Volume2,
   X,
   XCircle,
@@ -35,6 +34,7 @@ import {
   stopSpeech,
   subscribeJapaneseVoices,
 } from '../utils/speech';
+import { SenaMascot, getQuizScoreMascot } from './SenaMascot';
 import { SpeakButton } from './SpeakButton';
 
 interface NumbersQuizViewProps {
@@ -652,6 +652,7 @@ export function NumbersQuizView({
   const accuracy =
     totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
   const wrongRecords = records.filter((r) => !r.isCorrect);
+  const scoreMascot = getQuizScoreMascot(accuracy);
 
   const handleRetryWrong = () => {
     const rebuilt = wrongRecords.map((rec) =>
@@ -663,9 +664,7 @@ export function NumbersQuizView({
   return (
     <div className="max-w-2xl mx-auto space-y-5">
       <section className="rounded-[22px] bg-linear-to-br from-[#00BFA6] to-[#00897B] p-5 text-white text-center space-y-3 shadow-md">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-white/20 flex items-center justify-center">
-          <Trophy className="w-7 h-7 text-amber-300" />
-        </div>
+        <SenaMascot pose={scoreMascot.pose} size="lg" className="mx-auto" />
         <div>
           <p className="text-xs font-semibold text-teal-50 uppercase tracking-wider">
             Ringkasan Angka &amp; Waktu
@@ -673,6 +672,9 @@ export function NumbersQuizView({
           <h1 className="text-2xl font-extrabold mt-0.5">
             {correctCount}/{totalCount} Benar ({accuracy}%)
           </h1>
+          <p className="text-xs text-teal-50/95 mt-1 leading-relaxed">
+            {scoreMascot.message}
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-2.5 pt-1">
           <div className="rounded-xl bg-black/15 p-3">

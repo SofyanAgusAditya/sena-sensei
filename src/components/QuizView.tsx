@@ -16,7 +16,6 @@ import {
   RotateCcw,
   SlidersHorizontal,
   Sparkles,
-  Trophy,
   Volume2,
   X,
   XCircle,
@@ -76,6 +75,7 @@ import {
 import { getNewCardsIntroducedToday } from '../utils/storage';
 import { ConjugationQuizView } from './ConjugationQuizView';
 import { NumbersQuizView } from './NumbersQuizView';
+import { SenaMascot, getQuizScoreMascot } from './SenaMascot';
 import { SpeakButton } from './SpeakButton';
 
 interface QuizViewProps {
@@ -890,19 +890,31 @@ export function QuizView({
         )}
 
         {!isSentenceMode && sourceMode === 'wrong' ? (
-          <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-2 shadow-2xs">
-            <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400">
-              <AlertCircle className="w-4 h-4" />
-              <h2 className="text-sm font-bold">Mode Materi Sering Salah</h2>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              {wrongCount > 0
-                ? isVocabTypingMode
+          wrongCount > 0 ? (
+            <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-2 shadow-2xs">
+              <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400">
+                <AlertCircle className="w-4 h-4" />
+                <h2 className="text-sm font-bold">Mode Materi Sering Salah</h2>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                {isVocabTypingMode
                   ? `Tersedia ${wrongCount} kosakata yang pernah salah di Quiz atau ditandai "Lupa" pada Flashcard SRS. Ketik jawaban benar untuk menguranginya dari daftar ini.`
-                  : `Tersedia ${wrongCount} materi yang pernah salah di Quiz atau ditandai "Lupa" pada Flashcard SRS. Jawab benar untuk menguranginya dari daftar ini.`
-                : 'Belum ada materi yang tercatat salah. Coba kerjakan Quiz biasa atau Review SRS terlebih dahulu!'}
-            </p>
-          </section>
+                  : `Tersedia ${wrongCount} materi yang pernah salah di Quiz atau ditandai "Lupa" pada Flashcard SRS. Jawab benar untuk menguranginya dari daftar ini.`}
+              </p>
+            </section>
+          ) : (
+            <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-6 text-center space-y-3 shadow-2xs">
+              <SenaMascot pose="tersipu" size="md" className="mx-auto" />
+              <div className="space-y-1">
+                <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+                  Belum ada materi yang sering salah!
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Belum ada materi yang tercatat salah. Coba kerjakan Quiz biasa atau Review SRS terlebih dahulu!
+                </p>
+              </div>
+            </section>
+          )
         ) : (
           <>
             {/* Multi-Select Chapters */}
@@ -1892,6 +1904,7 @@ export function QuizView({
   const accuracy =
     totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
   const wrongRecords = records.filter((r) => !r.isCorrect);
+  const scoreMascot = getQuizScoreMascot(accuracy);
 
   const handleRetryWrongOnly = () => {
     const retryQuestions: ActiveQuizQuestion[] = [];
@@ -1938,9 +1951,7 @@ export function QuizView({
   return (
     <div className="max-w-2xl mx-auto space-y-5">
       <section className="rounded-[22px] bg-linear-to-br from-[#00BFA6] to-[#00897B] p-5 text-white text-center space-y-3 shadow-md">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-white/20 flex items-center justify-center">
-          <Trophy className="w-7 h-7 text-amber-300" />
-        </div>
+        <SenaMascot pose={scoreMascot.pose} size="lg" className="mx-auto" />
         <div>
           <p className="text-xs font-semibold text-teal-50 uppercase tracking-wider">
             Ringkasan Hasil Quiz
@@ -1948,6 +1959,9 @@ export function QuizView({
           <h1 className="text-2xl font-extrabold mt-0.5">
             {correctCount}/{totalCount} Benar ({accuracy}%)
           </h1>
+          <p className="text-xs text-teal-50/95 mt-1 leading-relaxed">
+            {scoreMascot.message}
+          </p>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 pt-1">

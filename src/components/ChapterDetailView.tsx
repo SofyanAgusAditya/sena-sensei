@@ -24,6 +24,7 @@ import {
   resolveShuffledOptions,
 } from '../utils/shuffleOptions';
 import { resolveSpeechText } from '../utils/speech';
+import { SenaMascot } from './SenaMascot';
 import { SpeakButton } from './SpeakButton';
 
 interface ChapterDetailViewProps {
@@ -274,9 +275,12 @@ export function ChapterDetailView({
                   {mainVocab.map(renderVocabCard)}
                 </div>
               ) : (
-                <p className="text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-3.5">
-                  Belum ada kosakata utama di bab ini.
-                </p>
+                <div className="bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-5 text-center space-y-3">
+                  <SenaMascot pose="bingung" size="md" className="mx-auto" />
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    Belum ada kosakata utama di bab ini.
+                  </p>
+                </div>
               )}
             </section>
 
@@ -303,8 +307,11 @@ export function ChapterDetailView({
         {activeSubTab === 'bunpo' && (
           <div className="space-y-3.5">
             {chapterBunpo.length === 0 ? (
-              <div className="bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-4 text-xs text-slate-500 dark:text-slate-400">
-                Belum ada catatan bunpou untuk bab ini.
+              <div className="bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-5 text-center space-y-3">
+                <SenaMascot pose="bingung" size="md" className="mx-auto" />
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Belum ada catatan bunpou untuk bab ini.
+                </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
@@ -370,16 +377,16 @@ export function ChapterDetailView({
         {activeSubTab === 'kanji' && (
           <div className="space-y-3">
             {chapterKanji.length === 0 ? (
-              <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-5 text-center space-y-2 shadow-2xs">
-                <div className="font-jp w-12 h-12 mx-auto rounded-2xl bg-[#FCE7F3] dark:bg-rose-950/60 text-[#E11D48] dark:text-rose-300 text-2xl font-bold flex items-center justify-center border border-rose-200/70 dark:border-rose-800/60">
-                  字
+              <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-5 text-center space-y-3 shadow-2xs">
+                <SenaMascot pose="bingung" size="md" className="mx-auto" />
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                    Belum ada kanji khusus untuk Bab {chapter}
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-md mx-auto">
+                    Kosakata utama bab ini tidak memakai kanji baru dari daftar JLPT N5–N3. Kamu tetap dapat mempelajari seluruh {dataPool.kanji.length} kanji lewat menu Kanji di halaman Home.
+                  </p>
                 </div>
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                  Belum ada kanji khusus untuk Bab {chapter}
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-md mx-auto">
-                  Kosakata utama bab ini tidak memakai kanji baru dari daftar JLPT N5–N3. Kamu tetap dapat mempelajari seluruh {dataPool.kanji.length} kanji lewat menu Kanji di halaman Home.
-                </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
@@ -482,8 +489,11 @@ export function ChapterDetailView({
               </div>
 
               {chapterDokkai.length === 0 && (
-                <div className="bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-3.5 text-xs text-slate-500 dark:text-slate-400">
-                  Belum ada bacaan dokkai untuk bab ini.
+                <div className="bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-5 text-center space-y-3">
+                  <SenaMascot pose="bingung" size="md" className="mx-auto" />
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    Belum ada bacaan dokkai untuk bab ini.
+                  </p>
                 </div>
               )}
               {chapterDokkai.map((doc) => {
@@ -655,8 +665,11 @@ export function ChapterDetailView({
               </div>
 
               {chapterChoukai.length === 0 && (
-                <div className="bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-3.5 text-xs text-slate-500 dark:text-slate-400">
-                  Belum ada latihan choukai untuk bab ini.
+                <div className="bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-5 text-center space-y-3">
+                  <SenaMascot pose="bingung" size="md" className="mx-auto" />
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    Belum ada latihan choukai untuk bab ini.
+                  </p>
                 </div>
               )}
               {chapterChoukai.map((item) => {

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { makeSrsKey } from '../services/srsService';
 import type { KanjiItem, KanjiLevel, SrsStoreMap } from '../types/learning';
+import { SenaMascot } from './SenaMascot';
 import { SpeakButton } from './SpeakButton';
 
 interface KanjiViewProps {
@@ -716,13 +717,16 @@ export function KanjiView({
             )}
           </div>
         ) : (
-          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-6 text-center space-y-1.5">
-            <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
-              Kanji tidak ditemukan
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Coba kata kunci lain atau pilih filter level &ldquo;Semua&rdquo;.
-            </p>
+          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-6 text-center space-y-3">
+            <SenaMascot pose="bingung" size="md" className="mx-auto" />
+            <div className="space-y-1">
+              <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                Kanji tidak ditemukan
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Coba kata kunci lain atau pilih filter level &ldquo;Semua&rdquo;.
+              </p>
+            </div>
           </div>
         )}
       </div>

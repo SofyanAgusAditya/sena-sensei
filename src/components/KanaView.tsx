@@ -10,7 +10,6 @@ import {
   Search,
   Sparkles,
   Trash2,
-  Trophy,
   Volume2,
   X,
   XCircle,
@@ -47,6 +46,7 @@ import {
   stopSpeech,
   subscribeJapaneseVoices,
 } from '../utils/speech';
+import { SenaMascot, getQuizScoreMascot } from './SenaMascot';
 import { SpeakButton } from './SpeakButton';
 
 interface KanaViewProps {
@@ -819,6 +819,7 @@ export function KanaView({
     const accuracy =
       totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
     const sessionMistakes = quizRecords.filter((r) => !r.isCorrect);
+    const scoreMascot = getQuizScoreMascot(accuracy);
 
     const handleRetrySessionMistakes = () => {
       const rebuilt = sessionMistakes
@@ -830,15 +831,16 @@ export function KanaView({
     return (
       <div className="max-w-2xl mx-auto space-y-5">
         <section className="rounded-[22px] bg-linear-to-br from-[#00BFA6] to-[#00897B] p-5 text-white text-center space-y-2.5 shadow-md">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-white/20 flex items-center justify-center">
-            <Trophy className="w-7 h-7 text-amber-300" />
-          </div>
+          <SenaMascot pose={scoreMascot.pose} size="lg" className="mx-auto" />
           <p className="text-xs font-semibold text-teal-50 uppercase tracking-wider">
             Skor Latihan Kana
           </p>
           <h1 className="text-2xl font-extrabold">
             {correctCount}/{totalCount} Benar ({accuracy}%)
           </h1>
+          <p className="text-xs font-semibold text-white/95 leading-relaxed">
+            {scoreMascot.message}
+          </p>
           <p className="text-xs text-teal-50">
             Statistik per huruf tersimpan otomatis dan ikut dihitung ke streak harian.
           </p>
@@ -1026,13 +1028,16 @@ export function KanaView({
           </p>
 
           {totalMatches === 0 && (
-            <div className="bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-6 text-center space-y-1">
-              <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
-                Tidak ada hasil ditemukan
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Coba kata kunci lain seperti &ldquo;dokter&rdquo;, &ldquo;本&rdquo;, &ldquo;わたし&rdquo;, atau &ldquo;です&rdquo;.
-              </p>
+            <div className="bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-6 text-center space-y-3">
+              <SenaMascot pose="bingung" size="md" className="mx-auto" />
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                  Tidak ada hasil ditemukan
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Coba kata kunci lain seperti &ldquo;dokter&rdquo;, &ldquo;本&rdquo;, &ldquo;わたし&rdquo;, atau &ldquo;です&rdquo;.
+                </p>
+              </div>
             </div>
           )}
 

@@ -3,4 +3,4 @@ export const APP_NAME = 'セナ先生 (Sena Sensei)';
 /**
  * Naikkan versi ini setiap kali merilis pembaruan baru ke GitHub / GitHub Pages.
  */
-export const APP_VERSION = '1.1.1';
+export const APP_VERSION = '1.2.0';
