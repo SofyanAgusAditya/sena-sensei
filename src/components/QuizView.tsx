@@ -1,38 +1,81 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   AlertCircle,
+  ArrowUpDown,
   CheckCircle2,
+  Clock,
   EyeOff,
   Flame,
+  Headphones,
   Info,
+  Keyboard,
   Lightbulb,
+  ListChecks,
+  Puzzle,
+  Repeat,
   RotateCcw,
   SlidersHorizontal,
   Sparkles,
   Trophy,
+  Volume2,
   X,
   XCircle,
   Zap,
 } from 'lucide-react';
 import { CHAPTERS, chapterHasData } from '../data/chapters';
-import { getDueCount, getWrongCount } from '../services/srsService';
+import { getTodaySrsSummary, getWrongCount } from '../services/srsService';
 import type {
+  ActivityCategory,
   KanjiLevel,
   LearningDataPool,
   QuizCategory,
+  QuizMode,
   QuizSourceMode,
+  SentenceSourceFilter,
   SrsItemType,
   SrsStoreMap,
+  TypingVocabFilter,
   UserProgress,
 } from '../types/learning';
+import { triggerHaptic } from '../utils/haptic';
 import {
   MAX_QUIZ_QUESTION_COUNT,
   MIN_QUIZ_QUESTION_COUNT,
   buildQuestionForItem,
+  buildTypingQuestionForItem,
   generateQuizQuestions,
+  generateTypingQuizQuestions,
   getAvailableQuestionPoolSize,
+  getAvailableTypingPoolSize,
   type QuizQuestion,
+  type TypingQuizQuestion,
 } from '../utils/quizGenerator';
+import {
+  convertRomajiToKana,
+  isTypingAnswerCorrect,
+  type KanaTarget,
+} from '../utils/romajiToKana';
+import {
+  generateParticleQuestions,
+  generateSentenceOrderQuestions,
+  getAvailableParticlePoolSize,
+  getAvailableSentenceOrderPoolSize,
+  reshuffleParticleQuestion,
+  reshuffleSentenceOrderQuestion,
+  type ParticleQuizQuestion,
+  type SentenceOrderQuestion,
+} from '../utils/sentenceQuizGenerator';
+import {
+  MISSING_JA_VOICE_SHORT_TIP,
+  getJapaneseVoiceState,
+  isSpeechSupported,
+  speakJapanese,
+  stopSpeech,
+  subscribeJapaneseVoices,
+} from '../utils/speech';
+import { getNewCardsIntroducedToday } from '../utils/storage';
+import { ConjugationQuizView } from './ConjugationQuizView';
+import { NumbersQuizView } from './NumbersQuizView';
 import { SpeakButton } from './SpeakButton';
 
 interface QuizViewProps {
@@ -46,18 +89,86 @@ interface QuizViewProps {
     isCorrect: boolean,
     xpEarned: number,
   ) => void;
+  onRecordPracticeAnswer: (
+    category: ActivityCategory,
+    isCorrect: boolean,
+    xpEarned: number,
+  ) => void;
   onOpenReview: () => void;
   onQuizPlayingChange: (playing: boolean) => void;
 }
 
 type QuizPhase = 'setup' | 'playing' | 'summary';
 
+type ActiveQuizQuestion =
+  | { kind: 'choice'; data: QuizQuestion }
+  | { kind: 'typing'; data: TypingQuizQuestion }
+  | { kind: 'dictation'; data: TypingQuizQuestion }
+  | { kind: 'particle'; data: ParticleQuizQuestion }
+  | { kind: 'sentence_order'; data: SentenceOrderQuestion };
+
 interface QuizAnswerRecord {
-  question: QuizQuestion;
-  chosenOptionId: string;
+  question: ActiveQuizQuestion;
   chosenLabel: string;
+  correctLabel: string;
+  correctReading?: string;
+  promptSummary: string;
+  audioText?: string;
   isCorrect: boolean;
+  earnedXp: number;
 }
+
+const QUIZ_MODE_OPTIONS: {
+  id: QuizMode;
+  label: string;
+  subtitle: string;
+  icon: typeof ListChecks;
+  spanFullMobile?: boolean;
+}[] = [
+  {
+    id: 'choice',
+    label: 'Pilihan Ganda',
+    subtitle: 'Pilih jawaban',
+    icon: ListChecks,
+    spanFullMobile: true,
+  },
+  {
+    id: 'typing',
+    label: 'Ketik',
+    subtitle: 'Arti → Jepang',
+    icon: Keyboard,
+  },
+  {
+    id: 'dictation',
+    label: 'Dikte',
+    subtitle: 'Audio → Ketik',
+    icon: Headphones,
+  },
+  {
+    id: 'particle',
+    label: 'Isi Partikel',
+    subtitle: 'Lengkapi kalimat',
+    icon: Puzzle,
+  },
+  {
+    id: 'sentence_order',
+    label: 'Susun Kalimat',
+    subtitle: 'Urutkan frasa',
+    icon: ArrowUpDown,
+  },
+  {
+    id: 'conjugation',
+    label: 'Konjugasi',
+    subtitle: 'Bentuk kata kerja',
+    icon: Repeat,
+  },
+  {
+    id: 'numbers',
+    label: 'Angka & Waktu',
+    subtitle: 'Tanggal, jam, satuan',
+    icon: Clock,
+  },
+];
 
 const CATEGORY_OPTIONS: { id: QuizCategory; label: string }[] = [
   { id: 'mixed', label: 'Campuran' },
@@ -65,6 +176,18 @@ const CATEGORY_OPTIONS: { id: QuizCategory; label: string }[] = [
   { id: 'vocab_reference', label: 'Kata Referensi' },
   { id: 'kanji', label: 'Kanji' },
   { id: 'bunpo', label: 'Bunpou' },
+];
+
+const TYPING_FILTER_OPTIONS: { id: TypingVocabFilter; label: string }[] = [
+  { id: 'all', label: 'Semua Kosakata' },
+  { id: 'main', label: 'Kosakata Utama' },
+  { id: 'reference', label: 'Kata Referensi' },
+];
+
+const SENTENCE_SOURCE_OPTIONS: { id: SentenceSourceFilter; label: string }[] = [
+  { id: 'all', label: 'Semua (Bunpou & Dokkai)' },
+  { id: 'bunpo', label: 'Bunpou' },
+  { id: 'dokkai', label: 'Dokkai' },
 ];
 
 const QUESTION_COUNTS = [10, 20, 30, 50] as const;
@@ -75,6 +198,7 @@ export function QuizView({
   dataPool,
   initialSourceMode = 'chapters',
   onRecordQuizOutcome,
+  onRecordPracticeAnswer,
   onOpenReview,
   onQuizPlayingChange,
 }: QuizViewProps) {
@@ -85,6 +209,8 @@ export function QuizView({
 
   // Setup state
   const [phase, setPhase] = useState<QuizPhase>('setup');
+  const [subModePhase, setSubModePhase] = useState<QuizPhase>('setup');
+  const [quizMode, setQuizMode] = useState<QuizMode>('choice');
   const [sourceMode, setSourceMode] =
     useState<QuizSourceMode>(initialSourceMode);
   const [selectedChapters, setSelectedChapters] = useState<number[]>(() =>
@@ -95,53 +221,185 @@ export function QuizView({
   const [kanjiLevelFilter, setKanjiLevelFilter] = useState<'ALL' | KanjiLevel>(
     'ALL',
   );
+  const [typingVocabFilter, setTypingVocabFilter] =
+    useState<TypingVocabFilter>('all');
+  const [sentenceSourceFilter, setSentenceSourceFilter] =
+    useState<SentenceSourceFilter>('all');
   const [countMode, setCountMode] = useState<'preset' | 'custom'>('preset');
   const [questionCount, setQuestionCount] = useState<number>(10);
   const [customCountInput, setCustomCountInput] = useState<string>('25');
   const [hardMode, setHardMode] = useState<boolean>(false);
 
   // Active quiz state
-  const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  const [questions, setQuestions] = useState<ActiveQuizQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+  const [typedInput, setTypedInput] = useState('');
+  const [kanaTarget, setKanaTarget] = useState<KanaTarget>('hiragana');
+  const [selectedChunkIds, setSelectedChunkIds] = useState<string[]>([]);
   const [checked, setChecked] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [sessionXp, setSessionXp] = useState(0);
   const [records, setRecords] = useState<QuizAnswerRecord[]>([]);
+  const [dictationPlayingRate, setDictationPlayingRate] = useState<
+    'normal' | 'slow' | null
+  >(null);
+
+  const isComposingRef = useRef(false);
+
+  const speechSupported = isSpeechSupported();
+  const voiceState = useSyncExternalStore(
+    subscribeJapaneseVoices,
+    getJapaneseVoiceState,
+    getJapaneseVoiceState,
+  );
+  const missingJaVoice =
+    speechSupported && voiceState.voicesReady && !voiceState.hasJapaneseVoice;
 
   useEffect(() => {
     setSourceMode(initialSourceMode);
+    if (initialSourceMode === 'wrong') {
+      setQuizMode((prev) =>
+        prev === 'particle' ||
+        prev === 'sentence_order' ||
+        prev === 'conjugation' ||
+        prev === 'numbers'
+          ? 'choice'
+          : prev,
+      );
+      setSubModePhase('setup');
+    }
   }, [initialSourceMode]);
 
   useEffect(() => {
-    onQuizPlayingChange(phase === 'playing');
-    return () => onQuizPlayingChange(false);
-  }, [phase, onQuizPlayingChange]);
+    onQuizPlayingChange(phase === 'playing' || subModePhase === 'playing');
+    if (phase !== 'playing' && subModePhase !== 'playing') {
+      stopSpeech();
+      setDictationPlayingRate(null);
+    }
+    return () => {
+      onQuizPlayingChange(false);
+      stopSpeech();
+    };
+  }, [phase, subModePhase, onQuizPlayingChange]);
 
-  const dueCount = getDueCount(srsMap);
-  const wrongCount = getWrongCount(srsMap);
+  const currentQuestion = questions[currentIndex];
 
-  const availablePoolSize = useMemo(
-    () =>
-      getAvailableQuestionPoolSize(
-        sourceMode,
+  // Auto-play audio on new Dictation question
+  useEffect(() => {
+    if (
+      phase !== 'playing' ||
+      !currentQuestion ||
+      currentQuestion.kind !== 'dictation' ||
+      checked
+    ) {
+      return;
+    }
+    if (!speechSupported) return;
+
+    const timer = window.setTimeout(() => {
+      speakJapanese(currentQuestion.data.audioText, {
+        rate: progress.speechRate,
+        voiceURI: progress.preferredVoiceURI,
+        onStart: () => setDictationPlayingRate('normal'),
+        onEnd: () => setDictationPlayingRate(null),
+        onError: () => setDictationPlayingRate(null),
+      });
+    }, 180);
+
+    return () => {
+      window.clearTimeout(timer);
+      stopSpeech();
+      setDictationPlayingRate(null);
+    };
+  }, [
+    checked,
+    currentIndex,
+    currentQuestion,
+    phase,
+    progress.preferredVoiceURI,
+    progress.speechRate,
+    speechSupported,
+  ]);
+
+  const dueCount = getTodaySrsSummary(srsMap, {
+    dailyNewCardLimit: progress.dailyNewCardLimit,
+    maxReviewPerSession: progress.maxReviewPerSession,
+    newCardsIntroducedToday: getNewCardsIntroducedToday(progress),
+  }).todayTotalCount;
+
+  const isVocabTypingMode = quizMode === 'typing' || quizMode === 'dictation';
+  const isSentenceMode =
+    quizMode === 'particle' || quizMode === 'sentence_order';
+
+  const wrongCount = useMemo(() => {
+    if (isVocabTypingMode) {
+      return getAvailableTypingPoolSize(
+        'wrong',
         selectedChapters,
-        selectedCategory,
+        typingVocabFilter,
         srsMap,
         dataPool,
-        kanjiLevelFilter,
-      ),
-    [
-      dataPool,
-      kanjiLevelFilter,
-      selectedCategory,
-      selectedChapters,
-      sourceMode,
-      srsMap,
-    ],
-  );
+      );
+    }
+    return getWrongCount(srsMap);
+  }, [
+    dataPool,
+    isVocabTypingMode,
+    selectedChapters,
+    srsMap,
+    typingVocabFilter,
+  ]);
+
+  const availablePoolSize = useMemo(() => {
+    switch (quizMode) {
+      case 'choice':
+        return getAvailableQuestionPoolSize(
+          sourceMode,
+          selectedChapters,
+          selectedCategory,
+          srsMap,
+          dataPool,
+          kanjiLevelFilter,
+        );
+      case 'typing':
+      case 'dictation':
+        return getAvailableTypingPoolSize(
+          sourceMode,
+          selectedChapters,
+          typingVocabFilter,
+          srsMap,
+          dataPool,
+        );
+      case 'particle':
+        return getAvailableParticlePoolSize({
+          bunpoList: dataPool.bunpo,
+          chapters: selectedChapters,
+          sourceFilter: sentenceSourceFilter,
+        });
+      case 'sentence_order':
+        return getAvailableSentenceOrderPoolSize({
+          bunpoList: dataPool.bunpo,
+          chapters: selectedChapters,
+          sourceFilter: sentenceSourceFilter,
+        });
+      case 'conjugation':
+      case 'numbers':
+        return 0;
+    }
+  }, [
+    dataPool,
+    kanjiLevelFilter,
+    quizMode,
+    selectedCategory,
+    selectedChapters,
+    sentenceSourceFilter,
+    sourceMode,
+    srsMap,
+    typingVocabFilter,
+  ]);
 
   const parsedCustomCount = /^\d+$/.test(customCountInput.trim())
     ? Number.parseInt(customCountInput.trim(), 10)
@@ -177,28 +435,73 @@ export function QuizView({
     );
   };
 
-  const startNewQuiz = (customQuestions?: QuizQuestion[]) => {
+  const resetQuestionInteractions = () => {
+    setSelectedOptionId(null);
+    setTypedInput('');
+    setSelectedChunkIds([]);
+    setChecked(false);
+    setShowHint(false);
+    setDictationPlayingRate(null);
+    isComposingRef.current = false;
+  };
+
+  const startNewQuiz = (customQuestions?: ActiveQuizQuestion[]) => {
     if (!customQuestions && effectiveQuestionCount <= 0) return;
 
-    const generated =
-      customQuestions ??
-      generateQuizQuestions({
-        sourceMode,
-        chapters: selectedChapters,
-        category: selectedCategory,
-        count: effectiveQuestionCount,
-        srsMap,
-        pool: dataPool,
-        kanjiLevelFilter,
-      });
+    let generated: ActiveQuizQuestion[] = customQuestions ?? [];
+
+    if (!customQuestions) {
+      switch (quizMode) {
+        case 'choice':
+          generated = generateQuizQuestions({
+            sourceMode,
+            chapters: selectedChapters,
+            category: selectedCategory,
+            count: effectiveQuestionCount,
+            srsMap,
+            pool: dataPool,
+            kanjiLevelFilter,
+          }).map((data) => ({ kind: 'choice', data }));
+          break;
+        case 'typing':
+        case 'dictation':
+          generated = generateTypingQuizQuestions({
+            mode: quizMode,
+            sourceMode,
+            chapters: selectedChapters,
+            vocabFilter: typingVocabFilter,
+            count: effectiveQuestionCount,
+            srsMap,
+            pool: dataPool,
+          }).map((data) => ({ kind: quizMode, data }));
+          break;
+        case 'particle':
+          generated = generateParticleQuestions({
+            bunpoList: dataPool.bunpo,
+            chapters: selectedChapters,
+            sourceFilter: sentenceSourceFilter,
+            count: effectiveQuestionCount,
+          }).map((data) => ({ kind: 'particle', data }));
+          break;
+        case 'sentence_order':
+          generated = generateSentenceOrderQuestions({
+            bunpoList: dataPool.bunpo,
+            chapters: selectedChapters,
+            sourceFilter: sentenceSourceFilter,
+            count: effectiveQuestionCount,
+          }).map((data) => ({ kind: 'sentence_order', data }));
+          break;
+        case 'conjugation':
+        case 'numbers':
+          break;
+      }
+    }
 
     if (generated.length === 0) return;
 
     setQuestions(generated);
     setCurrentIndex(0);
-    setSelectedOptionId(null);
-    setChecked(false);
-    setShowHint(false);
+    resetQuestionInteractions();
     setCombo(0);
     setBestCombo(0);
     setSessionXp(0);
@@ -206,13 +509,134 @@ export function QuizView({
     setPhase('playing');
   };
 
-  const currentQuestion = questions[currentIndex];
+  const handlePlayDictationAudio = (speed: 'normal' | 'slow') => {
+    if (!currentQuestion || currentQuestion.kind !== 'dictation') return;
+    if (!speechSupported) return;
+    const rate = speed === 'slow' ? 0.75 : progress.speechRate;
+    speakJapanese(currentQuestion.data.audioText, {
+      rate,
+      voiceURI: progress.preferredVoiceURI,
+      onStart: () => setDictationPlayingRate(speed),
+      onEnd: () => setDictationPlayingRate(null),
+      onError: () => setDictationPlayingRate(null),
+    });
+  };
+
+  const handleTypedInputChange = (rawValue: string) => {
+    if (checked) return;
+    if (isComposingRef.current) {
+      setTypedInput(rawValue);
+      return;
+    }
+    setTypedInput(convertRomajiToKana(rawValue, kanaTarget));
+  };
+
+  const handleSwitchKanaTarget = (nextTarget: KanaTarget) => {
+    setKanaTarget(nextTarget);
+    setTypedInput((prev) => convertRomajiToKana(prev, nextTarget));
+  };
+
+  const handleToggleChunk = (chunkId: string) => {
+    if (checked) return;
+    setSelectedChunkIds((prev) =>
+      prev.includes(chunkId)
+        ? prev.filter((id) => id !== chunkId)
+        : [...prev, chunkId],
+    );
+  };
+
+  const canCheckCurrentQuestion = (() => {
+    if (!currentQuestion) return false;
+    switch (currentQuestion.kind) {
+      case 'choice':
+      case 'particle':
+        return Boolean(selectedOptionId);
+      case 'typing':
+      case 'dictation':
+        return typedInput.trim().length > 0;
+      case 'sentence_order':
+        return selectedChunkIds.length === currentQuestion.data.chunks.length;
+    }
+  })();
 
   const handleCheckOrNext = () => {
-    if (!currentQuestion || !selectedOptionId) return;
+    if (!currentQuestion) return;
 
     if (!checked) {
-      const isCorrect = selectedOptionId === currentQuestion.correctOptionId;
+      if (!canCheckCurrentQuestion) return;
+
+      let isCorrect = false;
+      let chosenLabel = '';
+      let correctLabel = '';
+      let correctReading: string | undefined;
+      let promptSummary = '';
+      let audioText: string | undefined;
+
+      switch (currentQuestion.kind) {
+        case 'choice': {
+          const q = currentQuestion.data;
+          isCorrect = selectedOptionId === q.correctOptionId;
+          chosenLabel =
+            q.options.find((o) => o.id === selectedOptionId)?.mainText ?? '';
+          correctLabel = q.correctLabel;
+          correctReading = q.correctReading;
+          promptSummary = q.promptHighlight;
+          audioText = q.audioText;
+          break;
+        }
+        case 'typing':
+        case 'dictation': {
+          const q = currentQuestion.data;
+          const displayAnswer =
+            convertRomajiToKana(typedInput, kanaTarget, {
+              flushFinalN: true,
+            }).trim() || typedInput.trim();
+          setTypedInput(displayAnswer);
+          isCorrect = isTypingAnswerCorrect(
+            typedInput,
+            q.japanese,
+            q.furigana,
+          );
+          chosenLabel = displayAnswer;
+          correctLabel = q.japanese;
+          correctReading =
+            q.furigana && q.furigana !== q.japanese ? q.furigana : undefined;
+          promptSummary =
+            currentQuestion.kind === 'typing'
+              ? q.meaning
+              : `Dikte: ${q.meaning}`;
+          audioText = q.audioText;
+          break;
+        }
+        case 'particle': {
+          const q = currentQuestion.data;
+          isCorrect = selectedOptionId === q.correctParticle;
+          chosenLabel = selectedOptionId ?? '';
+          correctLabel = `${q.correctParticle} (${q.fullSentence})`;
+          correctReading =
+            q.furigana !== q.fullSentence ? q.furigana : undefined;
+          promptSummary = `${q.beforeBlank} [ ___ ] ${q.afterBlank} — ${q.meaning}`;
+          audioText = q.audioText;
+          break;
+        }
+        case 'sentence_order': {
+          const q = currentQuestion.data;
+          const chunkMap = new Map(q.chunks.map((c) => [c.id, c.text]));
+          const assembled = selectedChunkIds
+            .map((id) => chunkMap.get(id) ?? '')
+            .join('');
+          isCorrect = assembled === q.fullSentence;
+          chosenLabel = assembled;
+          correctLabel = q.fullSentence;
+          correctReading =
+            q.furigana !== q.fullSentence ? q.furigana : undefined;
+          promptSummary = q.meaning;
+          audioText = q.audioText;
+          break;
+        }
+      }
+
+      triggerHaptic(isCorrect ? 'success' : 'error', progress.hapticEnabled);
       const nextCombo = isCorrect ? combo + 1 : 0;
       const earnedXp = isCorrect ? 10 + (nextCombo >= 3 ? 5 : 0) : 0;
 
@@ -221,34 +645,60 @@ export function QuizView({
       setSessionXp((prev) => prev + earnedXp);
       setChecked(true);
 
-      const chosenOpt = currentQuestion.options.find(
-        (o) => o.id === selectedOptionId,
-      );
       setRecords((prev) => [
         ...prev,
         {
           question: currentQuestion,
-          chosenOptionId: selectedOptionId,
-          chosenLabel: chosenOpt?.mainText ?? '',
+          chosenLabel,
+          correctLabel,
+          correctReading,
+          promptSummary,
+          audioText,
           isCorrect,
+          earnedXp,
         },
       ]);
 
-      onRecordQuizOutcome(
-        currentQuestion.itemId,
-        currentQuestion.itemType,
-        isCorrect,
-        earnedXp,
-      );
+      switch (currentQuestion.kind) {
+        case 'choice':
+          onRecordQuizOutcome(
+            currentQuestion.data.itemId,
+            currentQuestion.data.itemType,
+            isCorrect,
+            earnedXp,
+          );
+          break;
+        case 'typing':
+        case 'dictation':
+          onRecordQuizOutcome(
+            currentQuestion.data.itemId,
+            'vocab',
+            isCorrect,
+            earnedXp,
+          );
+          break;
+        case 'particle':
+        case 'sentence_order':
+          if (currentQuestion.data.source === 'bunpo') {
+            onRecordQuizOutcome(
+              currentQuestion.data.sourceId,
+              'bunpo',
+              isCorrect,
+              earnedXp,
+            );
+          } else {
+            onRecordPracticeAnswer('bunpo', isCorrect, earnedXp);
+          }
+          break;
+      }
       return;
     }
 
     // Move to next question or summary
+    stopSpeech();
     if (currentIndex + 1 < questions.length) {
       setCurrentIndex((i) => i + 1);
-      setSelectedOptionId(null);
-      setChecked(false);
-      setShowHint(false);
+      resetQuestionInteractions();
     } else {
       setPhase('summary');
     }
@@ -258,97 +708,202 @@ export function QuizView({
   // PHASE 1: PENGATURAN QUIZ (SETUP)
   // =========================================================================
   if (phase === 'setup') {
+    const showOuterSetupChrome = !(
+      (quizMode === 'conjugation' || quizMode === 'numbers') &&
+      subModePhase !== 'setup'
+    );
+
     const canStart =
       availablePoolSize > 0 &&
       effectiveQuestionCount > 0 &&
-      (sourceMode === 'wrong' ||
-        selectedCategory === 'kanji' ||
-        selectedChapters.length > 0);
+      (quizMode === 'choice'
+        ? sourceMode === 'wrong' ||
+          selectedCategory === 'kanji' ||
+          selectedChapters.length > 0
+        : isVocabTypingMode
+          ? sourceMode === 'wrong' || selectedChapters.length > 0
+          : selectedChapters.length > 0);
 
     return (
       <div className="max-w-2xl mx-auto space-y-5">
-        <header className="flex items-center justify-between gap-2">
-          <div>
-            <h1 className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
-              Quiz Interaktif
-            </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Pilih bab, kategori, dan mode latihanmu.
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 border border-amber-200 dark:border-amber-700/60 text-amber-800 dark:text-amber-300 shrink-0">
-            <Zap className="w-4 h-4 fill-amber-500 text-amber-500" />
-            <span className="text-xs font-extrabold">{progress.xp} XP</span>
-          </span>
-        </header>
+        {showOuterSetupChrome && (
+          <>
+            <header className="flex items-center justify-between gap-2">
+              <div>
+                <h1 className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
+                  Quiz Interaktif
+                </h1>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Pilih mode latihan, bab, dan target soalmu.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 border border-amber-200 dark:border-amber-700/60 text-amber-800 dark:text-amber-300 shrink-0">
+                <Zap className="w-4 h-4 fill-amber-500 text-amber-500" />
+                <span className="text-xs font-extrabold">{progress.xp} XP</span>
+              </span>
+            </header>
 
-        {/* Quick link to SRS Flashcard Review */}
-        <button
-          type="button"
-          onClick={onOpenReview}
-          className="w-full text-left rounded-2xl bg-linear-to-r from-[#00BFA6] to-[#00897B] p-3.5 text-white flex items-center justify-between gap-3 shadow-xs active:scale-[0.99] transition-transform"
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-              <RotateCcw className="w-5 h-5" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-extrabold">
-                Flashcard Review SRS (復習)
-              </p>
-              <p className="text-[11px] text-teal-50 truncate">
-                {dueCount > 0
-                  ? `${dueCount} kartu jatuh tempo hari ini`
-                  : 'Mode latihan bebas tersedia'}
-              </p>
-            </div>
-          </div>
-          <span className="px-2.5 py-1 rounded-full bg-white text-[#00897B] text-[11px] font-extrabold shrink-0">
-            Buka
-          </span>
-        </button>
-
-        {/* Source Mode Switch */}
-        <section className="space-y-2">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Sumber Soal
-          </h2>
-          <div className="grid grid-cols-2 gap-2 p-1 bg-slate-200/70 dark:bg-slate-800 rounded-2xl">
+            {/* Quick link to SRS Flashcard Review */}
             <button
               type="button"
-              onClick={() => setSourceMode('chapters')}
-              className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all ${
-                sourceMode === 'chapters'
-                  ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300'
-              }`}
+              onClick={onOpenReview}
+              className="min-h-[48px] w-full text-left rounded-2xl bg-linear-to-r from-[#00BFA6] to-[#00897B] p-3.5 text-white flex items-center justify-between gap-3 shadow-xs active:scale-[0.99] transition-transform"
             >
-              Bab &amp; Kategori
-            </button>
-            <button
-              type="button"
-              onClick={() => setSourceMode('wrong')}
-              className={`py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                sourceMode === 'wrong'
-                  ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300'
-              }`}
-            >
-              <span>Materi Sering Salah</span>
-              <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                  sourceMode === 'wrong'
-                    ? 'bg-white/25 text-white'
-                    : 'bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300'
-                }`}
-              >
-                {wrongCount}
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                  <RotateCcw className="w-5 h-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold">
+                    Flashcard Review SRS (復習)
+                  </p>
+                  <p className="text-[11px] text-teal-50 truncate">
+                    {dueCount > 0
+                      ? `${dueCount} kartu jatuh tempo hari ini`
+                      : 'Mode latihan bebas tersedia'}
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-white text-[#00897B] text-[11px] font-extrabold shrink-0">
+                Buka
               </span>
             </button>
-          </div>
-        </section>
 
-        {sourceMode === 'chapters' ? (
+            {/* Mode Latihan Selector */}
+            <section className="space-y-2">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Mode Latihan
+              </h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {QUIZ_MODE_OPTIONS.map((mode) => {
+                  const Icon = mode.icon;
+                  const active = quizMode === mode.id;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => {
+                        setQuizMode(mode.id);
+                        setSubModePhase('setup');
+                        if (
+                          mode.id === 'particle' ||
+                          mode.id === 'sentence_order'
+                        ) {
+                          setSourceMode('chapters');
+                        }
+                      }}
+                      aria-pressed={active}
+                      className={`min-h-[56px] p-3 rounded-2xl border text-left flex items-center gap-2.5 transition-all active:scale-[0.98] ${
+                        mode.spanFullMobile ? 'col-span-2 sm:col-span-3' : ''
+                      } ${
+                        active
+                          ? 'bg-linear-to-br from-[#00BFA6] to-[#00897B] border-transparent text-white shadow-xs'
+                          : 'bg-white dark:bg-slate-800/90 border-[#E2E8F0] dark:border-slate-700/80 text-slate-800 dark:text-slate-100 hover:border-teal-300 dark:hover:border-teal-700'
+                      }`}
+                    >
+                      <span
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                          active
+                            ? 'bg-white/20 text-white'
+                            : 'bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6]'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-extrabold leading-tight truncate">
+                          {mode.label}
+                        </p>
+                        <p
+                          className={`text-[11px] mt-0.5 truncate ${
+                            active
+                              ? 'text-teal-50'
+                              : 'text-slate-500 dark:text-slate-400'
+                          }`}
+                        >
+                          {mode.subtitle}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          </>
+        )}
+
+        {quizMode === 'conjugation' ? (
+          <ConjugationQuizView
+            progress={progress}
+            onRecordPracticeAnswer={onRecordPracticeAnswer}
+            onPhaseChange={setSubModePhase}
+          />
+        ) : quizMode === 'numbers' ? (
+          <NumbersQuizView
+            progress={progress}
+            onRecordPracticeAnswer={onRecordPracticeAnswer}
+            onPhaseChange={setSubModePhase}
+          />
+        ) : (
+          <>
+
+        {/* Source Mode Switch (for Choice, Typing, Dictation) */}
+        {!isSentenceMode && (
+          <section className="space-y-2">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Sumber Soal
+            </h2>
+            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-200/70 dark:bg-slate-800 rounded-2xl">
+              <button
+                type="button"
+                onClick={() => setSourceMode('chapters')}
+                className={`min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold transition-all ${
+                  sourceMode === 'chapters'
+                    ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                Bab &amp; Kategori
+              </button>
+              <button
+                type="button"
+                onClick={() => setSourceMode('wrong')}
+                className={`min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                  sourceMode === 'wrong'
+                    ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                <span>Materi Sering Salah</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                    sourceMode === 'wrong'
+                      ? 'bg-white/25 text-white'
+                      : 'bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300'
+                  }`}
+                >
+                  {wrongCount}
+                </span>
+              </button>
+            </div>
+          </section>
+        )}
+
+        {!isSentenceMode && sourceMode === 'wrong' ? (
+          <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-2 shadow-2xs">
+            <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400">
+              <AlertCircle className="w-4 h-4" />
+              <h2 className="text-sm font-bold">Mode Materi Sering Salah</h2>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              {wrongCount > 0
+                ? isVocabTypingMode
+                  ? `Tersedia ${wrongCount} kosakata yang pernah salah di Quiz atau ditandai "Lupa" pada Flashcard SRS. Ketik jawaban benar untuk menguranginya dari daftar ini.`
+                  : `Tersedia ${wrongCount} materi yang pernah salah di Quiz atau ditandai "Lupa" pada Flashcard SRS. Jawab benar untuk menguranginya dari daftar ini.`
+                : 'Belum ada materi yang tercatat salah. Coba kerjakan Quiz biasa atau Review SRS terlebih dahulu!'}
+            </p>
+          </section>
+        ) : (
           <>
             {/* Multi-Select Chapters */}
             <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3 shadow-2xs">
@@ -365,7 +920,7 @@ export function QuizView({
                         : readyChapters.map((c) => c.chapter),
                     )
                   }
-                  className="text-xs font-bold text-[#00897B] dark:text-[#00BFA6]"
+                  className="min-h-[44px] px-2 text-xs font-bold text-[#00897B] dark:text-[#00BFA6]"
                 >
                   {selectedChapters.length === readyChapters.length
                     ? 'Hapus Semua'
@@ -380,7 +935,7 @@ export function QuizView({
                       key={ch.chapter}
                       type="button"
                       onClick={() => toggleChapter(ch.chapter)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                      className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
                         active
                           ? 'bg-[#E6F9F6] dark:bg-teal-950/60 border-[#00A896] text-[#00897B] dark:text-[#00BFA6]'
                           : 'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -393,75 +948,119 @@ export function QuizView({
               </div>
             </section>
 
-            {/* Category Selector */}
-            <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3 shadow-2xs">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                Kategori Materi
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {CATEGORY_OPTIONS.map((cat) => {
-                  const active = selectedCategory === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.id)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
-                        active
-                          ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white border-transparent shadow-xs'
-                          : 'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      {cat.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {selectedCategory === 'kanji' && (
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-700/80 space-y-2">
-                  <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                    Level Kanji JLPT ({dataPool.kanji.length} total)
-                  </p>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {(
-                      [
-                        { id: 'ALL', label: 'Semua' },
-                        { id: 'N5', label: 'N5' },
-                        { id: 'N4', label: 'N4' },
-                        { id: 'N3', label: 'N3' },
-                      ] as const
-                    ).map((lvl) => (
+            {/* Mode-Specific Category / Filter Card */}
+            {quizMode === 'choice' && (
+              <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3 shadow-2xs">
+                <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Kategori Materi
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {CATEGORY_OPTIONS.map((cat) => {
+                    const active = selectedCategory === cat.id;
+                    return (
                       <button
-                        key={lvl.id}
+                        key={cat.id}
                         type="button"
-                        onClick={() => setKanjiLevelFilter(lvl.id)}
-                        className={`py-2 rounded-xl text-xs font-bold border transition-all ${
-                          kanjiLevelFilter === lvl.id
-                            ? 'bg-[#FCE7F3] dark:bg-rose-950/60 border-rose-400 text-[#E11D48] dark:text-rose-300'
+                        onClick={() => setSelectedCategory(cat.id)}
+                        className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                          active
+                            ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white border-transparent shadow-xs'
                             : 'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
                         }`}
                       >
-                        {lvl.label}
+                        {cat.label}
                       </button>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
-              )}
-            </section>
+
+                {selectedCategory === 'kanji' && (
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-700/80 space-y-2">
+                    <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                      Level Kanji JLPT ({dataPool.kanji.length} total)
+                    </p>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {(
+                        [
+                          { id: 'ALL', label: 'Semua' },
+                          { id: 'N5', label: 'N5' },
+                          { id: 'N4', label: 'N4' },
+                          { id: 'N3', label: 'N3' },
+                        ] as const
+                      ).map((lvl) => (
+                        <button
+                          key={lvl.id}
+                          type="button"
+                          onClick={() => setKanjiLevelFilter(lvl.id)}
+                          className={`min-h-[44px] py-2 rounded-xl text-xs font-bold border transition-all ${
+                            kanjiLevelFilter === lvl.id
+                              ? 'bg-[#FCE7F3] dark:bg-rose-950/60 border-rose-400 text-[#E11D48] dark:text-rose-300'
+                              : 'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                          }`}
+                        >
+                          {lvl.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {isVocabTypingMode && (
+              <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3 shadow-2xs">
+                <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Filter Kosakata
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {TYPING_FILTER_OPTIONS.map((opt) => {
+                    const active = typingVocabFilter === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setTypingVocabFilter(opt.id)}
+                        className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                          active
+                            ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white border-transparent shadow-xs'
+                            : 'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {isSentenceMode && (
+              <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3 shadow-2xs">
+                <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Sumber Kalimat Contoh
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {SENTENCE_SOURCE_OPTIONS.map((opt) => {
+                    const active = sentenceSourceFilter === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSentenceSourceFilter(opt.id)}
+                        className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                          active
+                            ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white border-transparent shadow-xs'
+                            : 'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
           </>
-        ) : (
-          <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-2 shadow-2xs">
-            <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400">
-              <AlertCircle className="w-4 h-4" />
-              <h2 className="text-sm font-bold">Mode Materi Sering Salah</h2>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              {wrongCount > 0
-                ? `Tersedia ${wrongCount} materi yang pernah salah di Quiz atau ditandai "Lupa" pada Flashcard SRS. Jawab benar untuk menguranginya dari daftar ini.`
-                : 'Belum ada materi yang tercatat salah. Coba kerjakan Quiz biasa atau Review SRS terlebih dahulu!'}
-            </p>
-          </section>
         )}
 
         {/* Question Count & Hard Mode */}
@@ -487,7 +1086,7 @@ export function QuizView({
                       setCountMode('preset');
                       setQuestionCount(cnt);
                     }}
-                    className={`py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all ${
+                    className={`min-h-[44px] py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all ${
                       active
                         ? 'bg-[#E6F9F6] dark:bg-teal-950/60 border-[#00A896] text-[#00897B] dark:text-[#00BFA6] shadow-2xs'
                         : 'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-teal-300 dark:hover:border-teal-700'
@@ -502,7 +1101,7 @@ export function QuizView({
                 type="button"
                 onClick={() => setCountMode('custom')}
                 aria-pressed={countMode === 'custom'}
-                className={`col-span-2 sm:col-span-1 py-2.5 px-2 rounded-xl text-xs font-extrabold border flex items-center justify-center gap-1.5 transition-all ${
+                className={`min-h-[44px] col-span-2 sm:col-span-1 py-2.5 px-2 rounded-xl text-xs font-extrabold border flex items-center justify-center gap-1.5 transition-all ${
                   countMode === 'custom'
                     ? 'bg-[#E6F9F6] dark:bg-teal-950/60 border-[#00A896] text-[#00897B] dark:text-[#00BFA6] shadow-2xs'
                     : 'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-teal-300 dark:hover:border-teal-700'
@@ -593,43 +1192,45 @@ export function QuizView({
             )}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 flex items-center justify-center shrink-0">
-                <EyeOff className="w-4 h-4" />
+          {quizMode === 'choice' && (
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 flex items-center justify-center shrink-0">
+                  <EyeOff className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                    Mode Sulit
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Sembunyikan Furigana di pilihan jawaban
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                  Mode Sulit
-                </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Sembunyikan Furigana di pilihan jawaban
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={hardMode}
-              onClick={() => setHardMode((v) => !v)}
-              className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${
-                hardMode ? 'bg-[#00BFA6]' : 'bg-slate-300 dark:bg-slate-600'
-              }`}
-            >
-              <span
-                className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                  hardMode ? 'translate-x-5' : 'translate-x-0'
+              <button
+                type="button"
+                role="switch"
+                aria-checked={hardMode}
+                onClick={() => setHardMode((v) => !v)}
+                className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${
+                  hardMode ? 'bg-[#00BFA6]' : 'bg-slate-300 dark:bg-slate-600'
                 }`}
-              />
-            </button>
-          </div>
+              >
+                <span
+                  className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                    hardMode ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+          )}
         </section>
 
         <button
           type="button"
           disabled={!canStart}
           onClick={() => startNewQuiz()}
-          className="w-full py-3.5 px-5 rounded-2xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white font-extrabold text-sm shadow-sm hover:brightness-105 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed transition-all"
+          className="min-h-[48px] w-full py-3.5 px-5 rounded-2xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white font-extrabold text-sm shadow-sm hover:brightness-105 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed transition-all"
         >
           {canStart
             ? `Mulai Quiz (${effectiveQuestionCount} Soal)`
@@ -637,6 +1238,8 @@ export function QuizView({
               ? 'Masukkan jumlah soal antara 1–100'
               : 'Pilih minimal 1 bab atau kategori yang tersedia'}
         </button>
+          </>
+        )}
       </div>
     );
   }
@@ -650,6 +1253,34 @@ export function QuizView({
     );
     const lastRecord = checked ? records[records.length - 1] : undefined;
 
+    const badgeText = (() => {
+      switch (currentQuestion.kind) {
+        case 'choice':
+          return currentQuestion.data.chapter
+            ? `Bab ${currentQuestion.data.chapter} • ${currentQuestion.data.categoryLabel}`
+            : currentQuestion.data.categoryLabel;
+        case 'typing':
+          return `Bab ${currentQuestion.data.chapter} • Mode Ketik (${currentQuestion.data.categoryLabel})`;
+        case 'dictation':
+          return `Bab ${currentQuestion.data.chapter} • Mode Dikte (${currentQuestion.data.categoryLabel})`;
+        case 'particle':
+          return `${currentQuestion.data.sourceLabel} • Isi Partikel`;
+        case 'sentence_order':
+          return `${currentQuestion.data.sourceLabel} • Susun Kalimat`;
+      }
+    })();
+
+    const hintText = (() => {
+      switch (currentQuestion.kind) {
+        case 'choice':
+        case 'typing':
+        case 'dictation':
+        case 'particle':
+        case 'sentence_order':
+          return currentQuestion.data.hint;
+      }
+    })();
+
     return (
       <div className="max-w-2xl mx-auto pb-24 space-y-5">
         <div className="space-y-5">
@@ -657,9 +1288,12 @@ export function QuizView({
           <header className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setPhase('setup')}
+              onClick={() => {
+                stopSpeech();
+                setPhase('setup');
+              }}
               aria-label="Tutup quiz"
-              className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0 active:scale-95 transition-transform"
+              className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0 active:scale-95 transition-transform"
             >
               <X className="w-4 h-4" />
             </button>
@@ -694,100 +1328,420 @@ export function QuizView({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6]">
-                  {currentQuestion.chapter
-                    ? `Bab ${currentQuestion.chapter} • ${currentQuestion.categoryLabel}`
-                    : currentQuestion.categoryLabel}
+                  {badgeText}
                 </span>
-                {hardMode && (
+                {currentQuestion.kind === 'choice' && hardMode && (
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300">
                     Mode Sulit
                   </span>
                 )}
               </div>
-
-              {currentQuestion.audioText && (
-                <SpeakButton
-                  text={currentQuestion.audioText}
-                  rate={progress.speechRate}
-                  label="Dengar"
-                />
-              )}
             </div>
 
-            <h2 className="text-base font-bold text-slate-800 dark:text-slate-100 leading-relaxed">
-              {currentQuestion.promptPrefix}
-              <span className="text-[#00897B] dark:text-[#00BFA6] font-extrabold underline decoration-[#00BFA6]/40 underline-offset-4">
-                {currentQuestion.promptHighlight}
-              </span>
-              {currentQuestion.promptSuffix}
-            </h2>
+            {/* Prompt per mode */}
+            {currentQuestion.kind === 'choice' && (
+              <h2 className="text-base font-bold text-slate-800 dark:text-slate-100 leading-relaxed">
+                {currentQuestion.data.promptPrefix}
+                <span className="text-[#00897B] dark:text-[#00BFA6] font-extrabold underline decoration-[#00BFA6]/40 underline-offset-4">
+                  {currentQuestion.data.promptHighlight}
+                </span>
+                {currentQuestion.data.promptSuffix}
+              </h2>
+            )}
 
-            {showHint && (
+            {currentQuestion.kind === 'typing' && (
+              <div className="space-y-1.5">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Ketik bahasa Jepang dari arti berikut:
+                </p>
+                <h2 className="text-lg font-extrabold text-slate-900 dark:text-slate-100 leading-snug">
+                  {currentQuestion.data.meaning}
+                </h2>
+              </div>
+            )}
+
+            {currentQuestion.kind === 'dictation' && (
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    Dengarkan audio dan ketik kata bahasa Jepang yang kamu dengar:
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={!speechSupported}
+                    onClick={() => handlePlayDictationAudio('normal')}
+                    className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-2 transition-all active:scale-95 disabled:opacity-45 ${
+                      dictationPlayingRate === 'normal'
+                        ? 'bg-[#00897B] text-white ring-2 ring-[#00BFA6]/40'
+                        : 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-xs'
+                    }`}
+                  >
+                    <Volume2
+                      className={`w-4 h-4 ${
+                        dictationPlayingRate === 'normal' ? 'animate-pulse' : ''
+                      }`}
+                    />
+                    <span>Putar Ulang</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={!speechSupported}
+                    onClick={() => handlePlayDictationAudio('slow')}
+                    className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-extrabold border inline-flex items-center gap-2 transition-all active:scale-95 disabled:opacity-45 ${
+                      dictationPlayingRate === 'slow'
+                        ? 'bg-teal-50 dark:bg-teal-950/60 border-[#00A896] text-[#00897B] dark:text-[#00BFA6]'
+                        : 'bg-slate-50 dark:bg-slate-900/60 border-[#E2E8F0] dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-teal-300'
+                    }`}
+                  >
+                    <Headphones className="w-4 h-4" />
+                    <span>Pelan 0.75x</span>
+                  </button>
+                </div>
+
+                {(!speechSupported || missingJaVoice) && (
+                  <p className="text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-xl px-3 py-2">
+                    {!speechSupported
+                      ? 'Web Speech API tidak tersedia di browser ini. Gunakan tombol Hint untuk melihat arti kata.'
+                      : MISSING_JA_VOICE_SHORT_TIP}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {currentQuestion.kind === 'particle' && (
+              <div className="space-y-3">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Pilih partikel yang tepat untuk melengkapi kalimat berikut:
+                </p>
+                <p className="font-jp text-lg md:text-xl font-extrabold text-slate-900 dark:text-slate-100 leading-relaxed">
+                  {currentQuestion.data.beforeBlank}
+                  <span
+                    className={`inline-flex items-center justify-center min-w-[44px] px-2.5 py-0.5 mx-1 rounded-xl border-2 align-baseline transition-colors ${
+                      checked
+                        ? lastRecord?.isCorrect
+                          ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-rose-50 dark:bg-rose-950/60 border-rose-400 text-rose-700 dark:text-rose-300'
+                        : selectedOptionId
+                          ? 'bg-[#E6F9F6] dark:bg-teal-950/60 border-[#00A896] text-[#00897B] dark:text-[#00BFA6]'
+                          : 'bg-slate-100 dark:bg-slate-900 border-dashed border-slate-300 dark:border-slate-600 text-slate-400'
+                    }`}
+                  >
+                    {selectedOptionId ?? '___'}
+                  </span>
+                  {currentQuestion.data.afterBlank}
+                </p>
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-[#E2E8F0] dark:border-slate-700/80 px-3 py-2">
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <span className="text-slate-400 dark:text-slate-500 mr-1">
+                      Arti:
+                    </span>
+                    {currentQuestion.data.meaning}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {currentQuestion.kind === 'sentence_order' && (
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Susun potongan frasa menjadi kalimat bahasa Jepang yang sesuai dengan arti berikut:
+                </p>
+                <h2 className="text-base md:text-lg font-extrabold text-slate-900 dark:text-slate-100 leading-relaxed">
+                  {currentQuestion.data.meaning}
+                </h2>
+              </div>
+            )}
+
+            {showHint && hintText && (
               <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 px-3 py-2 flex items-start gap-2 text-xs text-amber-900 dark:text-amber-200">
                 <Lightbulb className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <span className="font-jp leading-relaxed">
-                  {currentQuestion.hint}
-                </span>
+                <span className="font-jp leading-relaxed">{hintText}</span>
               </div>
             )}
           </section>
 
-          {/* Grid 2x2 Kartu Jawaban Besar */}
-          <section className="grid grid-cols-2 gap-3 md:gap-4">
-            {currentQuestion.options.map((opt) => {
-              const isSelected = selectedOptionId === opt.id;
-              const isCorrectOption = opt.id === currentQuestion.correctOptionId;
+          {/* Interaction Area: Mode Choice / Particle 2x2 Grid */}
+          {(currentQuestion.kind === 'choice' ||
+            currentQuestion.kind === 'particle') && (
+            <section className="grid grid-cols-2 gap-3 md:gap-4">
+              {(currentQuestion.kind === 'choice'
+                ? currentQuestion.data.options.map((opt) => ({
+                    id: opt.id,
+                    mainText: opt.mainText,
+                    subText: opt.subText,
+                    isCorrectOption:
+                      opt.id === currentQuestion.data.correctOptionId,
+                  }))
+                : currentQuestion.data.options.map((particle) => ({
+                    id: particle,
+                    mainText: particle,
+                    subText: undefined,
+                    isCorrectOption:
+                      particle === currentQuestion.data.correctParticle,
+                  }))
+              ).map((opt) => {
+                const isSelected = selectedOptionId === opt.id;
 
-              let cardClass =
-                'bg-[#F8FAFC] dark:bg-slate-800/80 border-2 border-[#E2E8F0] dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:border-teal-300';
+                let cardClass =
+                  'bg-[#F8FAFC] dark:bg-slate-800/80 border-2 border-[#E2E8F0] dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:border-teal-300';
 
-              if (!checked && isSelected) {
-                cardClass =
-                  'bg-[#E6F9F6] dark:bg-teal-950/60 border-2 border-[#00A896] text-[#00897B] dark:text-[#00BFA6] shadow-xs';
-              } else if (checked) {
-                if (isCorrectOption) {
+                if (!checked && isSelected) {
                   cardClass =
-                    'bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-300';
-                } else if (isSelected) {
-                  cardClass =
-                    'bg-rose-50 dark:bg-rose-950/60 border-2 border-rose-400 text-rose-700 dark:text-rose-300';
-                } else {
-                  cardClass =
-                    'bg-slate-50/70 dark:bg-slate-800/40 border-2 border-[#E2E8F0] dark:border-slate-700/60 text-slate-400 dark:text-slate-500 opacity-70';
+                    'bg-[#E6F9F6] dark:bg-teal-950/60 border-2 border-[#00A896] text-[#00897B] dark:text-[#00BFA6] shadow-xs';
+                } else if (checked) {
+                  if (opt.isCorrectOption) {
+                    cardClass =
+                      'bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-300';
+                  } else if (isSelected) {
+                    cardClass =
+                      'bg-rose-50 dark:bg-rose-950/60 border-2 border-rose-400 text-rose-700 dark:text-rose-300';
+                  } else {
+                    cardClass =
+                      'bg-slate-50/70 dark:bg-slate-800/40 border-2 border-[#E2E8F0] dark:border-slate-700/60 text-slate-400 dark:text-slate-500 opacity-70';
+                  }
                 }
-              }
 
-              const showSub =
-                Boolean(opt.subText) && (!hardMode || checked);
+                const showSub =
+                  currentQuestion.kind === 'choice' &&
+                  Boolean(opt.subText) &&
+                  (!hardMode || checked);
 
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  disabled={checked}
-                  onClick={() => setSelectedOptionId(opt.id)}
-                  className={`min-h-[116px] md:min-h-[132px] rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5 transition-all active:scale-[0.98] disabled:active:scale-100 ${cardClass}`}
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={checked}
+                    onClick={() => setSelectedOptionId(opt.id)}
+                    className={`${
+                      currentQuestion.kind === 'particle'
+                        ? 'min-h-[76px] md:min-h-[88px]'
+                        : 'min-h-[116px] md:min-h-[132px]'
+                    } rounded-2xl p-3 flex flex-col items-center justify-center text-center gap-1.5 transition-all active:scale-[0.98] disabled:active:scale-100 ${cardClass}`}
+                  >
+                    <span
+                      className={`font-jp font-extrabold leading-snug break-words ${
+                        opt.mainText.length > 10
+                          ? 'text-sm'
+                          : opt.mainText.length > 5
+                            ? 'text-lg'
+                            : 'text-2xl'
+                      }`}
+                    >
+                      {opt.mainText}
+                    </span>
+                    {showSub && (
+                      <span className="font-jp text-[11px] font-medium opacity-80 leading-tight">
+                        {opt.subText}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </section>
+          )}
+
+          {/* Interaction Area: Typing & Dictation Input */}
+          {(currentQuestion.kind === 'typing' ||
+            currentQuestion.kind === 'dictation') && (
+            <section className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3 shadow-2xs">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <label
+                  htmlFor="active-quiz-typing-input"
+                  className="text-xs font-bold text-slate-600 dark:text-slate-300"
                 >
-                  <span
-                    className={`font-jp font-extrabold leading-snug break-words ${
-                      opt.mainText.length > 10
-                        ? 'text-sm'
-                        : opt.mainText.length > 5
-                          ? 'text-lg'
-                          : 'text-2xl'
+                  Ketik Romaji atau langsung Kana/Kanji
+                </label>
+
+                {/* Quick Hiragana / Katakana switcher */}
+                <div
+                  role="group"
+                  aria-label="Pilih konversi huruf kana"
+                  className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700"
+                >
+                  <button
+                    type="button"
+                    disabled={checked}
+                    onClick={() => handleSwitchKanaTarget('hiragana')}
+                    aria-pressed={kanaTarget === 'hiragana'}
+                    title="Konversi Romaji ke Hiragana"
+                    className={`min-w-[44px] min-h-[44px] px-2.5 rounded-lg text-xs font-extrabold font-jp transition-all ${
+                      kanaTarget === 'hiragana'
+                        ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-2xs'
+                        : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
-                    {opt.mainText}
-                  </span>
-                  {showSub && (
-                    <span className="font-jp text-[11px] font-medium opacity-80 leading-tight">
-                      {opt.subText}
-                    </span>
+                    あ Hira
+                  </button>
+                  <button
+                    type="button"
+                    disabled={checked}
+                    onClick={() => handleSwitchKanaTarget('katakana')}
+                    aria-pressed={kanaTarget === 'katakana'}
+                    title="Konversi Romaji ke Katakana"
+                    className={`min-w-[44px] min-h-[44px] px-2.5 rounded-lg text-xs font-extrabold font-jp transition-all ${
+                      kanaTarget === 'katakana'
+                        ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-2xs'
+                        : 'text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    ア Kata
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative flex items-center gap-2">
+                <input
+                  id="active-quiz-typing-input"
+                  type="text"
+                  value={typedInput}
+                  disabled={checked}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder={
+                    kanaTarget === 'hiragana'
+                      ? 'Contoh: watashi, gakkou, ko-hi-...'
+                      : 'Contoh: ko-hi-, kamera, pasokon...'
+                  }
+                  onCompositionStart={() => {
+                    isComposingRef.current = true;
+                  }}
+                  onCompositionEnd={(e) => {
+                    isComposingRef.current = false;
+                    setTypedInput(e.currentTarget.value);
+                  }}
+                  onChange={(e) => handleTypedInputChange(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !isComposingRef.current) {
+                      e.preventDefault();
+                      handleCheckOrNext();
+                    }
+                  }}
+                  className={`min-h-[48px] w-full px-4 py-3 pr-12 rounded-xl border-2 font-jp text-lg font-bold transition-colors focus:outline-none ${
+                    checked
+                      ? lastRecord?.isCorrect
+                        ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-800 dark:text-emerald-200'
+                        : 'bg-rose-50 dark:bg-rose-950/50 border-rose-400 text-rose-800 dark:text-rose-200'
+                      : 'bg-slate-50 dark:bg-slate-900/70 border-[#E2E8F0] dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:border-[#00BFA6] focus:bg-white dark:focus:bg-slate-900'
+                  }`}
+                />
+
+                {!checked && typedInput.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setTypedInput('')}
+                    aria-label="Hapus ketikan"
+                    className="absolute right-2 min-w-[44px] min-h-[44px] rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center justify-center"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Tips: ketik dobel konsonan untuk っ (mis. <span className="font-jp font-semibold">gakkou</span>),{' '}
+                <span className="font-semibold">nn</span> atau <span className="font-semibold">n</span> sebelum konsonan untuk ん, dan{' '}
+                <span className="font-semibold">-</span> untuk bunyi panjang (ー).
+              </p>
+            </section>
+          )}
+
+          {/* Interaction Area: Sentence Ordering */}
+          {currentQuestion.kind === 'sentence_order' && (
+            <section className="space-y-3">
+              {/* Answer drop zone */}
+              <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-2.5 shadow-2xs">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                    Susunan Jawabanmu ({selectedChunkIds.length}/
+                    {currentQuestion.data.chunks.length})
+                  </p>
+                  {!checked && selectedChunkIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedChunkIds([])}
+                      className="min-h-[44px] px-2.5 text-xs font-bold text-rose-600 dark:text-rose-400 inline-flex items-center gap-1"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Reset</span>
+                    </button>
                   )}
-                </button>
-              );
-            })}
-          </section>
+                </div>
+
+                <div
+                  className={`min-h-[76px] rounded-xl border-2 border-dashed p-3 flex flex-wrap items-center gap-2 transition-colors ${
+                    checked
+                      ? lastRecord?.isCorrect
+                        ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-400'
+                        : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-400'
+                      : 'bg-slate-50/80 dark:bg-slate-900/50 border-slate-300 dark:border-slate-600'
+                  }`}
+                >
+                  {selectedChunkIds.length === 0 ? (
+                    <p className="text-xs text-slate-400 dark:text-slate-500">
+                      Ketuk potongan frasa di bawah sesuai urutan kalimat...
+                    </p>
+                  ) : (
+                    selectedChunkIds.map((chunkId) => {
+                      const chunk = currentQuestion.data.chunks.find(
+                        (c) => c.id === chunkId,
+                      );
+                      if (!chunk) return null;
+                      return (
+                        <button
+                          key={chunk.id}
+                          type="button"
+                          disabled={checked}
+                          onClick={() => handleToggleChunk(chunk.id)}
+                          className={`min-h-[44px] px-3.5 py-2 rounded-xl border font-jp text-base font-bold transition-all active:scale-95 disabled:active:scale-100 ${
+                            checked
+                              ? lastRecord?.isCorrect
+                                ? 'bg-emerald-100 dark:bg-emerald-900/60 border-emerald-400 text-emerald-800 dark:text-emerald-200'
+                                : 'bg-rose-100 dark:bg-rose-900/60 border-rose-400 text-rose-800 dark:text-rose-200'
+                              : 'bg-[#E6F9F6] dark:bg-teal-950/70 border-[#00A896] text-[#00897B] dark:text-[#00BFA6] shadow-2xs'
+                          }`}
+                        >
+                          {chunk.text}
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+
+              {/* Shuffled Chunk Bank */}
+              <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-2 shadow-2xs">
+                <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                  Potongan Frasa
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {currentQuestion.data.shuffledChunks.map((chunk) => {
+                    const isPlaced = selectedChunkIds.includes(chunk.id);
+                    return (
+                      <button
+                        key={chunk.id}
+                        type="button"
+                        disabled={checked || isPlaced}
+                        onClick={() => handleToggleChunk(chunk.id)}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl border font-jp text-base font-bold transition-all active:scale-95 disabled:active:scale-100 ${
+                          isPlaced
+                            ? 'bg-slate-100 dark:bg-slate-900/40 border-dashed border-slate-300 dark:border-slate-700 text-transparent select-none'
+                            : 'bg-slate-50 dark:bg-slate-900/80 border-[#E2E8F0] dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:border-[#00BFA6]'
+                        }`}
+                      >
+                        {chunk.text}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* Feedback Setelah Check */}
           {checked && lastRecord && (
@@ -803,16 +1757,91 @@ export function QuizView({
               ) : (
                 <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
               )}
-              <div className="space-y-1 text-xs min-w-0">
+
+              <div className="flex-1 space-y-1 text-xs min-w-0">
                 <p className="font-extrabold">
                   {lastRecord.isCorrect
-                    ? `Benar! +${10 + (combo >= 3 ? 5 : 0)} XP`
-                    : `Kurang tepat! Jawaban benar: ${currentQuestion.correctLabel}`}
+                    ? `Benar! +${lastRecord.earnedXp} XP`
+                    : `Kurang tepat! Jawaban benar: ${lastRecord.correctLabel}`}
                 </p>
-                <p className="leading-relaxed opacity-90 font-jp">
-                  {currentQuestion.explanation}
-                </p>
+
+                {currentQuestion.kind === 'choice' && (
+                  <p className="leading-relaxed opacity-90 font-jp">
+                    {currentQuestion.data.explanation}
+                  </p>
+                )}
+
+                {(currentQuestion.kind === 'typing' ||
+                  currentQuestion.kind === 'dictation') && (
+                  <div className="space-y-0.5 leading-relaxed">
+                    <p className="font-jp font-bold">
+                      Kata: {currentQuestion.data.japanese}
+                      {currentQuestion.data.furigana &&
+                        currentQuestion.data.furigana !==
+                          currentQuestion.data.japanese && (
+                          <span className="font-normal opacity-90">
+                            {' '}
+                            ({currentQuestion.data.furigana})
+                          </span>
+                        )}
+                    </p>
+                    <p className="opacity-95">
+                      Arti: {currentQuestion.data.meaning}
+                    </p>
+                    {!lastRecord.isCorrect && (
+                      <p className="font-jp opacity-90">
+                        Jawabanmu: {lastRecord.chosenLabel}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {currentQuestion.kind === 'particle' && (
+                  <div className="space-y-0.5 leading-relaxed">
+                    <p className="font-jp font-bold">
+                      {currentQuestion.data.fullSentence}
+                    </p>
+                    {currentQuestion.data.furigana !==
+                      currentQuestion.data.fullSentence && (
+                      <p className="font-jp opacity-85">
+                        {currentQuestion.data.furigana}
+                      </p>
+                    )}
+                    <p className="opacity-95">
+                      {currentQuestion.data.explanation}
+                    </p>
+                  </div>
+                )}
+
+                {currentQuestion.kind === 'sentence_order' && (
+                  <div className="space-y-1 leading-relaxed">
+                    <p className="font-jp font-bold">
+                      {currentQuestion.data.fullSentence}
+                    </p>
+                    {currentQuestion.data.furigana !==
+                      currentQuestion.data.fullSentence && (
+                      <p className="font-jp opacity-85">
+                        {currentQuestion.data.furigana}
+                      </p>
+                    )}
+                    <p className="opacity-95">
+                      Arti: {currentQuestion.data.meaning}
+                    </p>
+                    <p className="text-[11px] italic opacity-80 pt-0.5">
+                      Dalam bahasa Jepang, urutan frasa lain kadang juga tetap benar.
+                    </p>
+                  </div>
+                )}
               </div>
+
+              {lastRecord.audioText && (
+                <SpeakButton
+                  text={lastRecord.audioText}
+                  rate={progress.speechRate}
+                  voiceURI={progress.preferredVoiceURI}
+                  label="Dengar"
+                />
+              )}
             </div>
           )}
         </div>
@@ -827,7 +1856,7 @@ export function QuizView({
             <button
               type="button"
               onClick={() => setShowHint((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border transition-colors ${
+              className={`min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border transition-colors ${
                 showHint
                   ? 'bg-amber-100 border-amber-300 text-amber-800 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300'
                   : 'bg-slate-50 border-[#E2E8F0] text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300'
@@ -839,9 +1868,9 @@ export function QuizView({
 
             <button
               type="button"
-              disabled={!selectedOptionId}
+              disabled={!checked && !canCheckCurrentQuestion}
               onClick={handleCheckOrNext}
-              className="px-6 py-2.5 rounded-full bg-[#00796B] hover:bg-[#00695C] text-white font-extrabold text-xs shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+              className="min-h-[44px] px-7 py-2.5 rounded-full bg-[#00796B] hover:bg-[#00695C] text-white font-extrabold text-xs shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
               {!checked
                 ? 'Check'
@@ -865,11 +1894,44 @@ export function QuizView({
   const wrongRecords = records.filter((r) => !r.isCorrect);
 
   const handleRetryWrongOnly = () => {
-    const retryQuestions = wrongRecords
-      .map((r) =>
-        buildQuestionForItem(r.question.itemId, r.question.itemType, dataPool),
-      )
-      .filter((q): q is QuizQuestion => q !== null);
+    const retryQuestions: ActiveQuizQuestion[] = [];
+    for (const rec of wrongRecords) {
+      switch (rec.question.kind) {
+        case 'choice': {
+          const rebuilt = buildQuestionForItem(
+            rec.question.data.itemId,
+            rec.question.data.itemType,
+            dataPool,
+          );
+          if (rebuilt) retryQuestions.push({ kind: 'choice', data: rebuilt });
+          break;
+        }
+        case 'typing':
+        case 'dictation': {
+          const rebuilt = buildTypingQuestionForItem(
+            rec.question.data.itemId,
+            rec.question.kind,
+            dataPool,
+          );
+          if (rebuilt) {
+            retryQuestions.push({ kind: rec.question.kind, data: rebuilt });
+          }
+          break;
+        }
+        case 'particle':
+          retryQuestions.push({
+            kind: 'particle',
+            data: reshuffleParticleQuestion(rec.question.data),
+          });
+          break;
+        case 'sentence_order':
+          retryQuestions.push({
+            kind: 'sentence_order',
+            data: reshuffleSentenceOrderQuestion(rec.question.data),
+          });
+          break;
+      }
+    }
     startNewQuiz(retryQuestions);
   };
 
@@ -920,29 +1982,30 @@ export function QuizView({
           <div className="space-y-2.5">
             {wrongRecords.map((rec, idx) => (
               <div
-                key={`${rec.question.id}-${idx}`}
+                key={`${rec.question.data.id}-${idx}`}
                 className="bg-white dark:bg-slate-800/90 border border-rose-200/80 dark:border-rose-800/60 rounded-2xl p-3.5 space-y-1.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                      {rec.question.promptHighlight}
+                      {rec.promptSummary}
                     </p>
                     <p className="font-jp text-base font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">
-                      Jawaban benar: {rec.question.correctLabel}
-                      {rec.question.correctReading &&
-                      rec.question.correctReading !== rec.question.correctLabel
-                        ? ` (${rec.question.correctReading})`
+                      Jawaban benar: {rec.correctLabel}
+                      {rec.correctReading &&
+                      rec.correctReading !== rec.correctLabel
+                        ? ` (${rec.correctReading})`
                         : ''}
                     </p>
                     <p className="font-jp text-[11px] text-rose-600 dark:text-rose-400">
-                      Pilihanmu: {rec.chosenLabel}
+                      Jawabanmu: {rec.chosenLabel}
                     </p>
                   </div>
-                  {rec.question.audioText && (
+                  {rec.audioText && (
                     <SpeakButton
-                      text={rec.question.audioText}
+                      text={rec.audioText}
                       rate={progress.speechRate}
+                      voiceURI={progress.preferredVoiceURI}
                     />
                   )}
                 </div>
@@ -964,7 +2027,7 @@ export function QuizView({
           <button
             type="button"
             onClick={handleRetryWrongOnly}
-            className="w-full py-3.5 px-4 rounded-2xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform"
+            className="min-h-[48px] w-full py-3.5 px-4 rounded-2xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Ulangi yang Salah Saja ({wrongRecords.length} Soal)</span>
@@ -975,14 +2038,14 @@ export function QuizView({
           <button
             type="button"
             onClick={() => setPhase('setup')}
-            className="py-3 px-4 rounded-2xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs"
+            className="min-h-[44px] py-3 px-4 rounded-2xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs"
           >
             Pengaturan Quiz
           </button>
           <button
             type="button"
             onClick={onOpenReview}
-            className="py-3 px-4 rounded-2xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[#00897B] dark:text-[#00BFA6] font-bold text-xs"
+            className="min-h-[44px] py-3 px-4 rounded-2xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[#00897B] dark:text-[#00BFA6] font-bold text-xs"
           >
             Review Flashcard
           </button>

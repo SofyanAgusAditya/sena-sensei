@@ -18,6 +18,12 @@ import type {
   UserProgress,
   VocabItem,
 } from '../types/learning';
+import { triggerHaptic } from '../utils/haptic';
+import {
+  buildShuffledOptionsMap,
+  resolveShuffledOptions,
+} from '../utils/shuffleOptions';
+import { resolveSpeechText } from '../utils/speech';
 import { SpeakButton } from './SpeakButton';
 
 interface ChapterDetailViewProps {
@@ -56,6 +62,12 @@ export function ChapterDetailView({
   >({});
   const [dokkaiAnswer, setDokkaiAnswer] = useState<Record<string, number>>({});
   const [choukaiAnswer, setChoukaiAnswer] = useState<Record<string, number>>({});
+  const [shuffledDokkaiMap] = useState(() =>
+    buildShuffledOptionsMap(SESSIONS_DATA.dokkai),
+  );
+  const [shuffledChoukaiMap] = useState(() =>
+    buildShuffledOptionsMap(SESSIONS_DATA.choukai),
+  );
 
   const isChoukaiRevealed = (id: string) =>
     choukaiBlindMode
@@ -121,17 +133,21 @@ export function ChapterDetailView({
                   ? 'Tersimpan di Review Hari Ini'
                   : 'Simpan untuk Review Hari Ini'
               }
-              className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-colors ${
+              className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-colors ${
                 isBookmarked
                   ? 'bg-amber-50 border-amber-300 text-amber-500 dark:bg-amber-950/60 dark:border-amber-700'
                   : 'bg-slate-50 border-[#E2E8F0] text-slate-400 hover:text-amber-500 dark:bg-slate-700/60 dark:border-slate-600'
               }`}
             >
               <Bookmark
-                className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-500' : ''}`}
+                className={`w-4 h-4 ${isBookmarked ? 'fill-amber-500' : ''}`}
               />
             </button>
-            <SpeakButton text={item.japanese} rate={progress.speechRate} />
+            <SpeakButton
+              text={item.japanese}
+              furigana={item.furigana}
+              rate={progress.speechRate}
+            />
           </div>
         </div>
 
@@ -157,7 +173,7 @@ export function ChapterDetailView({
             type="button"
             onClick={onBack}
             aria-label="Kembali"
-            className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 active:scale-95 transition-transform shrink-0"
+            className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 active:scale-95 transition-transform shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -194,7 +210,7 @@ export function ChapterDetailView({
               key={tab.id}
               type="button"
               onClick={() => setActiveSubTab(tab.id)}
-              className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all ${
+              className={`min-h-[44px] py-2 px-2 rounded-lg text-xs font-bold transition-all ${
                 activeSubTab === tab.id
                   ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-2xs'
                   : 'text-slate-600 dark:text-slate-300'
@@ -335,7 +351,11 @@ export function ChapterDetailView({
                               {ex.meaning}
                             </p>
                           </div>
-                          <SpeakButton text={ex.japanese} rate={progress.speechRate} />
+                          <SpeakButton
+                            text={ex.japanese}
+                            furigana={ex.furigana}
+                            rate={progress.speechRate}
+                          />
                         </div>
                       ))}
                     </div>
@@ -350,8 +370,16 @@ export function ChapterDetailView({
         {activeSubTab === 'kanji' && (
           <div className="space-y-3">
             {chapterKanji.length === 0 ? (
-              <div className="bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 rounded-2xl p-4 text-xs text-slate-500 dark:text-slate-400">
-                Belum ada kanji yang terhubung langsung ke bab ini. Kamu tetap bisa membuka seluruh 616+ kanji di menu Kanji pada halaman Home.
+              <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-5 text-center space-y-2 shadow-2xs">
+                <div className="font-jp w-12 h-12 mx-auto rounded-2xl bg-[#FCE7F3] dark:bg-rose-950/60 text-[#E11D48] dark:text-rose-300 text-2xl font-bold flex items-center justify-center border border-rose-200/70 dark:border-rose-800/60">
+                  字
+                </div>
+                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Belum ada kanji khusus untuk Bab {chapter}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-md mx-auto">
+                  Kosakata utama bab ini tidak memakai kanji baru dari daftar JLPT N5–N3. Kamu tetap dapat mempelajari seluruh {dataPool.kanji.length} kanji lewat menu Kanji di halaman Home.
+                </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
@@ -415,7 +443,11 @@ export function ChapterDetailView({
                                 {ex.meaning}
                               </p>
                             </div>
-                            <SpeakButton text={ex.word} rate={progress.speechRate} />
+                            <SpeakButton
+                              text={ex.word}
+                              furigana={ex.reading}
+                              rate={progress.speechRate}
+                            />
                           </div>
                         ))}
                       </div>
@@ -456,7 +488,10 @@ export function ChapterDetailView({
               )}
               {chapterDokkai.map((doc) => {
                 const chosen = dokkaiAnswer[doc.id];
-                const fullText = doc.sentences.map((s) => s.japanese).join(' ');
+                const fullSpeechText = doc.sentences
+                  .map((s) => resolveSpeechText(s.furigana, s.japanese))
+                  .join(' ');
+                const shuffled = resolveShuffledOptions(shuffledDokkaiMap, doc);
                 return (
                   <div
                     key={doc.id}
@@ -472,7 +507,7 @@ export function ChapterDetailView({
                         </p>
                       </div>
                       <SpeakButton
-                        text={fullText}
+                        text={fullSpeechText}
                         rate={progress.speechRate}
                         label="Baca"
                         variant="teal"
@@ -504,9 +539,9 @@ export function ChapterDetailView({
                         Pertanyaan: {doc.question}
                       </p>
                       <div className="space-y-1.5">
-                        {doc.options.map((opt, optIdx) => {
+                        {shuffled.options.map((opt, optIdx) => {
                           const isSelected = chosen === optIdx;
-                          const isCorrect = optIdx === doc.correctIndex;
+                          const isCorrect = optIdx === shuffled.correctIndex;
                           let style =
                             'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-700 dark:text-slate-200';
                           if (chosen !== undefined) {
@@ -520,9 +555,13 @@ export function ChapterDetailView({
                           }
                           return (
                             <button
-                              key={optIdx}
+                              key={opt.originalIndex}
                               type="button"
                               onClick={() => {
+                                triggerHaptic(
+                                  isCorrect ? 'success' : 'error',
+                                  progress.hapticEnabled,
+                                );
                                 setDokkaiAnswer((prev) => ({
                                   ...prev,
                                   [doc.id]: optIdx,
@@ -531,9 +570,9 @@ export function ChapterDetailView({
                                   onMarkDokkaiComplete(doc.id);
                                 }
                               }}
-                              className={`w-full text-left px-3 py-2 rounded-xl border text-xs transition-all ${style}`}
+                              className={`min-h-[44px] w-full text-left px-3 py-2.5 rounded-xl border text-xs transition-all ${style}`}
                             >
-                              {opt}
+                              {opt.text}
                             </button>
                           );
                         })}
@@ -623,6 +662,10 @@ export function ChapterDetailView({
               {chapterChoukai.map((item) => {
                 const chosen = choukaiAnswer[item.id];
                 const isRevealed = isChoukaiRevealed(item.id);
+                const shuffled = resolveShuffledOptions(
+                  shuffledChoukaiMap,
+                  item,
+                );
                 return (
                   <div
                     key={item.id}
@@ -635,6 +678,7 @@ export function ChapterDetailView({
                     <div className="flex items-center justify-between flex-wrap gap-2 bg-teal-50/70 dark:bg-teal-950/35 border border-teal-100 dark:border-teal-800/50 rounded-xl p-2.5">
                       <SpeakButton
                         text={item.japanese}
+                        furigana={item.furigana}
                         rate={choukaiRate}
                         label={
                           choukaiRate === 0.75
@@ -646,7 +690,7 @@ export function ChapterDetailView({
                       <button
                         type="button"
                         onClick={() => toggleChoukaiReveal(item.id)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-teal-200/80 dark:border-teal-800 text-[11px] font-bold text-[#00897B] dark:text-[#00BFA6]"
+                        className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-teal-200/80 dark:border-teal-800 text-[11px] font-bold text-[#00897B] dark:text-[#00BFA6]"
                       >
                         {isRevealed ? (
                           <>
@@ -687,9 +731,9 @@ export function ChapterDetailView({
                         Pertanyaan: {item.question}
                       </p>
                       <div className="space-y-1.5">
-                        {item.options.map((opt, optIdx) => {
+                        {shuffled.options.map((opt, optIdx) => {
                           const isSelected = chosen === optIdx;
-                          const isCorrect = optIdx === item.correctIndex;
+                          const isCorrect = optIdx === shuffled.correctIndex;
                           let style =
                             'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-700 dark:text-slate-200';
                           if (chosen !== undefined) {
@@ -703,9 +747,13 @@ export function ChapterDetailView({
                           }
                           return (
                             <button
-                              key={optIdx}
+                              key={opt.originalIndex}
                               type="button"
                               onClick={() => {
+                                triggerHaptic(
+                                  isCorrect ? 'success' : 'error',
+                                  progress.hapticEnabled,
+                                );
                                 setChoukaiAnswer((prev) => ({
                                   ...prev,
                                   [item.id]: optIdx,
@@ -714,9 +762,9 @@ export function ChapterDetailView({
                                   onMarkChoukaiComplete(item.id);
                                 }
                               }}
-                              className={`w-full text-left px-3 py-2 rounded-xl border text-xs transition-all ${style}`}
+                              className={`min-h-[44px] w-full text-left px-3 py-2.5 rounded-xl border text-xs transition-all ${style}`}
                             >
-                              {opt}
+                              {opt.text}
                             </button>
                           );
                         })}
@@ -733,7 +781,7 @@ export function ChapterDetailView({
               <button
                 type="button"
                 onClick={() => onToggleChapterComplete(chapter)}
-                className={`w-full py-3.5 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all ${
+                className={`min-h-[48px] w-full py-3.5 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all ${
                   isCompleted
                     ? 'bg-emerald-500 text-white hover:bg-emerald-600'
                     : 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white hover:brightness-105'

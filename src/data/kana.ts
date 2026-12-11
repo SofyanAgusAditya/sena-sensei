@@ -1,3 +1,10 @@
+import type {
+  KanaQuizMode,
+  KanaQuizScript,
+  KanaStatRecord,
+  KanaStatsMap,
+} from '../types/learning';
+
 export interface KanaCell {
   hiragana: string;
   katakana: string;
@@ -5,6 +12,8 @@ export interface KanaCell {
 }
 
 export type KanaGroup = 'seion' | 'dakuon' | 'yoon';
+
+export const KANA_STATS_STORAGE_KEY = 'sena_kana_stats_v1';
 
 // 5-column grid (a, i, u, e, o). `null` preserves alignment for empty slots.
 export const SEION_ROWS: (KanaCell | null)[][] = [
@@ -183,3 +192,300 @@ export const YOON_ROWS: KanaCell[][] = [
     { hiragana: 'ぴょ', katakana: 'ピョ', romaji: 'pyo' },
   ],
 ];
+
+export interface KanaItem extends KanaCell {
+  group: KanaGroup;
+}
+
+export interface KanaQuizOption {
+  id: string;
+  label: string;
+  isCorrect: boolean;
+}
+
+export interface KanaQuizQuestion {
+  id: string;
+  mode: KanaQuizMode;
+  script: 'hiragana' | 'katakana';
+  group: KanaGroup;
+  kana: string;
+  romaji: string;
+  audioText: string;
+  options: KanaQuizOption[];
+  correctOptionId: string;
+}
+
+export function getKanaItemsByGroups(groups: KanaGroup[]): KanaItem[] {
+  const groupRows: Record<KanaGroup, (KanaCell | null)[][]> = {
+    seion: SEION_ROWS,
+    dakuon: DAKUON_ROWS,
+    yoon: YOON_ROWS,
+  };
+  const items: KanaItem[] = [];
+  for (const group of groups) {
+    for (const row of groupRows[group]) {
+      for (const cell of row) {
+        if (cell) {
+          items.push({ ...cell, group });
+        }
+      }
+    }
+  }
+  return items;
+}
+
+function shuffleArray<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getPhoneticKey(romaji: string): string {
+  return romaji === 'wo' ? 'o' : romaji;
+}
+
+function buildQuestionForTarget(
+  target: KanaItem,
+  targetScript: 'hiragana' | 'katakana',
+  mode: KanaQuizMode,
+  preferredPool: KanaItem[],
+  allPool: KanaItem[],
+): KanaQuizQuestion {
+  const targetKana =
+    targetScript === 'hiragana' ? target.hiragana : target.katakana;
+  const correctLabel = mode === 'kana_to_romaji' ? target.romaji : targetKana;
+
+  const usedLabels = new Set<string>([correctLabel]);
+  const usedRomaji = new Set<string>([target.romaji]);
+  const usedPhonetic = new Set<string>([getPhoneticKey(target.romaji)]);
+  const distractors: KanaQuizOption[] = [];
+
+  for (const pool of [preferredPool, allPool]) {
+    if (distractors.length >= 3) break;
+    for (const candidate of shuffleArray(pool)) {
+      if (distractors.length >= 3) break;
+      const candidateKana =
+        targetScript === 'hiragana' ? candidate.hiragana : candidate.katakana;
+      const candidateLabel =
+        mode === 'kana_to_romaji' ? candidate.romaji : candidateKana;
+      const phonetic = getPhoneticKey(candidate.romaji);
+
+      if (usedLabels.has(candidateLabel)) continue;
+      if (usedRomaji.has(candidate.romaji)) continue;
+      if (mode === 'audio_to_kana' && usedPhonetic.has(phonetic)) continue;
+
+      usedLabels.add(candidateLabel);
+      usedRomaji.add(candidate.romaji);
+      usedPhonetic.add(phonetic);
+      distractors.push({
+        id: `opt-${candidate.group}-${candidate.romaji}-${targetScript}`,
+        label: candidateLabel,
+        isCorrect: false,
+      });
+    }
+  }
+
+  const correctOptionId = `opt-${target.group}-${target.romaji}-${targetScript}`;
+  const correctOption: KanaQuizOption = {
+    id: correctOptionId,
+    label: correctLabel,
+    isCorrect: true,
+  };
+
+  return {
+    id: `kq-${mode}-${targetScript}-${target.romaji}-${Math.random().toString(36).slice(2, 7)}`,
+    mode,
+    script: targetScript,
+    group: target.group,
+    kana: targetKana,
+    romaji: target.romaji,
+    audioText: target.hiragana,
+    options: shuffleArray([correctOption, ...distractors]),
+    correctOptionId,
+  };
+}
+
+export function getAvailableKanaQuizPoolSize(
+  groups: KanaGroup[],
+  script: KanaQuizScript,
+): number {
+  const baseCount = getKanaItemsByGroups(groups).length;
+  return script === 'mixed' ? baseCount * 2 : baseCount;
+}
+
+export function generateKanaQuizQuestions(params: {
+  mode: KanaQuizMode;
+  groups: KanaGroup[];
+  script: KanaQuizScript;
+  count: number;
+}): KanaQuizQuestion[] {
+  const { mode, groups, script, count } = params;
+  if (groups.length === 0 || count <= 0) return [];
+
+  const allItems = getKanaItemsByGroups(['seion', 'dakuon', 'yoon']);
+  const selectedItems = getKanaItemsByGroups(groups);
+  if (selectedItems.length === 0) return [];
+
+  const targets: { item: KanaItem; itemScript: 'hiragana' | 'katakana' }[] = [];
+  for (const item of selectedItems) {
+    if (script === 'hiragana' || script === 'mixed') {
+      targets.push({ item, itemScript: 'hiragana' });
+    }
+    if (script === 'katakana' || script === 'mixed') {
+      targets.push({ item, itemScript: 'katakana' });
+    }
+  }
+
+  return shuffleArray(targets)
+    .slice(0, count)
+    .map(({ item, itemScript }) => {
+      const sameGroup = selectedItems.filter((c) => c.group === item.group);
+      return buildQuestionForTarget(
+        item,
+        itemScript,
+        mode,
+        sameGroup.length >= 4 ? sameGroup : selectedItems,
+        allItems,
+      );
+    });
+}
+
+export function regenerateKanaQuestion(
+  q: KanaQuizQuestion,
+): KanaQuizQuestion | null {
+  const allItems = getKanaItemsByGroups(['seion', 'dakuon', 'yoon']);
+  const match = allItems.find(
+    (item) =>
+      (q.script === 'hiragana' ? item.hiragana : item.katakana) === q.kana &&
+      item.group === q.group,
+  );
+  if (!match) return null;
+  const sameGroup = allItems.filter((c) => c.group === match.group);
+  return buildQuestionForTarget(
+    match,
+    q.script,
+    q.mode,
+    sameGroup,
+    allItems,
+  );
+}
+
+export function makeKanaStatKey(
+  script: 'hiragana' | 'katakana',
+  kana: string,
+): string {
+  return `${script}:${kana}`;
+}
+
+function sanitizeKanaStats(raw: unknown): KanaStatsMap {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const result: KanaStatsMap = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+    const item = value as Record<string, unknown>;
+    const kana = typeof item.kana === 'string' ? item.kana : '';
+    const romaji = typeof item.romaji === 'string' ? item.romaji : '';
+    const script =
+      item.script === 'hiragana' || item.script === 'katakana'
+        ? item.script
+        : null;
+    const group =
+      item.group === 'seion' ||
+      item.group === 'dakuon' ||
+      item.group === 'yoon'
+        ? item.group
+        : null;
+    if (!kana || !romaji || !script || !group) continue;
+
+    result[key] = {
+      kana,
+      romaji,
+      script,
+      group,
+      correct:
+        typeof item.correct === 'number' && Number.isFinite(item.correct)
+          ? Math.max(0, Math.floor(item.correct))
+          : 0,
+      wrong:
+        typeof item.wrong === 'number' && Number.isFinite(item.wrong)
+          ? Math.max(0, Math.floor(item.wrong))
+          : 0,
+    };
+  }
+  return result;
+}
+
+export function loadKanaStats(): KanaStatsMap {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(KANA_STATS_STORAGE_KEY);
+    if (!raw) return {};
+    return sanitizeKanaStats(JSON.parse(raw) as unknown);
+  } catch {
+    return {};
+  }
+}
+
+export function saveKanaStats(stats: KanaStatsMap): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(KANA_STATS_STORAGE_KEY, JSON.stringify(stats));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function clearKanaStats(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(KANA_STATS_STORAGE_KEY);
+  } catch {
+    // Ignore storage removal errors
+  }
+}
+
+export function recordKanaStat(
+  stats: KanaStatsMap,
+  params: {
+    kana: string;
+    romaji: string;
+    script: 'hiragana' | 'katakana';
+    group: KanaGroup;
+    isCorrect: boolean;
+  },
+): KanaStatsMap {
+  const key = makeKanaStatKey(params.script, params.kana);
+  const existing = stats[key];
+  const updated: KanaStatRecord = {
+    kana: params.kana,
+    romaji: params.romaji,
+    script: params.script,
+    group: params.group,
+    correct: (existing?.correct ?? 0) + (params.isCorrect ? 1 : 0),
+    wrong: (existing?.wrong ?? 0) + (params.isCorrect ? 0 : 1),
+  };
+  return {
+    ...stats,
+    [key]: updated,
+  };
+}
+
+export function getMostMissedKana(
+  stats: KanaStatsMap,
+  limit = 10,
+): KanaStatRecord[] {
+  return Object.values(stats)
+    .filter((rec) => rec.wrong > 0)
+    .sort((a, b) => {
+      if (b.wrong !== a.wrong) return b.wrong - a.wrong;
+      const totalA = a.correct + a.wrong;
+      const totalB = b.correct + b.wrong;
+      const accA = totalA > 0 ? a.correct / totalA : 0;
+      const accB = totalB > 0 ? b.correct / totalB : 0;
+      return accA - accB;
+    })
+    .slice(0, limit);
+}

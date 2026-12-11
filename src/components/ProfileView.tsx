@@ -1,20 +1,25 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   AlertCircle,
   ArrowUpCircle,
   Award,
+  BarChart3,
   Camera,
   CheckCircle2,
+  ChevronRight,
   Download,
   Edit3,
   Eye,
   Flame,
+  Info,
   Loader2,
   Moon,
   RefreshCw,
+  Share2,
   Sun,
   Trash2,
   Upload,
+  Vibrate,
   Volume2,
   WifiOff,
   Zap,
@@ -26,21 +31,42 @@ import {
   loadAvatarImageFile,
   type LoadedAvatarImage,
 } from '../utils/avatarImage';
-import { speakJapanese } from '../utils/speech';
-import { getLocalDateString } from '../utils/storage';
+import { triggerHaptic } from '../utils/haptic';
+import {
+  MISSING_JA_VOICE_HINT,
+  getJapaneseVoiceState,
+  speakJapanese,
+  subscribeJapaneseVoices,
+} from '../utils/speech';
+import {
+  DAILY_NEW_CARD_LIMIT_OPTIONS,
+  MAX_REVIEW_PER_SESSION_OPTIONS,
+  formatBackupDateId,
+  getLocalDateString,
+  getNewCardsIntroducedToday,
+} from '../utils/storage';
 import { AvatarCropModal } from './AvatarCropModal';
 
 interface ProfileViewProps {
   progress: UserProgress;
+  leechCount?: number;
+  onOpenStats: () => void;
   onSetDarkMode: (dark: boolean) => void;
   onSetShowFurigana: (show: boolean) => void;
   onSetSpeechRate: (rate: number) => void;
+  onSetPreferredVoiceURI: (voiceURI?: string) => void;
+  onSetHapticEnabled: (enabled: boolean) => void;
+  onSetDailyNewCardLimit: (limit: number | null) => void;
+  onSetMaxReviewPerSession: (limit: number | null) => void;
   onSetUserName: (name: string) => void;
   onSetAvatarDataUrl: (avatarDataUrl?: string) => void;
   onExportBackup: () => string;
+  onMarkBackupCompleted: () => void;
   onImportBackup: (raw: string) => { ok: true } | { ok: false; error: string };
   onResetProgress: () => void;
   pwaUpdate: PwaUpdateController;
+  scrollToBackup?: boolean;
+  onDidScrollToBackup?: () => void;
 }
 
 function getRankTitle(xp: number): string {
@@ -52,18 +78,38 @@ function getRankTitle(xp: number): string {
 
 export function ProfileView({
   progress,
+  leechCount = 0,
+  onOpenStats,
   onSetDarkMode,
   onSetShowFurigana,
   onSetSpeechRate,
+  onSetPreferredVoiceURI,
+  onSetHapticEnabled,
+  onSetDailyNewCardLimit,
+  onSetMaxReviewPerSession,
   onSetUserName,
   onSetAvatarDataUrl,
   onExportBackup,
+  onMarkBackupCompleted,
   onImportBackup,
   onResetProgress,
   pwaUpdate,
+  scrollToBackup = false,
+  onDidScrollToBackup,
 }: ProfileViewProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
+  const backupSectionRef = useRef<HTMLElement>(null);
+  const voiceState = useSyncExternalStore(
+    subscribeJapaneseVoices,
+    getJapaneseVoiceState,
+    getJapaneseVoiceState,
+  );
+  const canUseWebShare =
+    typeof navigator !== 'undefined' &&
+    typeof navigator.share === 'function' &&
+    typeof navigator.canShare === 'function' &&
+    typeof File !== 'undefined';
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState(progress.userName);
   const [isProcessingAvatar, setIsProcessingAvatar] = useState(false);
@@ -89,6 +135,7 @@ export function ProfileView({
   ).length;
   const totalSessionsDone =
     progress.completedChoukaiIds.length + progress.completedDokkaiIds.length;
+  const newCardsToday = getNewCardsIntroducedToday(progress);
 
   const initials =
     progress.userName
@@ -106,6 +153,15 @@ export function ProfileView({
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!scrollToBackup) return;
+    backupSectionRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+    onDidScrollToBackup?.();
+  }, [onDidScrollToBackup, scrollToBackup]);
 
   const resetAvatarInput = () => {
     if (avatarInputRef.current) {
@@ -164,17 +220,44 @@ export function ProfileView({
     });
   };
 
-  const handleExport = () => {
+  const handleExport = async () => {
     const json = onExportBackup();
+    const filename = `sena-sensei-backup-${getLocalDateString()}.json`;
+
+    if (canUseWebShare) {
+      try {
+        const file = new File([json], filename, { type: 'application/json' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: 'Backup Progres セナ先生 (Sena Sensei)',
+            text: 'File backup progres belajar セナ先生 (Sena Sensei).',
+            files: [file],
+          });
+          onMarkBackupCompleted();
+          setStatusMessage({
+            type: 'success',
+            text: 'Backup data JSON berhasil dibagikan!',
+          });
+          return;
+        }
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+        // Fallback to standard JSON download if share fails
+      }
+    }
+
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `sena-sensei-backup-${getLocalDateString()}.json`;
+    link.download = filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    onMarkBackupCompleted();
     setStatusMessage({
       type: 'success',
       text: 'Backup data JSON berhasil diunduh.',
@@ -259,7 +342,7 @@ export function ProfileView({
               <button
                 type="button"
                 onClick={handleSaveName}
-                className="px-3 py-1.5 rounded-xl bg-[#00897B] text-white text-xs font-bold shrink-0"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#00897B] text-white text-xs font-bold shrink-0"
               >
                 Simpan
               </button>
@@ -294,7 +377,7 @@ export function ProfileView({
               type="button"
               disabled={isProcessingAvatar}
               onClick={() => avatarInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800 text-[#00897B] dark:text-[#00BFA6] text-xs font-bold hover:brightness-95 active:scale-95 transition-all disabled:opacity-50"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800 text-[#00897B] dark:text-[#00BFA6] text-xs font-bold hover:brightness-95 active:scale-95 transition-all disabled:opacity-50"
             >
               <Camera className="w-3.5 h-3.5" />
               <span>{isProcessingAvatar ? 'Memproses...' : 'Ubah Foto'}</span>
@@ -310,7 +393,7 @@ export function ProfileView({
                     text: 'Foto profil dihapus. Kembali ke avatar inisial.',
                   });
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold hover:brightness-95 active:scale-95 transition-all disabled:opacity-50"
+                className="min-h-[44px] inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold hover:brightness-95 active:scale-95 transition-all disabled:opacity-50"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Hapus Foto</span>
@@ -359,6 +442,10 @@ export function ProfileView({
             </div>
             <p className="text-xl font-extrabold text-slate-900 dark:text-slate-100 mt-1">
               {progress.streak} Hari
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              Terpanjang: {Math.max(progress.longestStreak, progress.streak)}{' '}
+              hari
             </p>
           </div>
 
@@ -423,6 +510,34 @@ export function ProfileView({
             </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={onOpenStats}
+          className="min-h-[48px] w-full bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 hover:border-teal-300 dark:hover:border-teal-700 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-2xs active:scale-[0.99] transition-all"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6] flex items-center justify-center shrink-0">
+              <BarChart3 className="w-4 h-4" />
+            </span>
+            <div className="text-left min-w-0">
+              <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100 truncate">
+                Lihat Statistik Belajar Lengkap
+              </p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                Kalender aktivitas, akurasi, tahap SRS &amp; kartu bandel
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {leechCount > 0 && (
+              <span className="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-[10px] font-extrabold">
+                {leechCount} Bandel
+              </span>
+            )}
+            <ChevronRight className="w-4 h-4 text-slate-400" />
+          </div>
+        </button>
       </section>
 
       {/* Display & Audio Settings */}
@@ -503,9 +618,9 @@ export function ProfileView({
             </button>
           </div>
 
-          {/* Speech Speed */}
-          <div className="p-4 space-y-2.5">
-            <div className="flex items-center justify-between">
+          {/* Speech Speed & Japanese Voice Selection */}
+          <div className="p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   Kecepatan Suara (ja-JP)
@@ -517,11 +632,15 @@ export function ProfileView({
               <button
                 type="button"
                 onClick={() =>
-                  speakJapanese('おはようございます。にほんごをべんきょうしましょう。', {
-                    rate: progress.speechRate,
-                  })
+                  speakJapanese(
+                    'おはようございます。にほんごをべんきょうしましょう。',
+                    {
+                      rate: progress.speechRate,
+                      voiceURI: progress.preferredVoiceURI,
+                    },
+                  )
                 }
-                className="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6] text-xs font-bold"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6] text-xs font-bold shrink-0"
               >
                 Tes Suara
               </button>
@@ -536,7 +655,7 @@ export function ProfileView({
                   key={opt.rate}
                   type="button"
                   onClick={() => onSetSpeechRate(opt.rate)}
-                  className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition-all ${
+                  className={`min-h-[44px] py-2 px-2 rounded-xl text-[11px] font-bold border transition-all ${
                     Math.abs(progress.speechRate - opt.rate) < 0.05
                       ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white border-transparent'
                       : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -546,15 +665,197 @@ export function ProfileView({
                 </button>
               ))}
             </div>
+
+            {!voiceState.supported ? (
+              <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 px-3 py-2.5 flex items-start gap-2 text-xs text-amber-900 dark:text-amber-200">
+                <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <span>
+                  Browser ini tidak mendukung pemutaran suara Web Speech API.
+                </span>
+              </div>
+            ) : voiceState.voicesReady && !voiceState.hasJapaneseVoice ? (
+              <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 px-3 py-2.5 flex items-start gap-2 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <span>{MISSING_JA_VOICE_HINT}</span>
+              </div>
+            ) : voiceState.voices.length > 1 ? (
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-700/70 space-y-1.5">
+                <label
+                  htmlFor="ja-voice-select"
+                  className="block text-xs font-bold text-slate-800 dark:text-slate-100"
+                >
+                  Pilihan Suara Jepang (ja-JP)
+                </label>
+                <select
+                  id="ja-voice-select"
+                  value={
+                    voiceState.voices.some(
+                      (v) => v.voiceURI === progress.preferredVoiceURI,
+                    )
+                      ? (progress.preferredVoiceURI ?? '')
+                      : ''
+                  }
+                  onChange={(e) =>
+                    onSetPreferredVoiceURI(e.target.value || undefined)
+                  }
+                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#00BFA6]/50 focus:border-[#00BFA6]"
+                >
+                  <option value="">Otomatis (Default Sistem)</option>
+                  {voiceState.voices.map((voice) => (
+                    <option key={voice.voiceURI} value={voice.voiceURI}>
+                      {voice.name} ({voice.lang}
+                      {voice.localService ? ' • Offline' : ''})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              voiceState.voices.length === 1 && (
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Suara aktif: {voiceState.voices[0].name} (
+                  {voiceState.voices[0].lang})
+                </p>
+              )
+            )}
+          </div>
+
+          {/* Haptic Feedback Toggle */}
+          <div className="p-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 flex items-center justify-center shrink-0">
+                <Vibrate className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Efek Getar (Haptic)
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Getaran singkat saat jawaban benar atau salah
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={progress.hapticEnabled}
+              onClick={() => {
+                const next = !progress.hapticEnabled;
+                onSetHapticEnabled(next);
+                if (next) {
+                  triggerHaptic('light', true);
+                }
+              }}
+              className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${
+                progress.hapticEnabled
+                  ? 'bg-[#00BFA6]'
+                  : 'bg-slate-300 dark:bg-slate-600'
+              }`}
+            >
+              <span
+                className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                  progress.hapticEnabled ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* SRS Review Settings */}
+      <section className="space-y-2.5">
+        <h2 className="text-sm font-bold text-slate-800 dark:text-slate-200">
+          Pengaturan Review SRS
+        </h2>
+        <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl divide-y divide-slate-100 dark:divide-slate-700/80">
+          {/* Daily New Card Limit */}
+          <div className="p-4 space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Kartu baru per hari
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Batasi kartu baru yang diperkenalkan setiap hari
+                </p>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6] text-[11px] font-bold shrink-0">
+                {progress.dailyNewCardLimit === null
+                  ? `Hari ini: ${newCardsToday}`
+                  : `Hari ini: ${newCardsToday}/${progress.dailyNewCardLimit}`}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              {DAILY_NEW_CARD_LIMIT_OPTIONS.map((limit) => {
+                const active = progress.dailyNewCardLimit === limit;
+                return (
+                  <button
+                    key={limit === null ? 'unlimited' : limit}
+                    type="button"
+                    onClick={() => onSetDailyNewCardLimit(limit)}
+                    className={`min-h-[44px] py-2 px-2 rounded-xl text-[11px] font-bold border transition-all ${
+                      active
+                        ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white border-transparent'
+                        : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    {limit === null ? 'Tanpa batas' : limit}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Max Review Per Session */}
+          <div className="p-4 space-y-2.5">
+            <div>
+              <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                Maksimal review per sesi
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Batasi jumlah kartu review dalam satu sesi latihan
+              </p>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {MAX_REVIEW_PER_SESSION_OPTIONS.map((limit) => {
+                const active = progress.maxReviewPerSession === limit;
+                return (
+                  <button
+                    key={limit === null ? 'unlimited' : limit}
+                    type="button"
+                    onClick={() => onSetMaxReviewPerSession(limit)}
+                    className={`min-h-[44px] py-2 px-2 rounded-xl text-[11px] font-bold border transition-all ${
+                      active
+                        ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white border-transparent'
+                        : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    {limit === null ? 'Tanpa batas' : `${limit} kartu`}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Backup / Restore JSON */}
-      <section className="space-y-2.5">
-        <h2 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-          Backup &amp; Restore Data (JSON)
-        </h2>
+      <section ref={backupSectionRef} className="space-y-2.5 scroll-mt-6">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <h2 className="text-sm font-bold text-slate-800 dark:text-slate-200">
+            Backup &amp; Restore Data (JSON)
+          </h2>
+          <span
+            className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+              progress.lastBackupDate
+                ? 'bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6]'
+                : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+            }`}
+          >
+            {progress.lastBackupDate
+              ? `Backup terakhir: ${formatBackupDateId(progress.lastBackupDate)}`
+              : 'Belum pernah backup'}
+          </span>
+        </div>
 
         {statusMessage && (
           <div
@@ -570,23 +871,27 @@ export function ProfileView({
 
         <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3">
           <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            Simpan progres belajar, XP, streak, dan bookmark ke file JSON agar aman saat berpindah perangkat atau membersihkan cache browser.
+            Simpan progres belajar, XP, streak, suara pilihan, dan bookmark ke file JSON agar aman saat berpindah perangkat atau membersihkan cache browser.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <button
               type="button"
-              onClick={handleExport}
-              className="py-2.5 px-3 rounded-xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-transform"
+              onClick={() => void handleExport()}
+              className="min-h-[44px] py-2.5 px-3 rounded-xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-transform"
             >
-              <Download className="w-4 h-4" />
-              <span>Export JSON</span>
+              {canUseWebShare ? (
+                <Share2 className="w-4 h-4" />
+              ) : (
+                <Download className="w-4 h-4" />
+              )}
+              <span>Export Backup</span>
             </button>
 
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center justify-center gap-1.5 border border-[#E2E8F0] dark:border-slate-600 active:scale-[0.98] transition-transform"
+              className="min-h-[44px] py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center justify-center gap-1.5 border border-[#E2E8F0] dark:border-slate-600 active:scale-[0.98] transition-transform"
             >
               <Upload className="w-4 h-4" />
               <span>Import JSON</span>
@@ -611,7 +916,7 @@ export function ProfileView({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300"
+                    className="min-h-[44px] px-3 py-2 rounded-lg bg-white dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300"
                   >
                     Batal
                   </button>
@@ -625,7 +930,7 @@ export function ProfileView({
                         text: 'Progres belajar telah di-reset ke awal.',
                       });
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold"
+                    className="min-h-[44px] px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold"
                   >
                     Reset
                   </button>
@@ -635,7 +940,7 @@ export function ProfileView({
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="w-full py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center gap-1.5 transition-colors"
+                className="min-h-[44px] w-full py-2.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Reset Progres Belajar</span>
@@ -717,7 +1022,7 @@ export function ProfileView({
                 pwaUpdate.checkStatus === 'checking' || pwaUpdate.isUpdating
               }
               onClick={() => void pwaUpdate.checkForUpdate()}
-              className="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center justify-center gap-1.5 border border-[#E2E8F0] dark:border-slate-600 hover:bg-slate-200/75 dark:hover:bg-slate-600/80 active:scale-[0.98] transition-all disabled:opacity-55 disabled:cursor-not-allowed"
+              className="min-h-[44px] flex-1 py-2.5 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs flex items-center justify-center gap-1.5 border border-[#E2E8F0] dark:border-slate-600 hover:bg-slate-200/75 dark:hover:bg-slate-600/80 active:scale-[0.98] transition-all disabled:opacity-55 disabled:cursor-not-allowed"
             >
               {pwaUpdate.checkStatus === 'checking' ? (
                 <>
@@ -737,7 +1042,7 @@ export function ProfileView({
                 type="button"
                 disabled={pwaUpdate.isUpdating}
                 onClick={() => void pwaUpdate.applyUpdate()}
-                className="flex-1 py-2.5 px-3.5 rounded-xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs hover:brightness-105 active:scale-[0.98] transition-all disabled:opacity-80 disabled:cursor-wait"
+                className="min-h-[44px] flex-1 py-2.5 px-3.5 rounded-xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs hover:brightness-105 active:scale-[0.98] transition-all disabled:opacity-80 disabled:cursor-wait"
               >
                 {pwaUpdate.isUpdating ? (
                   <>

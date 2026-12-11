@@ -30,7 +30,7 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
               type="button"
               onClick={() => onSelectTab(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className="flex flex-col items-center justify-center py-1 rounded-xl transition-all active:scale-95"
+              className="min-h-[44px] flex flex-col items-center justify-center py-1 rounded-xl transition-all active:scale-95"
             >
               <span
                 className={`flex items-center justify-center w-10 h-7 rounded-full transition-all ${

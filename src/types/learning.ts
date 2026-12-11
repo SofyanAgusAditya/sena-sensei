@@ -114,6 +114,28 @@ export interface ReviewRecord {
   needsReview?: boolean;
 }
 
+export type ActivityCategory =
+  | 'vocab'
+  | 'kanji'
+  | 'bunpo'
+  | 'kana'
+  | 'conjugation'
+  | 'numbers';
+
+export interface CategoryAccuracyStat {
+  correct: number;
+  total: number;
+}
+
+export interface DailyActivityRecord {
+  date: string;
+  cardsReviewed: number;
+  quizAnswered: number;
+  quizCorrect: number;
+  studyMinutes: number;
+  categories: Partial<Record<ActivityCategory, CategoryAccuracyStat>>;
+}
+
 export interface UserProgress {
   version: number;
   userName: string;
@@ -121,14 +143,23 @@ export interface UserProgress {
   darkMode: boolean;
   showFurigana: boolean;
   speechRate: number;
+  preferredVoiceURI?: string;
+  hapticEnabled: boolean;
+  lastBackupDate?: string;
   xp: number;
   streak: number;
+  longestStreak: number;
   lastActiveDate: string;
+  dailyNewCardLimit: number | null;
+  maxReviewPerSession: number | null;
+  newCardsTodayCount: number;
+  newCardsTodayDate: string;
   completedChapters: number[];
   completedChoukaiIds: string[];
   completedDokkaiIds: string[];
   bookmarkedVocabIds: string[];
   reviewedItems: Record<string, ReviewRecord>;
+  dailyActivity: Record<string, DailyActivityRecord>;
 }
 
 export type TabId = 'home' | 'path' | 'quiz' | 'kana' | 'profile';
@@ -148,6 +179,7 @@ export interface SrsItemState {
   nextReviewDate: string;
   wrongCount: number;
   lastReviewed?: string;
+  suspended?: boolean;
 }
 
 export type SrsStoreMap = Record<string, SrsItemState>;
@@ -161,11 +193,85 @@ export type QuizCategory =
 
 export type QuizSourceMode = 'chapters' | 'wrong';
 
+export type QuizMode =
+  | 'choice'
+  | 'typing'
+  | 'dictation'
+  | 'particle'
+  | 'sentence_order'
+  | 'conjugation'
+  | 'numbers';
+
+export type TypingVocabFilter = 'all' | 'main' | 'reference';
+
+export type SentenceSourceFilter = 'all' | 'bunpo' | 'dokkai';
+
+export type KanaQuizMode =
+  | 'kana_to_romaji'
+  | 'romaji_to_kana'
+  | 'audio_to_kana';
+
+export type KanaQuizScript = 'hiragana' | 'katakana' | 'mixed';
+
+export interface KanaStatRecord {
+  kana: string;
+  romaji: string;
+  script: 'hiragana' | 'katakana';
+  group: 'seion' | 'dakuon' | 'yoon';
+  correct: number;
+  wrong: number;
+}
+
+export type KanaStatsMap = Record<string, KanaStatRecord>;
+
+export type VerbGroup = 1 | 2 | 3;
+
+export interface VerbEntry {
+  vocabId: string;
+  chapter: number;
+  japanese: string;
+  furigana: string;
+  meaning: string;
+  group: VerbGroup;
+}
+
+export type ConjugationForm =
+  | 'te'
+  | 'nai'
+  | 'ta'
+  | 'jisho'
+  | 'potential'
+  | 'volitional'
+  | 'imperative'
+  | 'conditional'
+  | 'passive'
+  | 'causative';
+
+export interface ConjugationRuleStat {
+  ruleKey: string;
+  ruleLabel: string;
+  form: ConjugationForm;
+  correct: number;
+  wrong: number;
+}
+
+export type ConjugationStatsMap = Record<string, ConjugationRuleStat>;
+
+export type NumbersCategory =
+  | 'big_numbers'
+  | 'dates'
+  | 'time'
+  | 'calendar_age'
+  | 'counters';
+
+export type NumbersQuizDirection = 'visual_to_kana' | 'audio_to_visual';
+
 export type SubView =
   | { type: 'chapter'; chapter: number; initialTab?: ChapterSubTab }
   | { type: 'choukai'; chapterFilter?: number }
   | { type: 'dokkai'; chapterFilter?: number }
-  | { type: 'review' }
+  | { type: 'review'; maxCards?: number; mode?: 'standard' | 'leech' }
+  | { type: 'stats' }
   | { type: 'kanji' }
   | { type: 'vocab' }
   | { type: 'bunpo' };

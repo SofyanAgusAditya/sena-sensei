@@ -13,10 +13,12 @@ import { QuizView } from './components/QuizView';
 import { ReviewView } from './components/ReviewView';
 import { Sidebar } from './components/Sidebar';
 import { SplashScreen } from './components/SplashScreen';
+import { StatsView } from './components/StatsView';
 import { UpdatePromptModal } from './components/UpdatePromptModal';
 import { VocabView } from './components/VocabView';
 import { useLearningStore } from './hooks/useLearningStore';
 import { usePwaUpdate } from './hooks/usePwaUpdate';
+import { getLeechSrsItems } from './services/srsService';
 import type { QuizSourceMode, SubView, TabId } from './types/learning';
 import { stopSpeech } from './utils/speech';
 
@@ -29,7 +31,12 @@ export function App() {
     markChoukaiComplete,
     markDokkaiComplete,
     rateSrsCard,
+    enrollSrsItem,
+    suspendSrsCard,
+    unsuspendSrsCard,
+    removeSrsCard,
     recordQuizOutcome,
+    recordPracticeAnswer,
     toggleBookmarkVocab,
     addCustomVocab,
     deleteCustomVocab,
@@ -40,6 +47,11 @@ export function App() {
     setDarkMode,
     setShowFurigana,
     setSpeechRate,
+    setPreferredVoiceURI,
+    setHapticEnabled,
+    markBackupCompleted,
+    setDailyNewCardLimit,
+    setMaxReviewPerSession,
     setUserName,
     setAvatarDataUrl,
     exportBackupJson,
@@ -52,8 +64,10 @@ export function App() {
   const [quizInitialMode, setQuizInitialMode] =
     useState<QuizSourceMode>('chapters');
   const [isQuizPlaying, setIsQuizPlaying] = useState(false);
+  const [scrollProfileToBackup, setScrollProfileToBackup] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const pwaUpdate = usePwaUpdate();
+  const leechCount = getLeechSrsItems(srsMap).length;
 
   const handleSplashFinish = useCallback(() => {
     setShowSplash(false);
@@ -123,24 +137,47 @@ export function App() {
         case 'review':
           return (
             <ReviewView
+              key={`${subView.mode ?? 'standard'}-${subView.maxCards ?? 'all'}`}
               progress={progress}
               srsMap={srsMap}
               dataPool={dataPool}
+              sessionLimit={subView.maxCards}
+              mode={subView.mode}
               onBack={() => setSubView(null)}
               onSetShowFurigana={setShowFurigana}
               onRateSrsCard={rateSrsCard}
+              onSuspendSrsCard={suspendSrsCard}
+              onRemoveSrsCard={removeSrsCard}
               onOpenPath={() => {
                 setSubView(null);
                 setActiveTab('path');
               }}
             />
           );
+        case 'stats':
+          return (
+            <StatsView
+              progress={progress}
+              srsMap={srsMap}
+              dataPool={dataPool}
+              onBack={() => setSubView(null)}
+              onStartLeechReview={() =>
+                setSubView({ type: 'review', mode: 'leech' })
+              }
+              onSuspendSrsCard={suspendSrsCard}
+              onUnsuspendSrsCard={unsuspendSrsCard}
+            />
+          );
         case 'kanji':
           return (
             <KanjiView
               kanjiList={dataPool.kanji}
+              srsMap={srsMap}
               speechRate={progress.speechRate}
               onBack={() => setSubView(null)}
+              onEnrollKanjiToSrs={(kanjiId) =>
+                enrollSrsItem(kanjiId, 'kanji')
+              }
               onAddCustomKanji={addCustomKanji}
               onDeleteCustomKanji={deleteCustomKanji}
             />
@@ -189,6 +226,11 @@ export function App() {
             onNavigateTab={handleSelectTab}
             onOpenSubView={handleOpenSubView}
             onStartWrongQuiz={handleStartWrongQuiz}
+            onOpenBackupSection={() => {
+              setSubView(null);
+              setScrollProfileToBackup(true);
+              setActiveTab('profile');
+            }}
           />
         );
       case 'path':
@@ -207,6 +249,7 @@ export function App() {
             dataPool={dataPool}
             initialSourceMode={quizInitialMode}
             onRecordQuizOutcome={recordQuizOutcome}
+            onRecordPracticeAnswer={recordPracticeAnswer}
             onOpenReview={() => handleOpenSubView({ type: 'review' })}
             onQuizPlayingChange={setIsQuizPlaying}
           />
@@ -216,6 +259,10 @@ export function App() {
           <KanaView
             dataPool={dataPool}
             speechRate={progress.speechRate}
+            hapticEnabled={progress.hapticEnabled}
+            onRecordKanaAnswer={(isCorrect) =>
+              recordPracticeAnswer('kana', isCorrect, 0)
+            }
             onOpenSubView={handleOpenSubView}
           />
         );
@@ -223,15 +270,24 @@ export function App() {
         return (
           <ProfileView
             progress={progress}
+            leechCount={leechCount}
+            onOpenStats={() => handleOpenSubView({ type: 'stats' })}
             onSetDarkMode={setDarkMode}
             onSetShowFurigana={setShowFurigana}
             onSetSpeechRate={setSpeechRate}
+            onSetPreferredVoiceURI={setPreferredVoiceURI}
+            onSetHapticEnabled={setHapticEnabled}
+            onSetDailyNewCardLimit={setDailyNewCardLimit}
+            onSetMaxReviewPerSession={setMaxReviewPerSession}
             onSetUserName={setUserName}
             onSetAvatarDataUrl={setAvatarDataUrl}
             onExportBackup={exportBackupJson}
+            onMarkBackupCompleted={markBackupCompleted}
             onImportBackup={importBackupJson}
             onResetProgress={resetProgress}
             pwaUpdate={pwaUpdate}
+            scrollToBackup={scrollProfileToBackup}
+            onDidScrollToBackup={() => setScrollProfileToBackup(false)}
           />
         );
     }

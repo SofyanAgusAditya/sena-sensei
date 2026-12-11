@@ -23,6 +23,7 @@
         "meaning": "bulan Januari"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Sebuah garis lurus tunggal — melambangkan angka 'satu'."
   },
   {
@@ -48,6 +49,7 @@
         "meaning": "bulan Februari"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Dua garis sejajar — melambangkan angka 'dua'."
   },
   {
@@ -73,6 +75,7 @@
         "meaning": "bulan Maret"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Tiga garis sejajar bertumpuk — melambangkan angka 'tiga'."
   },
   {
@@ -99,6 +102,7 @@
         "meaning": "bulan April"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Sebuah kotak dengan kaki yang terbelah dua — menyerupai jumlah 'empat'."
   },
   {
@@ -124,6 +128,7 @@
         "meaning": "bulan Mei"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Bentuknya seperti dua tangan yang bertemu di tengah — menghitung sampai 'lima' jari."
   },
   {
@@ -149,6 +154,7 @@
         "meaning": "bulan Juni"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Sebuah atap dengan dua kaki penyangga — melambangkan angka 'enam'."
   },
   {
@@ -174,6 +180,7 @@
         "meaning": "bulan Juli"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Sebuah garis yang dipotong menyilang seperti sabit — melambangkan angka 'tujuh'."
   },
   {
@@ -199,6 +206,7 @@
         "meaning": "bulan Agustus"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Dua garis yang melebar ke bawah seperti kaki gunung — angka 'delapan'."
   },
   {
@@ -225,6 +233,7 @@
         "meaning": "bulan September"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Bentuknya seperti kail yang melengkung, hampir mencapai sepuluh — angka 'sembilan'."
   },
   {
@@ -250,6 +259,7 @@
         "meaning": "bulan Oktober"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Garis vertikal dan horizontal yang bersilang membentuk tanda plus — angka 'sepuluh'."
   },
   {
@@ -273,6 +283,7 @@
         "meaning": "tiga ratus"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Angka satu di atas kanji 'putih' — setumpuk uang yang jumlahnya mencapai 'ratusan'."
   },
   {
@@ -296,6 +307,7 @@
         "meaning": "tiga ribu"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Seseorang yang berjalan membawa banyak sekali barang — jumlahnya mencapai 'ribuan'."
   },
   {
@@ -320,6 +332,7 @@
         "meaning": "pena tinta"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Bentuknya menyerupai kalajengking berkaki banyak — melambangkan jumlah yang sangat 'banyak'."
   },
   {
@@ -345,6 +358,7 @@
         "meaning": "air minum"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Bentuknya menyerupai aliran 'air' dengan percikan di kedua sisinya."
   },
   {
@@ -370,6 +384,7 @@
         "meaning": "kembang api"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Bentuknya menyerupai lidah 'api' yang menyala ke atas."
   },
   {
@@ -396,6 +411,7 @@
         "meaning": "pohon"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Bentuknya menyerupai batang 'pohon' lengkap dengan akar dan cabangnya."
   },
   {
@@ -419,6 +435,7 @@
         "meaning": "tempura"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Sebuah garis di atas kanji 'besar' — sesuatu yang membentang luas di atas kepala, yaitu 'langit'."
   },
   {
@@ -470,6 +487,7 @@
         "meaning": "Hokkaido"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Dua orang yang saling membelakangi — arah yang berlawanan dengan matahari, yaitu 'utara'."
   },
   {
@@ -495,6 +513,7 @@
         "meaning": "Tokyo"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Matahari yang terbit di balik sebatang pohon — arah 'timur' tempat matahari terbit."
   },
   {
@@ -520,6 +539,7 @@
         "meaning": "dunia barat"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Matahari yang masuk ke dalam sarang burung saat senja — arah 'barat' tempat matahari terbenam."
   },
   {
@@ -545,6 +565,7 @@
         "meaning": "pintu selatan"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Sebuah tenda yang menghadap ke arah datangnya udara hangat — arah 'selatan'."
   },
   {
@@ -570,6 +591,7 @@
         "meaning": "tangan kiri"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Tangan yang memegang penggaris tukang — tangan 'kiri' yang membantu mengukur pekerjaan."
   },
   {
@@ -596,6 +618,7 @@
         "meaning": "tangan kanan"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Tangan yang membawa makanan ke mulut — kebanyakan orang memakai tangan 'kanan'."
   },
   {
@@ -650,6 +673,7 @@
         "meaning": "bulan Januari"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Bentuknya menyerupai gambar 'bulan' sabit dengan dua garis di dalamnya."
   },
   {
@@ -675,6 +699,7 @@
         "meaning": "Gunung Fuji"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Bentuknya menyerupai tiga puncak 'gunung' yang berjajar."
   },
   {
@@ -700,6 +725,7 @@
         "meaning": "sungai kecil"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Tiga garis vertikal yang mengalir — menyerupai aliran 'sungai'."
   },
   {
@@ -725,6 +751,7 @@
         "meaning": "hujan lebat"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Titik-titik air yang jatuh dari balik awan di bawah langit — 'hujan'."
   },
   {
@@ -776,6 +803,7 @@
         "meaning": "dokter THT"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Bentuknya menyerupai gambar sepasang daun 'telinga'."
   },
   {
@@ -828,6 +856,7 @@
         "meaning": "ibu (orang lain)"
       }
     ],
+    "chapter": 24,
     "mnemonic": "Bentuknya menyerupai sosok wanita dengan dua titik di dada — seorang 'ibu' yang menyusui."
   },
   {
@@ -878,6 +907,7 @@
         "meaning": "wanita"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Bentuknya menyerupai sosok 'wanita' yang duduk bersimpuh dengan anggun."
   },
   {
@@ -904,6 +934,7 @@
         "meaning": "pria"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Sawah (kiri) dan tenaga (kanan) — sosok 'laki-laki' yang bekerja keras di sawah."
   },
   {
@@ -930,6 +961,7 @@
         "meaning": "anak perempuan"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Bentuknya menyerupai bayi yang dibedong dengan kepala besar — seorang 'anak'."
   },
   {
@@ -955,6 +987,7 @@
         "meaning": "SD"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Tiga garis kecil yang menyempit di tengah — melambangkan sesuatu yang 'kecil'."
   },
   {
@@ -980,6 +1013,7 @@
         "meaning": "Tiongkok"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Sebuah garis vertikal yang menembus tepat di 'tengah' sebuah kotak."
   },
   {
@@ -1006,6 +1040,7 @@
         "meaning": "orang dewasa"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Bentuknya menyerupai orang yang merentangkan tangan lebar-lebar — sesuatu yang 'besar'."
   },
   {
@@ -1032,6 +1067,7 @@
         "meaning": "menaikkan"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Garis pendek di atas garis panjang — menandai posisi 'atas'."
   },
   {
@@ -1059,6 +1095,7 @@
         "meaning": "menurunkan"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Garis pendek di bawah garis panjang — menandai posisi 'bawah'."
   },
   {
@@ -1118,6 +1155,7 @@
         "meaning": "melakukan/melaksanakan"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Sebuah persimpangan jalan tempat orang mulai 'pergi' ke berbagai arah."
   },
   {
@@ -1143,6 +1181,7 @@
         "meaning": "kunjungan belajar"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sepasang mata besar di atas kaki manusia — sosok yang sedang 'melihat' sesuatu."
   },
   {
@@ -1194,6 +1233,7 @@
         "meaning": "santapan"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Sebuah tudung saji yang menutupi semangkuk nasi — siap untuk 'dimakan'."
   },
   {
@@ -1245,6 +1285,7 @@
         "meaning": "hari libur"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Seseorang yang bersandar di samping sebatang pohon untuk 'beristirahat'."
   },
   {
@@ -1271,6 +1312,7 @@
         "meaning": "koran"
       }
     ],
+    "chapter": 2,
     "mnemonic": "Sebuah telinga di dalam pintu gerbang — menajamkan pendengaran untuk 'mendengar' sesuatu."
   },
   {
@@ -1296,6 +1338,7 @@
         "meaning": "tahun depan"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Bentuknya seperti tangkai gandum yang 'datang' setiap musim panen."
   },
   {
@@ -1349,6 +1392,7 @@
         "meaning": "telepon"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Kata-kata (kiri) dan lidah yang menjulur (kanan) — sedang 'berbicara' dengan lancar."
   },
   {
@@ -1375,6 +1419,7 @@
         "meaning": "pintu keluar"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Sebuah tunas yang tumbuh 'keluar' melewati batas tanahnya."
   },
   {
@@ -1400,6 +1445,7 @@
         "meaning": "kegiatan membaca"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Kata-kata (kiri) yang dipertunjukkan di depan umum (kanan) — kegiatan 'membaca' dengan lantang."
   },
   {
@@ -1426,6 +1472,7 @@
         "meaning": "pintu masuk"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Bentuknya seperti pintu yang mempersilakan seseorang untuk 'masuk'."
   },
   {
@@ -1451,6 +1498,7 @@
         "meaning": "kamus"
       }
     ],
+    "chapter": 2,
     "mnemonic": "Sebuah kuas yang digenggam di atas buku harian — sedang 'menulis' sesuatu."
   },
   {
@@ -1478,6 +1526,7 @@
         "meaning": "sore (PM)"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Sebuah tali yang mengikat langkah kaki dari arah belakang — melambangkan posisi 'sesudah/belakang'."
   },
   {
@@ -1503,6 +1552,7 @@
         "meaning": "SMA"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Bentuknya menyerupai menara bertingkat yang menjulang 'tinggi'."
   },
   {
@@ -1528,6 +1578,7 @@
         "meaning": "direktur"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Rambut panjang seorang tetua yang bertongkat — melambangkan sesuatu yang 'panjang'."
   },
   {
@@ -1554,6 +1605,7 @@
         "meaning": "warna putih"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Sebutir beras yang memancarkan cahaya — berwarna 'putih' bersih."
   },
   {
@@ -1581,6 +1633,7 @@
         "meaning": "lima menit"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Sebuah pedang yang membelah sesuatu menjadi beberapa bagian — 'membagi' waktu menjadi menit."
   },
   {
@@ -1634,6 +1687,7 @@
         "meaning": "di antara"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Sinar matahari yang menembus celah pintu gerbang — ruang kosong 'di antara' dua sisi."
   },
   {
@@ -1659,6 +1713,7 @@
         "meaning": "tahun depan"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Seseorang yang memanggul padi hasil panen — menandai satu siklus 'tahun'."
   },
   {
@@ -1684,6 +1739,7 @@
         "meaning": "hari ini"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Sebuah tutup yang menangkap dan menyimpan momen saat ini — waktu 'sekarang'."
   },
   {
@@ -1735,6 +1791,7 @@
         "meaning": "pagi (AM)"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Sebuah perahu yang melaju ke 'depan' meninggalkan yang lain di belakang."
   },
   {
@@ -1758,6 +1815,7 @@
         "meaning": "sore (PM)"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Bentuknya menyerupai alu penumbuk yang digunakan tepat saat matahari di 'tengah hari'."
   },
   {
@@ -1783,6 +1841,7 @@
         "meaning": "jam setengah empat"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Sebuah benda yang dibelah dua secara simetris — menjadi 'setengah'."
   },
   {
@@ -1808,6 +1867,7 @@
         "meaning": "luar negeri"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Bulan sabit yang tampak di 'luar' rumah pada waktu senja."
   },
   {
@@ -1831,6 +1891,7 @@
         "meaning": "kereta listrik"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Petir yang menyambar dari balik awan hujan — sumber tenaga 'listrik'."
   },
   {
@@ -1854,6 +1915,7 @@
         "meaning": "setiap tahun"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Seorang ibu yang mengulang rutinitas yang sama — melakukan sesuatu 'setiap' hari."
   },
   {
@@ -1879,6 +1941,7 @@
         "meaning": "sahabat"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Dua tangan yang saling menggenggam erat — ikatan 'persahabatan'."
   },
   {
@@ -1905,6 +1968,7 @@
         "meaning": "terkenal"
       }
     ],
+    "chapter": 2,
     "mnemonic": "Mulut yang memanggil seseorang di malam hari — memanggil 'nama' dalam gelap."
   },
   {
@@ -1930,6 +1994,7 @@
         "meaning": "uang"
       }
     ],
+    "chapter": 7,
     "mnemonic": "Bongkahan logam berharga yang terkubur di dalam tanah — 'emas/uang'."
   },
   {
@@ -1955,6 +2020,7 @@
         "meaning": "bulat"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Bingkai bundar yang menyerupai bentuk koin 'yen' yang bulat."
   },
   {
@@ -2005,6 +2071,7 @@
         "meaning": "cuaca"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Uap yang mengepul dari butiran beras yang sedang dimasak — melambangkan 'energi/semangat'."
   },
   {
@@ -2030,6 +2097,7 @@
         "meaning": "luar negeri"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Sebuah permata berharga yang dijaga di dalam batas wilayah — simbol kedaulatan sebuah 'negara'."
   },
   {
@@ -2053,6 +2121,7 @@
         "meaning": "SMA"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Kayu (kiri) yang disusun rapi bersilang (kanan) — bangunan tempat belajar, yaitu 'sekolah'."
   },
   {
@@ -2079,6 +2148,7 @@
         "meaning": "rapat"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Atap yang menyatukan orang-orang di bawahnya — tempat mereka 'bertemu'."
   },
   {
@@ -2105,6 +2175,7 @@
         "meaning": "bebas"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Bentuknya menyerupai hidung — orang Jepang menunjuk hidung saat bicara tentang 'diri sendiri'."
   },
   {
@@ -2130,6 +2201,7 @@
         "meaning": "pandai/mahir"
       }
     ],
+    "chapter": 2,
     "mnemonic": "Bentuknya menyerupai jari-jari tangan yang terentang."
   },
   {
@@ -2157,6 +2229,7 @@
         "meaning": "berkata"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Garis-garis di atas mulut melambangkan kata-kata yang keluar saat 'berkata'."
   },
   {
@@ -2182,6 +2255,7 @@
         "meaning": "anak muda"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Ingat sebagai 'orang' yang sedang melakukan suatu pekerjaan."
   },
   {
@@ -2207,6 +2281,7 @@
         "meaning": "bersamaan"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Bingkai kotak seperti cetakan yang menghasilkan bentuk 'sama' persis."
   },
   {
@@ -2232,6 +2307,7 @@
         "meaning": "cara pakai"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Menyerupai papan penunjuk arah/panah menunjukkan 'arah'."
   },
   {
@@ -2257,6 +2333,7 @@
         "meaning": "tujuan"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Bentuknya menyerupai gambar 'mata' yang berdiri tegak dengan bulu mata."
   },
   {
@@ -2280,6 +2357,7 @@
         "meaning": "alasan"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Permata (kiri) diatur rapi seperti di sebuah desa (kanan) — melambangkan 'tata cara/logika'."
   },
   {
@@ -2306,6 +2384,7 @@
         "meaning": "usaha keras"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Menyerupai otot lengan yang menekuk, melambangkan 'kekuatan'."
   },
   {
@@ -2331,6 +2410,7 @@
         "meaning": "tempat acara"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Tanah di sisi kiri, matahari terbit di kanan — 'tempat' terbuka yang disinari matahari."
   },
   {
@@ -2356,6 +2436,7 @@
         "meaning": "kenangan"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Ladang di atas hati — pikiran tumbuh dari hati seperti ladang yang subur."
   },
   {
@@ -2383,6 +2464,7 @@
         "meaning": "rumah"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Atap di atas seekor babi — dahulu rumah orang juga memelihara ternak di bawah atapnya."
   },
   {
@@ -2408,6 +2490,7 @@
         "meaning": "olahraga"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Sesuatu yang berat perlu tenaga besar untuk 'digerakkan'."
   },
   {
@@ -2432,6 +2515,7 @@
         "meaning": "kereta bawah tanah"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Tanah di kiri, ular melata di kanan — permukaan 'tanah/bumi' tempat ular merayap."
   },
   {
@@ -2457,6 +2541,7 @@
         "meaning": "pendidikan jasmani"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Orang di samping kata 'pokok/dasar' — tubuh adalah pokok dari seseorang."
   },
   {
@@ -2483,6 +2568,7 @@
         "meaning": "karangan"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Orang yang memotong bahan untuk 'membuat' sesuatu."
   },
   {
@@ -2508,6 +2594,7 @@
         "meaning": "perasaan"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Tangan memegang dupa di kuil — 'memegang' sesuatu dengan hati-hati."
   },
   {
@@ -2534,6 +2621,7 @@
         "meaning": "penjelasan"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Matahari dan bulan bersama membuat segalanya 'terang'."
   },
   {
@@ -2585,6 +2673,7 @@
         "meaning": "presentasi"
       }
     ],
+    "chapter": 31,
     "mnemonic": "Seperti anak panah dilepas dari busur — melambangkan 'keberangkatan' yang cepat."
   },
   {
@@ -2610,6 +2699,7 @@
         "meaning": "lega/tenang"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Bentuknya menyerupai gambar jantung/hati yang berdenyut."
   },
   {
@@ -2633,6 +2723,7 @@
         "meaning": "perhatian"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Suara yang keluar dari hati — 'maksud/ide' yang diungkapkan dari dalam hati."
   },
   {
@@ -2659,6 +2750,7 @@
         "meaning": "suhu"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Tangan yang mengukur di bawah atap — mengukur 'derajat/tingkat' sesuatu."
   },
   {
@@ -2684,6 +2776,7 @@
         "meaning": "pengetahuan"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Panah yang tepat sasaran seperti mulut yang bicara tepat — orang yang 'tahu' bicara dengan pasti."
   },
   {
@@ -2709,6 +2802,7 @@
         "meaning": "negeri/nasional"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Bentuknya seperti orang berdiri tegak dengan kaki merentang di atas tanah."
   },
   {
@@ -2735,6 +2829,7 @@
         "meaning": "lalu lintas"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Jalan yang melewati sebuah lorong — melambangkan 'lalu lintas'."
   },
   {
@@ -2759,6 +2854,7 @@
         "meaning": "cemas"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Menyerupai burung yang terbang menjauh — pergi, 'tidak' ada lagi di tempatnya."
   },
   {
@@ -2782,6 +2878,7 @@
         "meaning": "pegawai toko"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Mulut di atas lambang uang — 'pegawai' yang bekerja demi upah."
   },
   {
@@ -2808,6 +2905,7 @@
         "meaning": "makanan"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sapi di sebelah kiri melambangkan harta benda pada zaman dahulu."
   },
   {
@@ -2833,6 +2931,7 @@
         "meaning": "umum"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Matahari tepat di tengah papan sasaran — sebuah 'target' yang jelas."
   },
   {
@@ -2858,6 +2957,7 @@
         "meaning": "masalah/soal"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Mengetuk pintu sambil membuka mulut untuk 'bertanya'."
   },
   {
@@ -2883,6 +2983,7 @@
         "meaning": "urusan/keperluan"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Menyerupai wadah yang 'digunakan' untuk berbagai keperluan sehari-hari."
   },
   {
@@ -2935,6 +3036,7 @@
         "meaning": "sawah berair"
       }
     ],
+    "chapter": 25,
     "mnemonic": "Bentuknya persis petak-petak 'sawah' yang terlihat dari atas."
   },
   {
@@ -2962,6 +3064,7 @@
         "meaning": "sebagai gantinya"
       }
     ],
+    "chapter": 39,
     "mnemonic": "Orang membawa tombak berjaga bergiliran — saling 'menggantikan' tugas jaga."
   },
   {
@@ -2988,6 +3091,7 @@
         "meaning": "perawatan/bantuan"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Tiga batang garis yang disambung — melambangkan garis waktu antar 'generasi'."
   },
   {
@@ -3013,6 +3117,7 @@
         "meaning": "kematian"
       }
     ],
+    "chapter": 39,
     "mnemonic": "Tulang di samping orang yang berlutut — menggambarkan suasana 'kematian'."
   },
   {
@@ -3039,6 +3144,7 @@
         "meaning": "awal/mulai"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Gerbang yang didorong kedua tangan hingga 'terbuka'."
   },
   {
@@ -3064,6 +3170,7 @@
         "meaning": "masyarakat"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Altar di tempat orang berkumpul — kuil atau 'perusahaan' tempat orang berkumpul bekerja."
   },
   {
@@ -3090,6 +3197,7 @@
         "meaning": "gratis"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Menyerupai bulu-bulu yang terbakar menjadi abu — hilang menjadi 'tidak ada'."
   },
   {
@@ -3117,6 +3225,7 @@
         "meaning": "belajar"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Busur di samping seekor serangga bercangkang keras — melambangkan sesuatu yang 'kuat'."
   },
   {
@@ -3143,6 +3252,7 @@
         "meaning": "ruang kelas"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Anak yang dibimbing dengan tongkat oleh guru — proses 'mengajar'."
   },
   {
@@ -3168,6 +3278,7 @@
         "meaning": "bisbol"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sebuah desa di tepi 'padang' rumput yang luas."
   },
   {
@@ -3195,6 +3306,7 @@
         "meaning": "tahun baru"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Melangkah berhenti tepat pada satu garis lurus — melangkah 'dengan benar' tanpa menyimpang."
   },
   {
@@ -3221,6 +3333,7 @@
         "meaning": "kelulusan"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Rak alat musik dengan banyak alat tergantung — melambangkan 'pekerjaan' yang beragam."
   },
   {
@@ -3244,6 +3357,7 @@
         "meaning": "PR"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sesuatu yang benar tertulis jelas di halaman depan — 'judul/tema' utama."
   },
   {
@@ -3269,6 +3383,7 @@
         "meaning": "kedutaan besar"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Seorang pejabat yang disuruh menjalankan tugas — 'menyuruh/menggunakan' seseorang."
   },
   {
@@ -3294,6 +3409,7 @@
         "meaning": "referensi"
       }
     ],
+    "chapter": 25,
     "mnemonic": "Orang tua yang menopang tongkat sambil 'berpikir' dalam- dalam."
   },
   {
@@ -3317,6 +3433,7 @@
         "meaning": "batas"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Ladang yang dibagi menjadi petak-petak — batas-batas wilayah di 'dunia'."
   },
   {
@@ -3342,6 +3459,7 @@
         "meaning": "istimewa"
       }
     ],
+    "chapter": 36,
     "mnemonic": "Sebuah pedang di sisi kanan memotong sesuatu menjadi 'terpisah'."
   },
   {
@@ -3368,6 +3486,7 @@
         "meaning": "daerah asal"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Kepala di atas kaki manusia — bagian 'awal/asal' dari tubuh manusia."
   },
   {
@@ -3391,6 +3510,7 @@
         "meaning": "kurang dari"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Menyerupai seseorang yang menggunakan sebuah alat untuk mengerjakan sesuatu."
   },
   {
@@ -3416,6 +3536,7 @@
         "meaning": "undangan"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Berjalan menuju kuil lalu 'menunggu' di sana."
   },
   {
@@ -3441,6 +3562,7 @@
         "meaning": "aman"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Seorang wanita di bawah atap merasa 'aman dan tenang' di rumah."
   },
   {
@@ -3466,6 +3588,7 @@
         "meaning": "baru-baru ini"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Sebuah kapak yang jaraknya 'dekat' sehingga mudah diambil sambil berjalan."
   },
   {
@@ -3491,6 +3614,7 @@
         "meaning": "rajin/serius"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sepuluh mata melihat sesuatu — hal yang disaksikan banyak orang pasti 'benar/asli'."
   },
   {
@@ -3517,6 +3641,7 @@
         "meaning": "anak laki-laki"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Butiran pasir kecil yang terus berjatuhan — jumlahnya makin 'sedikit'."
   },
   {
@@ -3542,6 +3667,7 @@
         "meaning": "penting"
       }
     ],
+    "chapter": 7,
     "mnemonic": "Sebuah pedang di sisi kanan memotong tujuh bagian sekaligus."
   },
   {
@@ -3568,6 +3694,7 @@
         "meaning": "utama"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Sebuah lilin dengan api di atasnya — sang 'tuan/pemimpin' yang menerangi seperti lilin."
   },
   {
@@ -3593,6 +3720,7 @@
         "meaning": "kereta terakhir"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Seutas benang yang diikat simpul penutup di musim dingin — tanda 'selesai'."
   },
   {
@@ -3619,6 +3747,7 @@
         "meaning": "menyenangkan"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Alat musik kayu dengan lonceng kecil di atasnya — bermain musik terasa 'menyenangkan'."
   },
   {
@@ -3646,6 +3775,7 @@
         "meaning": "pelafalan"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Berdiri di atas matahari sambil berteriak keras — melambangkan 'suara'."
   },
   {
@@ -3671,6 +3801,7 @@
         "meaning": "Hokkaido"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Sebuah kepala yang berjalan menyusuri 'jalan'."
   },
   {
@@ -3697,6 +3828,7 @@
         "meaning": "kedatangan"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Mata yang mengawasi baju yang sudah 'dipakai' saat 'tiba' di tujuan."
   },
   {
@@ -3723,6 +3855,7 @@
         "meaning": "baik hati"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Sebatang pohon yang berdiri sambil mengawasi — seperti 'orang tua' yang mengawasi anaknya."
   },
   {
@@ -3749,6 +3882,7 @@
         "meaning": "memulai"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Seorang wanita yang 'memulai' sesuatu dengan sepenuh hati."
   },
   {
@@ -3774,6 +3908,7 @@
         "meaning": "mungkin"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Dua bulan yang bertumpuk — melambangkan jumlah yang 'banyak'."
   },
   {
@@ -3799,6 +3934,7 @@
         "meaning": "dengan cepat"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Matahari yang baru terbit di atas garis cakrawala — masih 'pagi/awal' hari."
   },
   {
@@ -3824,6 +3960,7 @@
         "meaning": "cara"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Seseorang yang mengabdi kepada atasannya — 'melayani/bekerja'."
   },
   {
@@ -3849,6 +3986,7 @@
         "meaning": "luar negeri"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Air yang mengalir setiap hari menuju 'laut'."
   },
   {
@@ -3874,6 +4012,7 @@
         "meaning": "omongan buruk"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Hati di bawah sesuatu yang bengkok dan tidak rapi — hati yang 'buruk'."
   },
   {
@@ -3900,6 +4039,7 @@
         "meaning": "dibatalkan"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Bentuknya seperti jejak kaki yang 'berhenti' di satu titik."
   },
   {
@@ -3927,6 +4067,7 @@
         "meaning": "penting"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Seseorang membawa beban besar di punggungnya — terasa 'berat'."
   },
   {
@@ -3951,6 +4092,7 @@
         "meaning": "rencana"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Kotak berpetak seperti bingkai yang digunakan pelukis untuk membuat 'gambar'."
   },
   {
@@ -3977,6 +4119,7 @@
         "meaning": "populasi"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Bentuk kotak sederhana menyerupai 'mulut' yang terbuka."
   },
   {
@@ -4002,6 +4145,7 @@
         "meaning": "hobi"
       }
     ],
+    "chapter": 18,
     "mnemonic": "Mulut yang mencicipi buah yang belum matang — merasakan 'rasa' yang baru."
   },
   {
@@ -4029,6 +4173,7 @@
         "meaning": "udara"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Mulut gua yang 'kosong' seluas langit."
   },
   {
@@ -4054,6 +4199,7 @@
         "meaning": "asal daerah"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Menyerupai seseorang yang perutnya membesar — bentuk 'badan/diri' seseorang."
   },
   {
@@ -4079,6 +4225,7 @@
         "meaning": "olahraga"
       }
     ],
+    "chapter": 18,
     "mnemonic": "Sebuah kendaraan berat yang berjalan 'membawa' barang."
   },
   {
@@ -4104,6 +4251,7 @@
         "meaning": "pulang ke negara asal"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Menyerupai seseorang yang membereskan rumah sebelum 'pulang'."
   },
   {
@@ -4130,6 +4278,7 @@
         "meaning": "mengumpulkan"
       }
     ],
+    "chapter": 18,
     "mnemonic": "Burung-burung yang hinggap 'berkumpul' di atas sebatang pohon."
   },
   {
@@ -4155,6 +4304,7 @@
         "meaning": "tiba-tiba"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Sebuah tangan yang mencengkeram erat hati — perasaan 'tergesa-gesa' yang mencekam."
   },
   {
@@ -4181,6 +4331,7 @@
         "meaning": "puas"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Lutut dengan tapak yang melangkah di bawahnya — bagian 'kaki'."
   },
   {
@@ -4206,6 +4357,7 @@
         "meaning": "kios"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Seorang pedagang yang berdiri menawarkan barang untuk 'dijual'."
   },
   {
@@ -4232,6 +4384,7 @@
         "meaning": "terjadi"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Diri sendiri yang langsung berlari setelah 'bangun' tidur."
   },
   {
@@ -4258,6 +4411,7 @@
         "meaning": "malam ini"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Atap malam yang menaungi seseorang yang beristirahat di 'malam' hari."
   },
   {
@@ -4281,6 +4435,7 @@
         "meaning": "biaya/tarif"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Beras yang ditimbang untuk dihitung 'biaya'-nya."
   },
   {
@@ -4304,6 +4459,7 @@
         "meaning": "istimewa"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Seekor sapi persembahan di kuil — hewan yang 'istimewa'."
   },
   {
@@ -4329,6 +4485,7 @@
         "meaning": "karya"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Tiga kotak yang bertumpuk seperti tumpukan 'barang' di gudang."
   },
   {
@@ -4354,6 +4511,7 @@
         "meaning": "rencana"
       }
     ],
+    "chapter": 2,
     "mnemonic": "Kata-kata yang dihitung satu per satu — proses 'menghitung' dengan cermat."
   },
   {
@@ -4379,6 +4537,7 @@
         "meaning": "kedai kopi"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sebuah atap yang menaungi 'toko' tempat berjualan."
   },
   {
@@ -4404,6 +4563,7 @@
         "meaning": "antar-jemput"
       }
     ],
+    "chapter": 7,
     "mnemonic": "Berjalan membawa sebuah persembahan untuk 'mengantar/mengirim'."
   },
   {
@@ -4427,6 +4587,7 @@
         "meaning": "suku bangsa"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Sebuah panah di bawah bendera — sekumpulan pasukan dari 'suku/keluarga' yang sama."
   },
   {
@@ -4453,6 +4614,7 @@
         "meaning": "kebudayaan"
       }
     ],
+    "chapter": 31,
     "mnemonic": "Menyerupai pola hiasan/motif tulisan yang membentuk sebuah 'kalimat'."
   },
   {
@@ -4476,6 +4638,7 @@
         "meaning": "pascasarjana"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Sebuah pagar yang mengelilingi 'lembaga' besar."
   },
   {
@@ -4501,6 +4664,7 @@
         "meaning": "sarapan"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Matahari terbit di antara rerumputan sebelum bulan tenggelam — suasana 'pagi'."
   },
   {
@@ -4526,6 +4690,7 @@
         "meaning": "sepeda"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Sebuah kendaraan yang rodanya 'berputar' untuk berpindah tempat."
   },
   {
@@ -4551,6 +4716,7 @@
         "meaning": "PNS"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Sesuatu yang dibagi rata untuk semua orang — milik 'umum/publik'."
   },
   {
@@ -4574,6 +4740,7 @@
         "meaning": "izin"
       }
     ],
+    "chapter": 35,
     "mnemonic": "Mulut yang mengatakan persetujuan resmi — 'boleh/dapat'."
   },
   {
@@ -4599,6 +4766,7 @@
         "meaning": "rumah sakit"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Seseorang berbaring demam di dalamnya — tanda terkena 'penyakit'."
   },
   {
@@ -4624,6 +4792,7 @@
         "meaning": "alamat"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Seseorang yang menetap di satu tempat — 'tinggal' menetap."
   },
   {
@@ -4649,6 +4818,7 @@
         "meaning": "toko buku"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Sebuah tubuh yang berlindung di bawah 'atap' bangunan."
   },
   {
@@ -4674,6 +4844,7 @@
         "meaning": "belanja"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sebuah jaring menangkap uang — mengumpulkan uang untuk 'membeli' sesuatu."
   },
   {
@@ -4700,6 +4871,7 @@
         "meaning": "ada/memiliki"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Sebuah tangan yang memegang daging — 'memiliki' makanan di tangan."
   },
   {
@@ -4726,6 +4898,7 @@
         "meaning": "mencoba"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Kata-kata yang diucapkan berkumpul dalam sebuah 'ujian/percobaan'."
   },
   {
@@ -4750,6 +4923,7 @@
         "meaning": "kualitas"
       }
     ],
+    "chapter": 34,
     "mnemonic": "Dua kapak di atas uang berharga — menilai 'kualitas/sifat' sebuah barang."
   },
   {
@@ -4773,6 +4947,7 @@
         "meaning": "ilmu kedokteran"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Sebuah kotak berisi anak panah menyerupai kotak obat seorang 'dokter'."
   },
   {
@@ -4798,6 +4973,7 @@
         "meaning": "terpantul/tampak"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Matahari yang memantulkan cahaya dari pusatnya — bayangan 'terpantul' jelas."
   },
   {
@@ -4823,6 +4999,7 @@
         "meaning": "ruang perpustakaan"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Sebuah atap yang menaungi 'kamar' tempat berhenti beristirahat."
   },
   {
@@ -4847,6 +5024,7 @@
         "meaning": "satu unit mesin"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Sebuah mulut di atas dasar — sebuah 'panggung/dudukan' tempat berbicara."
   },
   {
@@ -4871,6 +5049,7 @@
         "meaning": "ujian"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Seekor kuda yang diuji kemampuannya — proses 'pengujian/pengalaman'."
   },
   {
@@ -4897,6 +5076,7 @@
         "meaning": "penyanyi"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Dua mulut yang menguap membentuk melodi — bersama menyanyikan sebuah 'lagu'."
   },
   {
@@ -4923,6 +5103,7 @@
         "meaning": "masa lalu"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Tanah yang ditinggalkan seseorang — 'pergi' meninggalkan tempat."
   },
   {
@@ -4949,6 +5130,7 @@
         "meaning": "topan"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Seekor serangga yang terbawa hembusan — melambangkan 'angin' yang membawanya terbang."
   },
   {
@@ -4975,6 +5157,7 @@
         "meaning": "jalan-jalan"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Sedikit melangkah lalu berhenti sejenak — melambangkan langkah 'berjalan kaki'."
   },
   {
@@ -5000,6 +5183,7 @@
         "meaning": "iklan"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Sebuah atap yang membentang 'luas' menutupi area besar."
   },
   {
@@ -5023,6 +5207,7 @@
         "meaning": "akhir pekan"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Berjalan mengelilingi satu siklus penuh — satu putaran 'minggu'."
   },
   {
@@ -5048,6 +5233,7 @@
         "meaning": "menyalin/memotret"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sebuah atap yang menutupi cetakan di bawahnya — proses 'menyalin' sesuatu."
   },
   {
@@ -5073,6 +5259,7 @@
         "meaning": "melihat bunga sakura"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Tumbuhan yang berubah menjadi indah — mekar menjadi sekuntum 'bunga'."
   },
   {
@@ -5098,6 +5285,7 @@
         "meaning": "papan tulis"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Asap dari api yang membakar cerobong — meninggalkan jelaga berwarna 'hitam'."
   },
   {
@@ -5123,6 +5311,7 @@
         "meaning": "jawaban"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Sebilah bambu yang cocok seperti alat hitung untuk 'menjawab' soal."
   },
   {
@@ -5148,6 +5337,7 @@
         "meaning": "bayi"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Tanah yang terbakar api besar hingga menjadi berwarna 'merah'."
   },
   {
@@ -5174,6 +5364,7 @@
         "meaning": "pemandangan"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Seseorang di atas sesuatu yang selalu berubah — bervariasi seperti 'warna'."
   },
   {
@@ -5199,6 +5390,7 @@
         "meaning": "lingkungan setempat"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Sebuah sawah di samping jalan besar — gambaran sebuah 'kota kecil' pedesaan."
   },
   {
@@ -5222,6 +5414,7 @@
         "meaning": "warna perak"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Logam yang berkilau memantulkan cahaya — kilau warna 'perak'."
   },
   {
@@ -5246,6 +5439,7 @@
         "meaning": "tukang kayu"
       }
     ],
+    "chapter": 36,
     "mnemonic": "Bentuknya seperti sebuah palu tukang — alat 'kerajinan/konstruksi'."
   },
   {
@@ -5269,6 +5463,7 @@
         "meaning": "huruf"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Seorang anak di bawah atap yang sedang belajar menulis 'huruf'."
   },
   {
@@ -5294,6 +5489,7 @@
         "meaning": "minuman"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Makanan dengan mulut menganga — sedang 'minum' dengan lahap."
   },
   {
@@ -5319,6 +5515,7 @@
         "meaning": "pesanan"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Air yang dituang untuk sang pemilik dengan hati-hati — 'menuang' perlahan."
   },
   {
@@ -5344,6 +5541,7 @@
         "meaning": "pelari"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Seseorang yang melangkah cepat di atas tanah — sedang 'berlari'."
   },
   {
@@ -5368,6 +5566,7 @@
         "meaning": "Kyoto"
       }
     ],
+    "chapter": 50,
     "mnemonic": "Sebuah bangunan tinggi menyerupai istana megah di 'ibu kota'."
   },
   {
@@ -5393,6 +5592,7 @@
         "meaning": "bekas"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Sepuluh generasi mulut yang bercerita — kisah yang sudah 'lama/kuno'."
   },
   {
@@ -5416,6 +5616,7 @@
         "meaning": "negara Inggris"
       }
     ],
+    "chapter": 2,
     "mnemonic": "Sekuntum bunga yang mekar di tengah — melambangkan sesuatu yang 'unggul'."
   },
   {
@@ -5441,6 +5642,7 @@
         "meaning": "latihan"
       }
     ],
+    "chapter": 7,
     "mnemonic": "Sayap burung muda yang berlatih terbang di atas matahari — 'berlatih' seperti anak burung."
   },
   {
@@ -5467,6 +5669,7 @@
         "meaning": "kakak laki-laki (orang lain)"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Mulut besar di atas sepasang kaki — sang 'kakak' yang banyak memberi nasihat."
   },
   {
@@ -5490,6 +5693,7 @@
         "meaning": "pakaian ala barat"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Tubuh yang ditangani dengan hati-hati saat mengenakan 'pakaian'."
   },
   {
@@ -5516,6 +5720,7 @@
         "meaning": "bangunan"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Sebuah kuas yang bergerak maju merencanakan dan 'membangun' sesuatu."
   },
   {
@@ -5541,6 +5746,7 @@
         "meaning": "pemuda"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Tunas muda yang segar di atas sumur — warna hijau kebiruan yang segar."
   },
   {
@@ -5566,6 +5772,7 @@
         "meaning": "pelatihan"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Sebongkah batu yang diratakan hingga halus — 'mengasah' dengan teliti."
   },
   {
@@ -5591,6 +5798,7 @@
         "meaning": "surat"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Benang yang diolah dari kulit pohon menjadi lembaran 'kertas'."
   },
   {
@@ -5616,6 +5824,7 @@
         "meaning": "lab penelitian"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Sebuah gua yang didalami sampai ke ujungnya — 'meneliti' hingga tuntas."
   },
   {
@@ -5641,6 +5850,7 @@
         "meaning": "libur musim semi"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Matahari menyinari tunas yang mulai tumbuh — awal 'musim semi'."
   },
   {
@@ -5667,6 +5877,7 @@
         "meaning": "perpustakaan"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Sebuah bingkai berisi denah wilayah — sebuah 'peta/gambar' dalam bingkai."
   },
   {
@@ -5692,6 +5903,7 @@
         "meaning": "penginapan tradisional"
       }
     ],
+    "chapter": 35,
     "mnemonic": "Sebuah rombongan yang berjalan bersama membawa bendera dalam sebuah 'perjalanan'."
   },
   {
@@ -5715,6 +5927,7 @@
         "meaning": "daging sapi"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Bentuknya menyerupai irisan 'daging' lengkap dengan urat- uratnya."
   },
   {
@@ -5740,6 +5953,7 @@
         "meaning": "libur musim panas"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Seseorang berjalan di bawah terik matahari — suasana 'musim panas'."
   },
   {
@@ -5766,6 +5980,7 @@
         "meaning": "saudara kandung"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Tali yang dililitkan berurutan dari atas ke bawah — melambangkan urutan lahir sebagai 'adik'."
   },
   {
@@ -5791,6 +6006,7 @@
         "meaning": "anak anjing"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Bentuknya seperti gambar 'anjing' besar dengan satu titik ekor kecil."
   },
   {
@@ -5839,6 +6055,7 @@
         "meaning": "bioskop"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Makanan yang disajikan resmi di sebuah 'gedung' besar."
   },
   {
@@ -5864,6 +6081,7 @@
         "meaning": "peminjaman"
       }
     ],
+    "chapter": 7,
     "mnemonic": "Menggantikan uang sementara — 'meminjamkan' uang untuk sementara waktu."
   },
   {
@@ -5887,6 +6105,7 @@
         "meaning": "aula"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Tanah tempat berdirinya sebuah 'aula' yang megah dan tinggi."
   },
   {
@@ -5912,6 +6131,7 @@
         "meaning": "hutang"
       }
     ],
+    "chapter": 7,
     "mnemonic": "Seseorang yang sudah lama menunggu giliran untuk 'meminjam' sesuatu."
   },
   {
@@ -5937,6 +6157,7 @@
         "meaning": "ekuinoks musim gugur"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Padi yang mengering keemasan seperti terbakar — ciri khas 'musim gugur'."
   },
   {
@@ -5962,6 +6183,7 @@
         "meaning": "kakak perempuan (orang lain)"
       }
     ],
+    "chapter": 38,
     "mnemonic": "Seorang wanita yang selalu berhati-hati mengurus adik-adiknya sebagai 'kakak'."
   },
   {
@@ -6010,6 +6232,7 @@
         "meaning": "sate ayam"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Bentuknya menyerupai gambar 'burung' lengkap dengan sayap dan ekornya."
   },
   {
@@ -6035,6 +6258,7 @@
         "meaning": "makan malam"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Bentuknya seperti bulan sabit yang muncul di 'senja' hari."
   },
   {
@@ -6059,6 +6283,7 @@
         "meaning": "teh hitam"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Tumbuhan yang dipetik dari pohonnya menjadi daun 'teh'."
   },
   {
@@ -6085,6 +6310,7 @@
         "meaning": "toko ikan"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Bentuknya menyerupai gambar 'ikan' lengkap dengan sirip dan ekornya."
   },
   {
@@ -6110,6 +6336,7 @@
         "meaning": "saudara perempuan"
       }
     ],
+    "chapter": 38,
     "mnemonic": "Seorang wanita yang belum dewasa — sang 'adik perempuan' yang masih muda."
   },
   {
@@ -6133,6 +6360,7 @@
         "meaning": "belajar"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Tenaga yang dikerahkan penuh — 'berusaha' sekuat tenaga saat belajar."
   },
   {
@@ -6156,6 +6384,7 @@
         "meaning": "dunia barat"
       }
     ],
+    "chapter": 39,
     "mnemonic": "Air yang luas bagaikan menyeberangi 'samudra' menuju dunia barat."
   },
   {
@@ -6181,6 +6410,7 @@
         "meaning": "makan siang"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Matahari yang berada tepat di tengah hari — waktu makan 'siang'."
   },
   {
@@ -6206,6 +6436,7 @@
         "meaning": "susu sapi"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Bentuknya menyerupai kepala 'sapi' dengan tanduk yang melengkung."
   },
   {
@@ -6231,6 +6462,7 @@
         "meaning": "libur musim dingin"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Bongkahan es di bagian bawah menandakan udara beku — suasana 'musim dingin'."
   },
   {
@@ -6254,6 +6486,7 @@
         "meaning": "depan stasiun"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Seekor kuda yang beristirahat di tempat pemberhentian — sebuah 'stasiun'."
   },
   {
@@ -6277,6 +6510,7 @@
         "meaning": "pengobatan tradisional Tiongkok"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Air dari sungai besar di daratan 'Tiongkok/Han'."
   },
   {
@@ -6303,6 +6537,7 @@
         "meaning": "pemerintah"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Tangan (kanan) yang memukul lurus (kiri) — mengatur rakyat dengan tegas, yaitu 'pemerintahan'."
   },
   {
@@ -6326,6 +6561,7 @@
         "meaning": "diskusi, perdebatan"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Kata-kata (kiri) yang tepat/benar (kanan) — orang-orang saling bicara dalam 'musyawarah'."
   },
   {
@@ -6377,6 +6613,7 @@
         "meaning": "libur berturut-turut"
       }
     ],
+    "chapter": 24,
     "mnemonic": "Kendaraan (kanan) yang berjalan (radikal jalan, kiri) beriringan — 'berturut-turut' menyambung."
   },
   {
@@ -6401,6 +6638,7 @@
         "meaning": "mutlak, pasti"
       }
     ],
+    "chapter": 36,
     "mnemonic": "Dua sisi yang seimbang saling 'berhadapan' — sepasang yang setara."
   },
   {
@@ -6424,6 +6662,7 @@
         "meaning": "kamar"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Kota (kanan) yang dibagi menjadi wilayah-wilayah — sebuah 'bagian' dari keseluruhan."
   },
   {
@@ -6451,6 +6690,7 @@
         "meaning": "lulus (ujian)"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Mulut (bawah) yang menutup pas dengan tutupnya (atas) — dua hal yang 'cocok' bergabung."
   },
   {
@@ -6476,6 +6716,7 @@
         "meaning": "warga kota"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Sebuah tenda pasar di persimpangan jalan — pusat keramaian 'kota'."
   },
   {
@@ -6502,6 +6743,7 @@
         "meaning": "bagian dalam"
       }
     ],
+    "chapter": 24,
     "mnemonic": "Sesuatu yang masuk ke dalam sebuah bungkusan — melambangkan sisi 'dalam'."
   },
   {
@@ -6528,6 +6770,7 @@
         "meaning": "lawan bicara, partner"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Pohon (kiri) yang diamati dengan mata (kanan) — memandang 'wajah' satu sama lain."
   },
   {
@@ -6554,6 +6797,7 @@
         "meaning": "keputusan"
       }
     ],
+    "chapter": 30,
     "mnemonic": "Atap (atas) yang menaungi tempat yang 'tetap' (bawah) — sesuatu yang sudah 'ditetapkan'."
   },
   {
@@ -6581,6 +6825,7 @@
         "meaning": "berputar"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Sebuah pusaran di dalam kotak — sesuatu yang 'berputar' berulang kali."
   },
   {
@@ -6606,6 +6851,7 @@
         "meaning": "memilih"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Berjalan (radikal jalan) sambil menyerahkan (kanan) barang terbaik — 'memilih' yang paling cocok."
   },
   {
@@ -6632,6 +6878,7 @@
         "meaning": "Amerika Serikat"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Butiran-butiran kecil yang tersebar dari batang padi — melambangkan 'beras'."
   },
   {
@@ -6658,6 +6905,7 @@
         "meaning": "sebenarnya"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Atap (atas) yang menaungi harta (bawah) yang nyata — sebuah 'kenyataan' yang berisi."
   },
   {
@@ -6710,6 +6958,7 @@
         "meaning": "sama sekali (tidak)"
       }
     ],
+    "chapter": 30,
     "mnemonic": "Air (kiri) yang jebol menerobos tanggul (kanan) — sebuah keputusan yang tegas, 'memutuskan'."
   },
   {
@@ -6735,6 +6984,7 @@
         "meaning": "sama sekali"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Raja (王) yang menaungi 'seluruh' wilayahnya secara utuh."
   },
   {
@@ -6761,6 +7011,7 @@
         "meaning": "presentasi, pengumuman"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Bulu (毛) di atas pakaian — sesuatu yang tampak di 'permukaan' luar."
   },
   {
@@ -6786,6 +7037,7 @@
         "meaning": "bertarung"
       }
     ],
+    "chapter": 42,
     "mnemonic": "Tombak (kanan) yang diangkat dalam medan tempur — simbol 'perang' dan pertandingan."
   },
   {
@@ -6812,6 +7064,7 @@
         "meaning": "ekonomi"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Benang (kiri) yang terus memanjang tanpa putus — 'melewati' rentang waktu yang panjang."
   },
   {
@@ -6837,6 +7090,7 @@
         "meaning": "akhir-akhir ini"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Matahari (atas) yang mengambil (bawah) posisi tertinggi — 'paling' unggul di antara semua."
   },
   {
@@ -6862,6 +7116,7 @@
         "meaning": "ekspresi"
       }
     ],
+    "chapter": 18,
     "mnemonic": "Permata (kiri) yang berkilau tampak (kanan) jelas — sesuatu yang 'muncul' nyata saat ini."
   },
   {
@@ -6888,6 +7143,7 @@
         "meaning": "kondisi, nada"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Kata-kata (言) yang diselaraskan seperti nada musik — 'memeriksa' agar semuanya pas."
   },
   {
@@ -6914,6 +7170,7 @@
         "meaning": "perubahan"
       }
     ],
+    "chapter": 39,
     "mnemonic": "Seseorang berdiri (kiri) yang berbalik posisi (kanan) — melambangkan proses 'berubah'."
   },
   {
@@ -6940,6 +7197,7 @@
         "meaning": "hari itu juga"
       }
     ],
+    "chapter": 24,
     "mnemonic": "Sebuah anak panah yang tepat 'mengenai' sasarannya."
   },
   {
@@ -6963,6 +7221,7 @@
         "meaning": "kira-kira, sekitar"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Benang (kiri) yang diikat rapi (kanan) — sebuah ikatan 'janji' yang kuat."
   },
   {
@@ -6988,6 +7247,7 @@
         "meaning": "perdana menteri"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Gambar rambut di atas wajah dan mata — menggambarkan bagian 'kepala' dan leher."
   },
   {
@@ -7012,6 +7272,7 @@
         "meaning": "undang-undang"
       }
     ],
+    "chapter": 35,
     "mnemonic": "Air (kiri) yang mengalir mengikuti aturan alurnya — sebuah 'hukum' yang harus diikuti."
   },
   {
@@ -7038,6 +7299,7 @@
         "meaning": "wanita"
       }
     ],
+    "chapter": 47,
     "mnemonic": "Hati (kiri) yang terlahir (kanan) sejak lahir — 'sifat' dasar seseorang."
   },
   {
@@ -7063,6 +7325,7 @@
         "meaning": "penting"
       }
     ],
+    "chapter": 20,
     "mnemonic": "Pinggang (bawah) yang menopang seluruh tubuh (atas) — bagian yang paling 'penting'."
   },
   {
@@ -7086,6 +7349,7 @@
         "meaning": "batasan"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Pisau (kanan) yang memotong (kiri) sesuai pola — membentuk sebuah 'sistem' aturan."
   },
   {
@@ -7113,6 +7377,7 @@
         "meaning": "sembuh"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Air (kiri) yang ditata rapi (kanan) mengalir — 'memerintah' dan menenangkan seperti air tenang."
   },
   {
@@ -7138,6 +7403,7 @@
         "meaning": "kewajiban"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Tenaga penuh yang dikerahkan (力) untuk suatu 'tugas' yang harus diselesaikan."
   },
   {
@@ -7165,6 +7431,7 @@
         "meaning": "penyelesaian"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Sebuah tombak (戈) yang menyelesaikan tugasnya — akhirnya 'menjadi' selesai."
   },
   {
@@ -7189,6 +7456,7 @@
         "meaning": "jangka waktu"
       }
     ],
+    "chapter": 45,
     "mnemonic": "Bulan (月) yang berputar penuh siklus — menandai satu 'periode' waktu."
   },
   {
@@ -7214,6 +7482,7 @@
         "meaning": "membatalkan"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Tangan (kanan) yang meraih telinga (kiri) — dahulu berarti 'mengambil' sesuatu sebagai bukti."
   },
   {
@@ -7240,6 +7509,7 @@
         "meaning": "keadaan, kesempatan"
       }
     ],
+    "chapter": 26,
     "mnemonic": "Kota (kanan) yang menjadi pusat wilayah — sebuah 'ibu kota' yang megah."
   },
   {
@@ -7267,6 +7537,7 @@
         "meaning": "masakan Jepang"
       }
     ],
+    "chapter": 22,
     "mnemonic": "Padi (kiri) dan mulut (kanan) yang berbagi makanan bersama — hidup dalam 'harmoni' dan damai."
   },
   {
@@ -7292,6 +7563,7 @@
         "meaning": "pesawat terbang"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Kayu (kiri) yang dirangkai menjadi alat tenun rumit — sebuah 'mesin' penuh mekanisme."
   },
   {
@@ -7319,6 +7591,7 @@
         "meaning": "hari kerja biasa"
       }
     ],
+    "chapter": 42,
     "mnemonic": "Permukaan air yang tenang dan 'rata' — melambangkan kedamaian."
   },
   {
@@ -7345,6 +7618,7 @@
         "meaning": "menambahkan"
       }
     ],
+    "chapter": 26,
     "mnemonic": "Tenaga (力) yang ditambahkan lewat perkataan (口) — 'menambah' semangat."
   },
   {
@@ -7370,6 +7644,7 @@
         "meaning": "resepsionis"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Tangan atas menyerahkan sesuatu ke tangan bawah — proses 'menerima' sesuatu."
   },
   {
@@ -7396,6 +7671,7 @@
         "meaning": "kelanjutan"
       }
     ],
+    "chapter": 31,
     "mnemonic": "Benang (kiri) yang disambung terus (kanan) — 'melanjutkan' tanpa putus."
   },
   {
@@ -7421,6 +7697,7 @@
         "meaning": "kemajuan"
       }
     ],
+    "chapter": 31,
     "mnemonic": "Burung (隹) yang terbang berjalan (radikal jalan) ke depan — terus 'maju'."
   },
   {
@@ -7448,6 +7725,7 @@
         "meaning": "matematika"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Beras (米) yang dihitung satu per satu dengan tangan (kanan) — menentukan 'jumlah'."
   },
   {
@@ -7473,6 +7751,7 @@
         "meaning": "rekor, catatan"
       }
     ],
+    "chapter": 18,
     "mnemonic": "Kata-kata (言) yang ditata rapi (己) — sebuah cara untuk 'mencatat' kejadian."
   },
   {
@@ -7499,6 +7778,7 @@
         "meaning": "untuk pertama kalinya"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Kain (kiri) yang pertama kali dipotong dengan pisau (kanan) — langkah 'awal' membuat baju."
   },
   {
@@ -7525,6 +7805,7 @@
         "meaning": "menunjuk"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Tangan (kiri) beserta jari-jarinya (kanan) yang digunakan untuk 'menunjuk'."
   },
   {
@@ -7574,6 +7855,7 @@
         "meaning": "cabang toko"
       }
     ],
+    "chapter": 31,
     "mnemonic": "Sebuah ranting (十) yang dipegang tangan (又) — 'menopang' agar tidak jatuh."
   },
   {
@@ -7623,6 +7905,7 @@
         "meaning": "skor"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Empat percikan api kecil di bawah — masing-masing sebuah 'titik' kecil."
   },
   {
@@ -7648,6 +7931,7 @@
         "meaning": "laporan"
       }
     ],
+    "chapter": 41,
     "mnemonic": "Tangan yang menangkap dan menyerahkan berita — menyampaikan sebuah 'laporan'."
   },
   {
@@ -7673,6 +7957,7 @@
         "meaning": "selesai"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Air (kiri) yang berhasil diseberangi dengan selamat — sebuah urusan yang telah 'selesai'."
   },
   {
@@ -7698,6 +7983,7 @@
         "meaning": "aktivitas"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Air (kiri) yang mengalir deras dan bertenaga — simbol sesuatu yang 'hidup' aktif."
   },
   {
@@ -7723,6 +8009,7 @@
         "meaning": "naskah"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Sebuah mata air yang keluar dari bawah tebing — sumber 'asal' segalanya."
   },
   {
@@ -7826,6 +8113,7 @@
         "meaning": "pertukaran"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Dua kaki yang saling bersilangan — melambangkan 'bertukar' dan bergaul."
   },
   {
@@ -7849,6 +8137,7 @@
         "meaning": "dana"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Berikutnya (次) berupa harta (貝) yang disiapkan — 'modal' untuk masa depan."
   },
   {
@@ -7874,6 +8163,7 @@
         "meaning": "reservasi"
       }
     ],
+    "chapter": 18,
     "mnemonic": "Sebuah alat tenun yang disiapkan lebih dulu — merencanakan 'sebelumnya'."
   },
   {
@@ -7900,6 +8190,7 @@
         "meaning": "seberang, sana"
       }
     ],
+    "chapter": 35,
     "mnemonic": "Sebuah jendela pada rumah yang 'menghadap' ke satu arah tertentu."
   },
   {
@@ -7925,6 +8216,7 @@
         "meaning": "saat, batas"
       }
     ],
+    "chapter": 18,
     "mnemonic": "Bukit (kiri) yang menjadi 'batas' perjumpaan antar dua wilayah."
   },
   {
@@ -7950,6 +8242,7 @@
         "meaning": "seenaknya, sesuka hati"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Kekuatan (力) tubuh (kiri) yang berhasil mengungguli lawan — 'menang'."
   },
   {
@@ -8103,6 +8396,7 @@
         "meaning": "referensi"
       }
     ],
+    "chapter": 26,
     "mnemonic": "Cahaya bintang di atas seseorang yang bersujud — datang 'hadir' dengan hormat."
   },
   {
@@ -8128,6 +8422,7 @@
         "meaning": "pemanfaatan"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Padi (禾) yang dipotong pisau (⺉) tajam — hasil panen yang menguntungkan."
   },
   {
@@ -8153,6 +8448,7 @@
         "meaning": "acara TV"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Benang (kiri) yang dijalin membentuk sebuah 'kelompok' rapi."
   },
   {
@@ -8176,6 +8472,7 @@
         "meaning": "percaya"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Perkataan seseorang (kanan) yang bisa dipegang orang (kiri) — dasar untuk 'percaya'."
   },
   {
@@ -8201,6 +8498,7 @@
         "meaning": "keberadaan"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Tanah (土) tempat sesuatu tumbuh dan 'berada'."
   },
   {
@@ -8224,6 +8522,7 @@
         "meaning": "counter untuk perkara"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Seseorang (kiri) dan seekor sapi (kanan) — sebuah 'perkara' yang dibicarakan."
   },
   {
@@ -8250,6 +8549,7 @@
         "meaning": "kedua sisi"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Orang (kiri) yang berdiri di 'sisi' sebuah aturan (kanan)."
   },
   {
@@ -8275,6 +8575,7 @@
         "meaning": "mempercayakan"
       }
     ],
+    "chapter": 48,
     "mnemonic": "Orang (kiri) yang dipercaya memikul beban (壬) — sebuah 'tugas' penting."
   },
   {
@@ -8300,6 +8601,7 @@
         "meaning": "pindah rumah"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Busur (弓) dengan tali yang ditarik lurus — gerakan 'menarik'."
   },
   {
@@ -8350,6 +8652,7 @@
         "meaning": "alamat"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Pintu (kiri) menuju sebuah kapak (kanan) yang tersimpan di suatu 'tempat'."
   },
   {
@@ -8377,6 +8680,7 @@
         "meaning": "kali berikutnya"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Seseorang yang menguap menanti giliran — menunggu urutan 'berikutnya'."
   },
   {
@@ -8400,6 +8704,7 @@
         "meaning": "tahun lalu"
       }
     ],
+    "chapter": 41,
     "mnemonic": "Matahari (kiri) yang telah lewat (kanan) — hari yang sudah 'lampau'."
   },
   {
@@ -8423,6 +8728,7 @@
         "meaning": "karya ilmiah"
       }
     ],
+    "chapter": 42,
     "mnemonic": "Kata-kata (言) yang disusun runtut (侖) — sebuah 'argumen' yang logis."
   },
   {
@@ -8446,6 +8752,7 @@
         "meaning": "instansi pemerintah"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Atap (atas) yang menaungi sekelompok orang penting — para 'pejabat' negara."
   },
   {
@@ -8472,6 +8779,7 @@
         "meaning": "peningkatan"
       }
     ],
+    "chapter": 43,
     "mnemonic": "Tanah (kiri) yang ditumpuk berlapis-lapis (kanan) — jumlahnya terus 'bertambah'."
   },
   {
@@ -8498,6 +8806,7 @@
         "meaning": "petugas"
       }
     ],
+    "chapter": 45,
     "mnemonic": "Orang (kiri) yang terikat benang (kanan) pada tugasnya — menjadi 'petugas' yang bertanggung jawab."
   },
   {
@@ -8521,6 +8830,7 @@
         "meaning": "terharu"
       }
     ],
+    "chapter": 50,
     "mnemonic": "Perasaan (心) yang penuh (咸) memenuhi hati — sebuah 'perasaan' mendalam."
   },
   {
@@ -8546,6 +8856,7 @@
         "meaning": "keadaan, situasi"
       }
     ],
+    "chapter": 41,
     "mnemonic": "Hati (kiri) yang bersih tulus (青) — mengungkapkan 'emosi' yang murni."
   },
   {
@@ -8623,6 +8934,7 @@
         "meaning": "sangat, berat"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Benang kusut yang mengalami transformasi — proses 'berubah' menjadi bentuk baru."
   },
   {
@@ -8648,6 +8960,7 @@
         "meaning": "pukulan, dampak"
       }
     ],
+    "chapter": 36,
     "mnemonic": "Tangan (kiri) yang paku (丁) — gerakan 'memukul' dengan tegas."
   },
   {
@@ -8675,6 +8988,7 @@
         "meaning": "langsung"
       }
     ],
+    "chapter": 20,
     "mnemonic": "Mata (目) yang memandang lurus tanpa berbelok — sikap 'langsung' dan jujur."
   },
   {
@@ -8698,6 +9012,7 @@
         "meaning": "orang tua"
       }
     ],
+    "chapter": 11,
     "mnemonic": "Sebuah timbangan dengan dua sisi seimbang — melambangkan 'kedua' belah pihak."
   },
   {
@@ -8721,6 +9036,7 @@
         "meaning": "metode, format"
       }
     ],
+    "chapter": 31,
     "mnemonic": "Tombak (弋) yang digunakan dalam ritual formal — sebuah 'upacara' resmi."
   },
   {
@@ -8747,6 +9063,7 @@
         "meaning": "memang benar"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Batu (kiri) yang keras dan kokoh — sesuatu yang sudah 'dipastikan' benar."
   },
   {
@@ -8773,6 +9090,7 @@
         "meaning": "buah-buahan"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Sebuah pohon dengan buah bulat di puncaknya — melambangkan 'buah' hasil kerja keras."
   },
   {
@@ -8796,6 +9114,7 @@
         "meaning": "mudah"
       }
     ],
+    "chapter": 44,
     "mnemonic": "Rumah (atap) yang menampung banyak isi di dalamnya — kandungan atau 'isi'."
   },
   {
@@ -8821,6 +9140,7 @@
         "meaning": "pasti"
       }
     ],
+    "chapter": 35,
     "mnemonic": "Sebuah hati yang ditembus panah lurus — keyakinan yang 'pasti' tanpa ragu."
   },
   {
@@ -8844,6 +9164,7 @@
         "meaning": "ceramah, kuliah umum"
       }
     ],
+    "chapter": 49,
     "mnemonic": "Air (kiri) yang mengalir memperluas (kanan) cerita — sebuah 'pertunjukan' yang megah."
   },
   {
@@ -8869,6 +9190,7 @@
         "meaning": "berlalunya waktu"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Langkah kaki (kanan) yang berjalan melewati waktu — menghitung 'usia' seseorang."
   },
   {
@@ -8894,6 +9216,7 @@
         "meaning": "persaingan"
       }
     ],
+    "chapter": 42,
     "mnemonic": "Dua tangan yang saling menarik satu benda — sedang 'bertengkar' memperebutkannya."
   },
   {
@@ -8965,6 +9288,7 @@
         "meaning": "peringkat pertama"
       }
     ],
+    "chapter": 45,
     "mnemonic": "Orang (kiri) yang berdiri (立) pada tempatnya — menempati sebuah 'posisi'."
   },
   {
@@ -8990,6 +9314,7 @@
         "meaning": "posisi"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Jaring (atas) yang diletakkan lurus di atas tanah (直) — kegiatan 'meletakkan' sesuatu."
   },
   {
@@ -9041,6 +9366,7 @@
         "meaning": "lulus ujian"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Kayu (kiri) yang mencapai (各) bentuk tertentu — menentukan 'status' dan karakternya."
   },
   {
@@ -9092,6 +9418,7 @@
         "meaning": "melewati, berlebihan"
       }
     ],
+    "chapter": 36,
     "mnemonic": "Berjalan (radikal jalan) melebihi (咼) batas yang wajar — 'melewati' terlalu jauh, sebuah 'kesalahan'."
   },
   {
@@ -9117,6 +9444,7 @@
         "meaning": "akhirnya"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Ruangan kecil (尸) tempat pekerjaan dibagi rapi — sebuah kantor 'biro'."
   },
   {
@@ -9143,6 +9471,7 @@
         "meaning": "melepaskan"
       }
     ],
+    "chapter": 50,
     "mnemonic": "Tangan (kanan) yang memukul lepas sebuah sisi (方) — tindakan 'melepaskan'."
   },
   {
@@ -9169,6 +9498,7 @@
         "meaning": "sangat"
       }
     ],
+    "chapter": 30,
     "mnemonic": "Kain panjang (巾) yang selalu terpasang di rumah adat — sesuatu yang 'biasa' dan tetap."
   },
   {
@@ -9217,6 +9547,7 @@
         "meaning": "bumi"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Batu permata (kiri) yang bentuknya bulat sempurna (求) — sebuah 'bola'."
   },
   {
@@ -9240,6 +9571,7 @@
         "meaning": "mendapat pekerjaan"
       }
     ],
+    "chapter": 31,
     "mnemonic": "Telinga (kiri) yang mendengarkan tugas (kanan) di kantor — menjalani sebuah 'pekerjaan'."
   },
   {
@@ -9316,6 +9648,7 @@
         "meaning": "kantor pemerintah"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Orang berjalan (radikal jalan) membawa tombak untuk bertugas — menjalani sebuah 'peran'."
   },
   {
@@ -9367,6 +9700,7 @@
         "meaning": "membagi, memecah"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Pisau (⺉) yang memotong sesuatu menjadi bagian-bagian — 'membagi' rata."
   },
   {
@@ -9418,6 +9752,7 @@
         "meaning": "menempelkan"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Tangan (寸) yang menempelkan sesuatu pada orang lain (人) — 'melekatkan' erat."
   },
   {
@@ -9444,6 +9779,7 @@
         "meaning": "alasan"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Bentuknya seperti sebuah kotak dengan sumbat di atas — asal usul atau 'alasan'."
   },
   {
@@ -9470,6 +9806,7 @@
         "meaning": "novel"
       }
     ],
+    "chapter": 24,
     "mnemonic": "Kata-kata (言) yang menyenangkan (兌) pendengarnya — sebuah 'teori' yang menarik."
   },
   {
@@ -9496,6 +9833,7 @@
         "meaning": "kesulitan"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Burung (隹) yang sulit terbang dari api (kiri) — situasi yang 'sulit' dan berbahaya."
   },
   {
@@ -9522,6 +9860,7 @@
         "meaning": "unggul"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Orang (kiri) yang memikirkan (kanan) orang lain dengan lembut — sifat 'unggul' dan baik hati."
   },
   {
@@ -9548,6 +9887,7 @@
         "meaning": "suami istri"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Seorang pria dewasa (大) dengan tusuk konde di kepala — melambangkan seorang 'suami'."
   },
   {
@@ -9573,6 +9913,7 @@
         "meaning": "penyerapan"
       }
     ],
+    "chapter": 43,
     "mnemonic": "Tangan (kanan) yang menarik tali (kiri) mengumpulkan hasil — 'mengumpulkan' pendapatan."
   },
   {
@@ -9599,6 +9940,7 @@
         "meaning": "penilaian, keputusan"
       }
     ],
+    "chapter": 36,
     "mnemonic": "Kapak (kanan) yang memotong benang (kiri) — tindakan tegas 'memutuskan' atau menolak."
   },
   {
@@ -9625,6 +9967,7 @@
         "meaning": "permata"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Sebongkah 'batu' yang tergeletak di bawah tebing."
   },
   {
@@ -9650,6 +9993,7 @@
         "meaning": "salah"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Berjalan (radikal jalan) menyimpang dari jalur (韋) — menjadi 'berbeda' dari yang seharusnya."
   },
   {
@@ -9676,6 +10020,7 @@
         "meaning": "konsumsi"
       }
     ],
+    "chapter": 7,
     "mnemonic": "Air (kiri) yang memadamkan api kecil (kanan) — membuatnya 'hilang' padam."
   },
   {
@@ -9702,6 +10047,7 @@
         "meaning": "jiwa, semangat"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Altar (kiri) yang menghubungkan langit dan bumi (申) — tempat bersemayamnya 'dewa'."
   },
   {
@@ -9725,6 +10071,7 @@
         "meaning": "nomor satu, paling"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Sawah (田) yang dijaga bergantian penuh urutan — sebuah 'giliran' jaga."
   },
   {
@@ -9748,6 +10095,7 @@
         "meaning": "skala"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Seorang pria (夫) yang memegang alat ukur (見) — menetapkan sebuah 'standar'."
   },
   {
@@ -9773,6 +10121,7 @@
         "meaning": "operasi (medis)"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Jalan (行) yang ditempuh dengan padi (術 komponen) sebagai keahlian — sebuah 'teknik' khusus."
   },
   {
@@ -9798,6 +10147,7 @@
         "meaning": "mempersiapkan"
       }
     ],
+    "chapter": 24,
     "mnemonic": "Orang (kiri) yang menyiapkan senjata (kanan) di gudang — 'mempersiapkan' segala keperluan."
   },
   {
@@ -9821,6 +10171,7 @@
         "meaning": "rumah Anda"
       }
     ],
+    "chapter": 46,
     "mnemonic": "Atap (atas) yang menaungi seseorang di dalam — tempat tinggal, 'rumah'."
   },
   {
@@ -9869,6 +10220,7 @@
         "meaning": "membagikan"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Kendi arak (kiri) yang dituangkan bergilir (kanan) — kegiatan 'membagikan'."
   },
   {
@@ -9892,6 +10244,7 @@
         "meaning": "peringatan"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Kata-kata (言) yang tegas seperti pukulan (敬) — sebuah 'peringatan' keras."
   },
   {
@@ -9918,6 +10271,7 @@
         "meaning": "membesarkan"
       }
     ],
+    "chapter": 38,
     "mnemonic": "Seorang bayi (atas) yang tumbuh di dalam tubuh (下) — proses 'membesarkan' anak."
   },
   {
@@ -9941,6 +10295,7 @@
         "meaning": "kehadiran"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Kain (巾) tikar yang digelar di rumah (广) — sebuah 'tempat duduk'."
   },
   {
@@ -9993,6 +10348,7 @@
         "meaning": "transit, ganti kendaraan"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Seseorang yang berdiri di atas pohon — memanjat 'naik' ke tempat tinggi."
   },
   {
@@ -10019,6 +10375,7 @@
         "meaning": "disayangkan"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Tulang-tulang (kiri) yang masih 'tersisa' setelah kejadian."
   },
   {
@@ -10070,6 +10427,7 @@
         "meaning": "suara keras"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Alat musik yang menghasilkan bunyi 'suara' merdu."
   },
   {
@@ -10119,6 +10477,7 @@
         "meaning": "asisten"
       }
     ],
+    "chapter": 41,
     "mnemonic": "Tenaga (力) yang diberikan pada orang lain (且) — tindakan 'membantu'."
   },
   {
@@ -10167,6 +10526,7 @@
         "meaning": "contoh"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Orang (kiri) yang menyusun barisan (kanan) sebagai teladan — sebuah 'contoh'."
   },
   {
@@ -10191,6 +10551,7 @@
         "meaning": "sama sekali"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Daging anjing yang dibakar api — proses alami yang terjadi 'begitu' saja."
   },
   {
@@ -10216,6 +10577,7 @@
         "meaning": "batasan"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Mata (kiri) yang melihat batas di ujung tebing — usaha 'membatasi' sesuatu."
   },
   {
@@ -10291,6 +10653,7 @@
         "meaning": "kata, bahasa"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Tumbuhan (atas) dengan generasi (世) daun-daun yang bertumbuh — sehelai 'daun'."
   },
   {
@@ -10317,6 +10680,7 @@
         "meaning": "tradisi"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Orang (kiri) yang meneruskan cerita turun-temurun — 'menyampaikan' sebuah legenda."
   },
   {
@@ -10342,6 +10706,7 @@
         "meaning": "tenaga kerja"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Orang (kiri) yang bergerak (動) dengan aktif — sedang 'bekerja' keras."
   },
   {
@@ -10369,6 +10734,7 @@
         "meaning": "boneka"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Sebuah kerangka dengan garis-garis rapi — membentuk sebuah 'bentuk'."
   },
   {
@@ -10418,6 +10784,7 @@
         "meaning": "menjatuhkan"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Tumbuhan (atas) dan air (kiri) yang menetes ke tanah — daun- daun 'jatuh' berguguran."
   },
   {
@@ -10444,6 +10811,7 @@
         "meaning": "kondisi baik"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Seorang perempuan (kiri) bersama anaknya (kanan) — gambaran kasih sayang, 'suka' dan baik."
   },
   {
@@ -10469,6 +10837,7 @@
         "meaning": "pensiun"
       }
     ],
+    "chapter": 38,
     "mnemonic": "Berjalan (radikal jalan) berlawanan arah mundur — tindakan 'mundur' dari suatu tempat."
   },
   {
@@ -10496,6 +10865,7 @@
         "meaning": "barisan terdepan"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Sebuah wadah (kiri) di atas bahu (kanan, 頁ページ menunjukkan kepala) — melambangkan 'kepala'."
   },
   {
@@ -10522,6 +10892,7 @@
         "meaning": "memanggul, menanggung"
       }
     ],
+    "chapter": 21,
     "mnemonic": "Orang (atas) yang memikul harta (貝) berat di punggung — 'menanggung' beban hingga 'kalah'."
   },
   {
@@ -10548,6 +10919,7 @@
         "meaning": "menyerahkan"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Air (kiri) yang diseberangi dengan tegas melangkah (kanan) — 'menyeberang' sungai."
   },
   {
@@ -10573,6 +10945,7 @@
         "meaning": "kehilangan"
       }
     ],
+    "chapter": 25,
     "mnemonic": "Seseorang yang menjatuhkan sesuatu dari tangannya — pengalaman 'kehilangan'."
   },
   {
@@ -10598,6 +10971,7 @@
         "meaning": "perbedaan waktu"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Padi (禾) yang tumbuh tidak seragam tingginya (左) — menunjukkan sebuah 'perbedaan'."
   },
   {
@@ -10624,6 +10998,7 @@
         "meaning": "ujung, akhir"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Sebuah pohon (木) dengan garis tambahan di puncak — menandai 'ujung' paling atas."
   },
   {
@@ -10650,6 +11025,7 @@
         "meaning": "tidak ada di rumah"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Atap (atas) rumah yang melindungi tangan yang bekerja di dalam — kegiatan 'menjaga'."
   },
   {
@@ -10677,6 +11053,7 @@
         "meaning": "anak muda"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Tumbuhan (atas) yang masih segar dan hijau — melambangkan sesuatu yang 'muda'."
   },
   {
@@ -10727,6 +11104,7 @@
         "meaning": "seni rupa"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Domba (atas) yang besar dan gemuk (大) dianggap 'indah' pada zaman dahulu."
   },
   {
@@ -10753,6 +11131,7 @@
         "meaning": "perintah"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Mulut (bawah) yang mengeluarkan titah kepada seseorang — sebuah 'perintah' atas 'nyawa'."
   },
   {
@@ -10825,6 +11204,7 @@
         "meaning": "tidak masuk akal"
       }
     ],
+    "chapter": 30,
     "mnemonic": "Dua sayap burung yang mengarah berlawanan — menyatakan 'bukan' atau berlawanan."
   },
   {
@@ -10871,6 +11251,7 @@
         "meaning": "observasi"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Atap rumah (宀) tempat sesajen (祭) diperiksa dengan teliti — 'memeriksa' dengan cermat."
   },
   {
@@ -10894,6 +11275,7 @@
         "meaning": "tangga"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Sebuah batu yang dipahat bertingkat-tingkat — anak 'tangga' menuju tingkat berikutnya."
   },
   {
@@ -10919,6 +11301,7 @@
         "meaning": "penyeberangan"
       }
     ],
+    "chapter": 26,
     "mnemonic": "Kayu (kiri) yang dipasang melintang 'horizontal'."
   },
   {
@@ -10969,6 +11352,7 @@
         "meaning": "mendaftar"
       }
     ],
+    "chapter": 26,
     "mnemonic": "Kilat yang menyambar lurus dari langit — dahulu dianggap 'mengatakan' pesan para dewa."
   },
   {
@@ -10994,6 +11378,7 @@
         "meaning": "Bapak/Ibu sekalian"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Kayu (kiri) yang dibentuk sesuai pola tertentu — menunjukkan 'cara' atau gaya."
   },
   {
@@ -11043,6 +11428,7 @@
         "meaning": "pelabuhan"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Air (kiri) yang terhubung dengan desa (kanan) — sebuah 'pelabuhan' penghubung."
   },
   {
@@ -11066,6 +11452,7 @@
         "meaning": "kesadaran"
       }
     ],
+    "chapter": 46,
     "mnemonic": "Kata-kata (言) yang berhubungan dengan suara (音) yang dipahami — sebuah 'pengetahuan'."
   },
   {
@@ -11091,6 +11478,7 @@
         "meaning": "pernapasan"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Mulut (kiri) yang mengeluarkan napas (kanan) untuk 'memanggil' seseorang."
   },
   {
@@ -11114,6 +11502,7 @@
         "meaning": "perkembangan"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Berjalan (radikal jalan) hingga akhirnya berhasil 'mencapai' tujuan."
   },
   {
@@ -11240,6 +11629,7 @@
         "meaning": "kekalahan"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Harta (貝) yang dipukul hancur (⺙) — sebuah kondisi 'gagal' total."
   },
   {
@@ -11266,6 +11656,7 @@
         "meaning": "nilai"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Seseorang (kiri) yang berdiri lurus (直) mewakili sebuah 'nilai' yang jujur."
   },
   {
@@ -11342,6 +11733,7 @@
         "meaning": "lorong, gang"
       }
     ],
+    "chapter": 48,
     "mnemonic": "Kaki (kiri) yang melangkah menyusuri setiap (各) 'jalan'."
   },
   {
@@ -11365,6 +11757,7 @@
         "meaning": "bedah"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Padi (禾) yang ditimbang dengan takaran (斗) sesuai kategori — sebuah 'bidang' ilmu."
   },
   {
@@ -11464,6 +11857,7 @@
         "meaning": "matahari"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Orang besar (大) dengan satu titik tambahan — semakin 'gemuk' dan besar."
   },
   {
@@ -11488,6 +11882,7 @@
         "meaning": "kamar tamu"
       }
     ],
+    "chapter": 36,
     "mnemonic": "Atap rumah (宀) yang menyambut seseorang datang (各) — kedatangan seorang 'tamu'."
   },
   {
@@ -11536,6 +11931,7 @@
         "meaning": "guru"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Sekelompok orang yang mengikuti seorang pemimpin ahli — seorang 'guru'."
   },
   {
@@ -11562,6 +11958,7 @@
         "meaning": "pendaftaran"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Kaki yang melangkah naik anak tangga sesajen — kegiatan 'mendaki' ke atas."
   },
   {
@@ -11588,6 +11985,7 @@
         "meaning": "kesederhanaan"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Matahari di atas bulan yang berganti tempat — sebuah pertukaran yang 'mudah'."
   },
   {
@@ -11613,6 +12011,7 @@
         "meaning": "kecepatan"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Berjalan (radikal jalan) dengan langkah bundar (東 bulat) yang bergegas 'cepat'."
   },
   {
@@ -11637,6 +12036,7 @@
         "meaning": "mengetahui (sopan)"
       }
     ],
+    "chapter": 42,
     "mnemonic": "Seorang anak (子) yang tumbuh dan 'ada' di dunia."
   },
   {
@@ -11662,6 +12062,7 @@
         "meaning": "pesawat terbang"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Sepasang sayap yang mengepak lebar — gerakan burung 'terbang'."
   },
   {
@@ -11711,6 +12112,7 @@
         "meaning": "lampu lalu lintas"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Mulut (kiri) yang berteriak memberi tanda 'nomor' panggilan."
   },
   {
@@ -11734,6 +12136,7 @@
         "meaning": "kosakata"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Sebuah jaring dengan satu gagang sederhana — melambangkan sesuatu yang 'tunggal'."
   },
   {
@@ -11759,6 +12162,7 @@
         "meaning": "rasi bintang"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Dua orang yang jongkok (坐) di atas rumah tanah (广) — posisi 'duduk'."
   },
   {
@@ -11784,6 +12188,7 @@
         "meaning": "kehancuran"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Batu (石) yang dikupas kulitnya (皮) hingga hancur — tindakan 'merobek'."
   },
   {
@@ -11810,6 +12215,7 @@
         "meaning": "menghilangkan"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Sebuah tangga (⻖) yang digunakan untuk membuang sesuatu (余) — 'menghilangkan' kotoran."
   },
   {
@@ -11859,6 +12265,7 @@
         "meaning": "turun (hujan/salju)"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Tangga (⻖) tempat kaki melangkah 'turun' ke bawah."
   },
   {
@@ -11935,6 +12342,7 @@
         "meaning": "bahaya"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Seseorang yang berdiri di tepi jurang curam — situasi yang 'berbahaya'."
   },
   {
@@ -11958,6 +12366,7 @@
         "meaning": "pasokan"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Benang (kiri) yang disatukan (合) untuk keperluan bersama — sebuah pemberian, 'gaji'."
   },
   {
@@ -11984,6 +12393,7 @@
         "meaning": "pahit"
       }
     ],
+    "chapter": 34,
     "mnemonic": "Rumput (atas) yang rasanya 'pahit' dan menyusahkan."
   },
   {
@@ -12009,6 +12419,7 @@
         "meaning": "penyambutan"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Berjalan (radikal jalan) untuk 'menyambut' orang yang datang."
   },
   {
@@ -12034,6 +12445,7 @@
         "meaning": "taman kanak-kanak"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Sebuah pagar (囗) yang mengelilingi tanaman di dalamnya — sebuah 'taman'."
   },
   {
@@ -12057,6 +12469,7 @@
         "meaning": "perabot"
       }
     ],
+    "chapter": 27,
     "mnemonic": "Dua tangan yang memegang sebuah wadah — kumpulan 'alat' perlengkapan."
   },
   {
@@ -12082,6 +12495,7 @@
         "meaning": "mengundurkan diri"
       }
     ],
+    "chapter": 2,
     "mnemonic": "Kata-kata perpisahan yang diucapkan saat 'mengundurkan diri'."
   },
   {
@@ -12107,6 +12521,7 @@
         "meaning": "disebabkan oleh"
       }
     ],
+    "chapter": 46,
     "mnemonic": "Seseorang (大) yang terjebak di dalam kotak (囗) akibat suatu 'sebab'."
   },
   {
@@ -12132,6 +12547,7 @@
         "meaning": "pacuan kuda"
       }
     ],
+    "chapter": 18,
     "mnemonic": "Gambar seekor 'kuda' lengkap dengan surai dan kakinya."
   },
   {
@@ -12207,6 +12623,7 @@
         "meaning": "dia (wanita), pacar"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Seseorang yang berjalan (radikal jalan) di kejauhan sana — merujuk pada 'dia'."
   },
   {
@@ -12258,6 +12675,7 @@
         "meaning": "panggung"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Dua kaki yang bergerak lincah — gerakan indah saat 'menari'."
   },
   {
@@ -12285,6 +12703,7 @@
         "meaning": "meninggal dunia"
       }
     ],
+    "chapter": 38,
     "mnemonic": "Seseorang yang tersembunyi di balik dinding — telah 'meninggal' dan hilang."
   },
   {
@@ -12311,6 +12730,7 @@
         "meaning": "AC (pendingin ruangan)"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Es (kiri) yang membuat sesuatu terasa 'dingin' dan sejuk."
   },
   {
@@ -12334,6 +12754,7 @@
         "meaning": "tepat"
       }
     ],
+    "chapter": 43,
     "mnemonic": "Berjalan (radikal jalan) menuju sesuatu yang pas — sesuatu yang 'cocok'."
   },
   {
@@ -12407,6 +12828,7 @@
         "meaning": "sudah termasuk pajak"
       }
     ],
+    "chapter": 26,
     "mnemonic": "Berjalan (radikal jalan) masuk (入) ke tempat yang 'penuh' sesak."
   },
   {
@@ -12432,6 +12854,7 @@
         "meaning": "wajah tersenyum"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Kepala (頁) yang memiliki bentuk khas (彦) — sebuah 'wajah'."
   },
   {
@@ -12457,6 +12880,7 @@
         "meaning": "umat manusia"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Beras (米) dan anjing (犬) yang dikategorikan berdasarkan bentuk kepala (頁) — sebuah 'jenis'."
   },
   {
@@ -12532,6 +12956,7 @@
         "meaning": "balasan, jawaban"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Berjalan (radikal jalan) kembali membalikkan sesuatu — proses 'mengembalikan'."
   },
   {
@@ -12583,6 +13008,7 @@
         "meaning": "tinggi badannya tinggi"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Dua orang (北, berlawanan arah) di atas tubuh (肉) — saling membelakangi 'punggung'."
   },
   {
@@ -12608,6 +13034,7 @@
         "meaning": "antusias, tekun"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Api (bawah) yang membakar hingga terasa sangat 'panas'."
   },
   {
@@ -12634,6 +13061,7 @@
         "meaning": "penginapan tradisional"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Atap rumah (宀) tempat seratus (百) orang berteduh — sebuah 'penginapan'."
   },
   {
@@ -12659,6 +13087,7 @@
         "meaning": "apotek"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Tumbuhan (atas) yang menyenangkan (楽) tubuh saat sakit — sebuah 'obat'."
   },
   {
@@ -12684,6 +13113,7 @@
         "meaning": "asuransi"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Tebing (⻖) yang menyimpan (kanan) jurang curam — medan yang 'berbahaya'."
   },
   {
@@ -12710,6 +13140,7 @@
         "meaning": "kepercayaan"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Kepala (頁) yang bersandar mengandalkan orang lain — sikap 'mempercayai'."
   },
   {
@@ -12736,6 +13167,7 @@
         "meaning": "terbangun"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Mata (見) yang terbuka menyerap pelajaran (學 bagian atas) — proses 'mengingat'."
   },
   {
@@ -12761,6 +13193,7 @@
         "meaning": "naik kapal"
       }
     ],
+    "chapter": 5,
     "mnemonic": "Kapal (舟) yang membawa banyak (公) penumpang mengarungi lautan."
   },
   {
@@ -12784,6 +13217,7 @@
         "meaning": "kegunaan"
       }
     ],
+    "chapter": 39,
     "mnemonic": "Berjalan (radikal jalan) menyusuri (余) sebuah 'rute' panjang."
   },
   {
@@ -12809,6 +13243,7 @@
         "meaning": "izin"
       }
     ],
+    "chapter": 35,
     "mnemonic": "Kata-kata (言) yang disepakati (午) sebagai tanda 'mengizinkan'."
   },
   {
@@ -12835,6 +13270,7 @@
         "meaning": "menyalip"
       }
     ],
+    "chapter": 42,
     "mnemonic": "Tangan (kiri) yang menarik lepas sesuatu dari tanahnya — 'mencabut'."
   },
   {
@@ -12861,6 +13297,7 @@
         "meaning": "pos"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Orang (kiri) yang mengubah (更) sesuatu menjadi lebih 'nyaman'."
   },
   {
@@ -12888,6 +13325,7 @@
         "meaning": "tidak di rumah"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Sawah (田) tempat sesuatu 'ditahan' agar tetap berada di sana."
   },
   {
@@ -12988,6 +13426,7 @@
         "meaning": "berguguran"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Daging (月) yang dipukul (⺙) hingga tercerai-berai — kondisi 'berserakan'."
   },
   {
@@ -13014,6 +13453,7 @@
         "meaning": "keadaan diam"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Warna hijau (青) yang tampak damai tanpa pergerakan — suasana 'tenang'."
   },
   {
@@ -13037,6 +13477,7 @@
         "meaning": "pertunangan"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Seorang wanita (kiri) yang menikah pada senja hari (昏) — sebuah 'pernikahan'."
   },
   {
@@ -13114,6 +13555,7 @@
         "meaning": "terputus, berhenti"
       }
     ],
+    "chapter": 36,
     "mnemonic": "Benang (kiri) yang dipotong (色) hingga 'terputus' total."
   },
   {
@@ -13140,6 +13582,7 @@
         "meaning": "keberuntungan"
       }
     ],
+    "chapter": 43,
     "mnemonic": "Sebuah belenggu yang tak jadi digunakan — untung dan 'bahagia' terhindar dari bahaya."
   },
   {
@@ -13166,6 +13609,7 @@
         "meaning": "lemari terbenam (futon)"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Tangan (kiri) yang menekan sesuatu hingga menempel erat (甲) — gerakan 'mendorong'."
   },
   {
@@ -13192,6 +13636,7 @@
         "meaning": "merepotkan"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Orang (kiri) yang jatuh terbalik ke atas (到) — kondisi 'roboh'."
   },
   {
@@ -13270,6 +13715,7 @@
         "meaning": "lagu"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Sebuah wadah bambu yang dianyam berkelok — bentuk yang 'melengkung'."
   },
   {
@@ -13295,6 +13741,7 @@
         "meaning": "pembayaran"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Tangan (kiri) yang menyapu bersih (夕) — gerakan tegas 'membayar' lunas."
   },
   {
@@ -13320,6 +13767,7 @@
         "meaning": "keluarga, rumah tangga"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Rumah (广) dengan tempat lapang di depannya — sebuah 'halaman'."
   },
   {
@@ -13343,6 +13791,7 @@
         "meaning": "berjalan kaki"
       }
     ],
+    "chapter": 48,
     "mnemonic": "Berjalan (radikal jalan) kaki tanpa kendaraan — seorang 'murid' yang rajin."
   },
   {
@@ -13369,6 +13818,7 @@
         "meaning": "berangkat kerja"
       }
     ],
+    "chapter": 25,
     "mnemonic": "Tenaga (力) yang dikerahkan penuh (菫) setiap hari — sikap 'rajin' bekerja."
   },
   {
@@ -13395,6 +13845,7 @@
         "meaning": "terlambat"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Berjalan (radikal jalan) dengan langkah tertinggal di belakang — kondisi 'terlambat'."
   },
   {
@@ -13444,6 +13895,7 @@
         "meaning": "rumit"
       }
     ],
+    "chapter": 2,
     "mnemonic": "Burung (隹) dan pohon (木) yang tercampur berbagai warna — sebuah 'campuran'."
   },
   {
@@ -13469,6 +13921,7 @@
         "meaning": "mengundang"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Tangan (kiri) yang melambai memanggil (召) — tindakan 'mengundang'."
   },
   {
@@ -13494,6 +13947,7 @@
         "meaning": "kesulitan besar"
       }
     ],
+    "chapter": 26,
     "mnemonic": "Sebatang pohon (木) yang terjebak dalam kotak sempit (囗) — perasaan 'bingung'."
   },
   {
@@ -13571,6 +14025,7 @@
         "meaning": "serius"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Pisau (⺉) yang mengukir tanda-tanda 'waktu' pada batu."
   },
   {
@@ -13645,6 +14100,7 @@
         "meaning": "kejahatan"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Seekor anjing (⺨) yang menyerang melanggar batas — tindak 'kejahatan'."
   },
   {
@@ -13696,6 +14152,7 @@
         "meaning": "anak laki-laki"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Hidung (自) yang terhubung dengan hati (心) saat bernapas — hembusan 'napas'."
   },
   {
@@ -13721,6 +14178,7 @@
         "meaning": "sungkan, menahan diri"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Berjalan (radikal jalan) menempuh jarak yang sangat 'jauh'."
   },
   {
@@ -13747,6 +14205,7 @@
         "meaning": "mengembalikan"
       }
     ],
+    "chapter": 30,
     "mnemonic": "Seekor anjing yang berputar 'kembali' ke rumahnya (戶)."
   },
   {
@@ -13772,6 +14231,7 @@
         "meaning": "tolong"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Kepala (頁) yang penuh dengan asal-usul harapan (原) — sikap 'berharap'."
   },
   {
@@ -13796,6 +14256,7 @@
         "meaning": "buku bergambar"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Benang (kiri) yang dirajut menjadi motif indah — sebuah 'gambar'."
   },
   {
@@ -13822,6 +14283,7 @@
         "meaning": "melampaui"
       }
     ],
+    "chapter": 23,
     "mnemonic": "Berjalan (走) melompati sebuah kapak (戉) rintangan — 'melampaui' batas."
   },
   {
@@ -13848,6 +14310,7 @@
         "meaning": "nafsu makan"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Mulut (欠) yang menguap menahan sebuah lembah 'keinginan' yang dalam."
   },
   {
@@ -13950,6 +14413,7 @@
         "meaning": "buket bunga"
       }
     ],
+    "chapter": 9,
     "mnemonic": "Sebatang kayu (木) yang diikat kencang dengan tali — sebuah 'ikatan'."
   },
   {
@@ -13975,6 +14439,7 @@
         "meaning": "tiruan"
       }
     ],
+    "chapter": 38,
     "mnemonic": "Orang (kiri) yang meniru gerakan orang lain — menjadi 'mirip'."
   },
   {
@@ -14024,6 +14489,7 @@
         "meaning": "eksplorasi, petualangan"
       }
     ],
+    "chapter": 26,
     "mnemonic": "Tangan (kiri) yang meraba masuk ke dalam gua gelap — kegiatan 'mencari'."
   },
   {
@@ -14050,6 +14516,7 @@
         "meaning": "melewatkan (kesempatan)"
       }
     ],
+    "chapter": 33,
     "mnemonic": "Berjalan (radikal jalan) menghindar cepat dari bahaya (兆) — 'melarikan diri'."
   },
   {
@@ -14076,6 +14543,7 @@
         "meaning": "taman bermain"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Berjalan (radikal jalan) bebas berkeliling mencari kesenangan — kegiatan 'bermain'."
   },
   {
@@ -14126,6 +14594,7 @@
         "meaning": "terobsesi, keasyikan"
       }
     ],
+    "chapter": 50,
     "mnemonic": "Mata yang tertutup di malam hari — melihat sebuah 'mimpi'."
   },
   {
@@ -14151,6 +14620,7 @@
         "meaning": "raja, penguasa"
       }
     ],
+    "chapter": 20,
     "mnemonic": "Mulut (口) yang mengeluarkan perintah dengan wibawa — sapaan pada 'engkau'."
   },
   {
@@ -14177,6 +14647,7 @@
         "meaning": "tutup toko"
       }
     ],
+    "chapter": 14,
     "mnemonic": "Pintu (門) yang dipalang dengan kayu (才) — kondisi 'menutup' rapat."
   },
   {
@@ -14229,6 +14700,7 @@
         "meaning": "origami"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Tangan (kiri) yang mematahkan kayu (斤) — gerakan 'melipat' atau mematahkan."
   },
   {
@@ -14280,6 +14752,7 @@
         "meaning": "senja"
       }
     ],
+    "chapter": 41,
     "mnemonic": "Matahari (bawah) yang tenggelam di rerumputan — waktu 'senja' hari."
   },
   {
@@ -14306,6 +14779,7 @@
         "meaning": "toko minuman keras"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Air (kiri) yang difermentasi dalam kendi — menjadi 'arak' atau sake."
   },
   {
@@ -14332,6 +14806,7 @@
         "meaning": "berduka"
       }
     ],
+    "chapter": 39,
     "mnemonic": "Hati (心) yang terbagi (非) oleh duka — perasaan 'sedih'."
   },
   {
@@ -14358,6 +14833,7 @@
         "meaning": "menjadi cerah"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Matahari (kiri) yang tampak jelas (青) di langit — cuaca 'cerah'."
   },
   {
@@ -14384,6 +14860,7 @@
         "meaning": "memakan waktu"
       }
     ],
+    "chapter": 29,
     "mnemonic": "Tangan (kiri) yang menggantungkan sesuatu pada tumpuan — kegiatan 'menggantung'."
   },
   {
@@ -14409,6 +14886,7 @@
         "meaning": "mencapai"
       }
     ],
+    "chapter": 40,
     "mnemonic": "Seseorang yang akhirnya sampai di ujung tombak perjalanan — 'tiba' di tujuan."
   },
   {
@@ -14434,6 +14912,7 @@
         "meaning": "kamar tidur"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Atap rumah (宀) tempat seseorang berbaring di atas tikar — kegiatan 'tidur'."
   },
   {
@@ -14459,6 +14938,7 @@
         "meaning": "menghafal"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Matahari (kiri) yang tertutup rapat (音+日) — suasana 'gelap'."
   },
   {
@@ -14484,6 +14964,7 @@
         "meaning": "pencurian"
       }
     ],
+    "chapter": 37,
     "mnemonic": "Seseorang yang meneteskan air liur (次) melihat mangkuk (皿) berharga — niat 'mencuri'."
   },
   {
@@ -14509,6 +14990,7 @@
         "meaning": "menghirup"
       }
     ],
+    "chapter": 6,
     "mnemonic": "Mulut (kiri) yang menarik napas dalam — kegiatan 'menghirup'."
   },
   {
@@ -14534,6 +15016,7 @@
         "meaning": "ceria, cerah"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Tebing (⻖) yang disinari sinar terang — melambangkan cahaya 'matahari'."
   },
   {
@@ -14585,6 +15068,7 @@
         "meaning": "dokter gigi"
       }
     ],
+    "chapter": 15,
     "mnemonic": "Mulut (atas) dengan barisan 'gigi' yang berjajar rapi."
   },
   {
@@ -14610,6 +15094,7 @@
         "meaning": "barang tertinggal"
       }
     ],
+    "chapter": 17,
     "mnemonic": "Hati (心) yang hilang (亡) mengingat sesuatu — perasaan 'lupa'."
   },
   {
@@ -14635,6 +15120,7 @@
         "meaning": "negeri bersalju"
       }
     ],
+    "chapter": 12,
     "mnemonic": "Hujan (atas) yang dibersihkan tangan menjadi kepingan putih — 'salju'."
   },
   {
@@ -14660,6 +15146,7 @@
         "meaning": "meniup napas"
       }
     ],
+    "chapter": 32,
     "mnemonic": "Mulut (kiri) yang menguap mengeluarkan angin (kanan) — gerakan 'meniup'."
   },
   {
@@ -14683,6 +15170,7 @@
         "meaning": "putri (orang lain)"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Seorang wanita muda (女) yang baik (良) — sosok 'anak perempuan'."
   },
   {
@@ -14733,6 +15221,7 @@
         "meaning": "cuci baju"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Air (kiri) yang membersihkan kaki (先, bagian bawah) — kegiatan 'mencuci'."
   },
   {
@@ -14759,6 +15248,7 @@
         "meaning": "kebiasaan"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Hati (心) yang sudah terhubung erat (貫) dengan sesuatu — menjadi 'terbiasa'."
   },
   {
@@ -14783,6 +15273,7 @@
         "meaning": "tidak sopan"
       }
     ],
+    "chapter": 25,
     "mnemonic": "Altar persembahan (示) yang dihaturkan dengan penuh 'hormat'."
   },
   {
@@ -14808,6 +15299,7 @@
         "meaning": "loket"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Lubang (穴) di atap rumah tempat cahaya masuk — sebuah 'jendela'."
   },
   {
@@ -14834,6 +15326,7 @@
         "meaning": "cerita rakyat"
       }
     ],
+    "chapter": 41,
     "mnemonic": "Matahari (bawah) yang telah terbenam berkali-kali — masa 'dahulu kala'."
   },
   {
@@ -14911,6 +15404,7 @@
         "meaning": "renang"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Air (kiri) yang mengalir panjang (永) mengelilingi tubuh — kegiatan 'berenang'."
   },
   {
@@ -14959,6 +15453,7 @@
         "meaning": "bersulang"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Kayu (kiri) yang dibentuk menjadi 'gelas' minum."
   },
   {
@@ -14984,6 +15479,7 @@
         "meaning": "kelelahan"
       }
     ],
+    "chapter": 13,
     "mnemonic": "Penyakit (疒) yang membuat tubuh tak berdaya — rasa 'lelah'."
   },
   {
@@ -15009,6 +15505,7 @@
         "meaning": "semua orang"
       }
     ],
+    "chapter": 1,
     "mnemonic": "Sekelompok orang yang bersatu di atas satu piring (皿) — mencakup 'semua'."
   },
   {
@@ -15035,6 +15532,7 @@
         "meaning": "berbunyi (benda)"
       }
     ],
+    "chapter": 45,
     "mnemonic": "Burung (鳥) yang mengeluarkan suara dari mulut (口) — 'berkicau'."
   },
   {
@@ -15086,6 +15584,7 @@
         "meaning": "dilarang merokok"
       }
     ],
+    "chapter": 41,
     "mnemonic": "Api (kiri) yang menghasilkan gumpalan 'asap' membubung ke langit."
   },
   {
@@ -15111,6 +15610,7 @@
         "meaning": "tidur (istilah medis)"
       }
     ],
+    "chapter": 19,
     "mnemonic": "Mata (目) yang tertutup rapat karena 'mengantuk'."
   },
   {
@@ -15136,6 +15636,7 @@
         "meaning": "merasa takut"
       }
     ],
+    "chapter": 47,
     "mnemonic": "Hati (心) yang bergetar karena rasa 'takut'."
   },
   {
@@ -15184,6 +15685,7 @@
         "meaning": "rak/kotak buku"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Bambu (atas) yang dianyam menjadi sebuah 'kotak' penyimpanan."
   },
   {
@@ -15207,6 +15709,7 @@
         "meaning": "makan malam"
       }
     ],
+    "chapter": 4,
     "mnemonic": "Matahari (kiri) yang menghindar (免) tenggelam — waktu 'malam'."
   },
   {
@@ -15232,6 +15735,7 @@
         "meaning": "hawa dingin"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Atap rumah (宀) tempat orang meringkuk kedinginan — cuaca 'dingin'."
   },
   {
@@ -15257,6 +15761,7 @@
         "meaning": "gaya rambut"
       }
     ],
+    "chapter": 16,
     "mnemonic": "Kepala (kiri) dengan helai panjang di atasnya — bagian 'rambut'."
   },
   {
@@ -15282,6 +15787,7 @@
         "meaning": "sangat sibuk"
       }
     ],
+    "chapter": 8,
     "mnemonic": "Hati (心) yang hilang (亡) fokus karena terlalu 'sibuk'."
   },
   {
@@ -15330,6 +15836,7 @@
         "meaning": "kaus kaki"
       }
     ],
+    "chapter": 3,
     "mnemonic": "Kulit (kiri) yang dibentuk mengubah (化) menjadi alas kaki — sebuah 'sepatu'."
   },
   {
@@ -15356,6 +15863,7 @@
         "meaning": "dipermalukan"
       }
     ],
+    "chapter": 39,
     "mnemonic": "Hati (心) telinga (耳) yang memerah karena rasa 'malu'."
   },
   {
@@ -15404,6 +15912,7 @@
         "meaning": "agung, besar"
       }
     ],
+    "chapter": 28,
     "mnemonic": "Orang (kiri) yang bertindak luar biasa (韋) — sosok yang 'hebat'."
   },
   {
@@ -15429,6 +15938,7 @@
         "meaning": "tidak tahan makanan panas"
       }
     ],
+    "chapter": 10,
     "mnemonic": "Hewan (⺨) yang bentuknya menyerupai (苗) anak kecil lucu — seekor 'kucing'."
   },
   {

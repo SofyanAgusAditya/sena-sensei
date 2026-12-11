@@ -1,12 +1,18 @@
+import { useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  BarChart3,
   BookOpenText,
+  CheckCircle2,
   ChevronRight,
   Flame,
+  HardDriveDownload,
   Headphones,
   RotateCcw,
   Sparkles,
+  Timer,
+  X,
   Zap,
 } from 'lucide-react';
 import {
@@ -14,7 +20,7 @@ import {
   SESSIONS_DATA,
   chapterHasData,
 } from '../data/chapters';
-import { getDueCount, getWrongCount } from '../services/srsService';
+import { getTodaySrsSummary, getWrongCount } from '../services/srsService';
 import type {
   LearningDataPool,
   SrsStoreMap,
@@ -22,6 +28,14 @@ import type {
   TabId,
   UserProgress,
 } from '../types/learning';
+import {
+  BACKUP_REMINDER_DISMISSED_KEY,
+  formatBackupDateId,
+  getDaysBetweenDates,
+  getLocalDateString,
+  getNewCardsIntroducedToday,
+  shouldShowBackupReminder,
+} from '../utils/storage';
 import { JapanFlag } from './JapanFlag';
 
 interface HomeViewProps {
@@ -31,6 +45,7 @@ interface HomeViewProps {
   onNavigateTab: (tab: TabId) => void;
   onOpenSubView: (view: SubView) => void;
   onStartWrongQuiz: () => void;
+  onOpenBackupSection?: () => void;
 }
 
 function getDynamicGreeting(): { greeting: string; sub: string } {
@@ -51,8 +66,37 @@ export function HomeView({
   onNavigateTab,
   onOpenSubView,
   onStartWrongQuiz,
+  onOpenBackupSection,
 }: HomeViewProps) {
   const { greeting, sub } = getDynamicGreeting();
+  const [backupBannerDismissed, setBackupBannerDismissed] = useState<boolean>(
+    () => {
+      if (typeof window === 'undefined') return false;
+      try {
+        return (
+          window.sessionStorage.getItem(BACKUP_REMINDER_DISMISSED_KEY) === '1'
+        );
+      } catch {
+        return false;
+      }
+    },
+  );
+
+  const handleDismissBackupReminder = () => {
+    setBackupBannerDismissed(true);
+    try {
+      window.sessionStorage.setItem(BACKUP_REMINDER_DISMISSED_KEY, '1');
+    } catch {
+      // Ignore sessionStorage errors
+    }
+  };
+
+  const srsItemCount = Object.keys(srsMap).length;
+  const showBackupReminder =
+    !backupBannerDismissed && shouldShowBackupReminder(progress, srsItemCount);
+  const daysSinceBackup = progress.lastBackupDate
+    ? getDaysBetweenDates(progress.lastBackupDate)
+    : null;
 
   const minna1Total = 25;
   const minna1Completed = progress.completedChapters.filter(
@@ -72,8 +116,25 @@ export function HomeView({
     1;
 
   // Real-time SRS counts
-  const dueReviewCount = getDueCount(srsMap);
+  const srsSummary = getTodaySrsSummary(srsMap, {
+    dailyNewCardLimit: progress.dailyNewCardLimit,
+    maxReviewPerSession: progress.maxReviewPerSession,
+    newCardsIntroducedToday: getNewCardsIntroducedToday(progress),
+  });
   const wrongItemsCount = getWrongCount(srsMap);
+  const availableChoukaiCount = Math.max(
+    0,
+    SESSIONS_DATA.choukai.length - progress.completedChoukaiIds.length,
+  );
+  const today = getLocalDateString();
+  const todayActivity = progress.dailyActivity[today];
+  const didStudySrsToday =
+    (todayActivity?.cardsReviewed ?? 0) > 0 ||
+    getNewCardsIntroducedToday(progress, today) > 0;
+  const isDailyTargetAchieved =
+    srsSummary.dueReviewTotal === 0 &&
+    srsSummary.todayNewCount === 0 &&
+    (srsItemCount > 0 || didStudySrsToday);
 
   const initials = progress.userName
     .split(' ')
@@ -122,19 +183,83 @@ export function HomeView({
           </div>
         </div>
 
-        {/* XP / Streak Yellow Badge */}
-        <button
-          type="button"
-          onClick={() => onNavigateTab('profile')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 border border-amber-200 dark:border-amber-700/60 text-amber-800 dark:text-amber-300 shadow-2xs shrink-0 active:scale-95 transition-transform"
-          title="Total XP belajar kamu"
-        >
-          <Zap className="w-4 h-4 fill-amber-500 text-amber-500" />
-          <span className="text-xs font-extrabold tracking-tight">
-            {progress.xp} XP
-          </span>
-        </button>
+        {/* Stats & XP Badges */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => onOpenSubView({ type: 'stats' })}
+            aria-label="Buka statistik belajar"
+            title="Statistik Belajar & Kartu Bandel"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800/70 text-[#00897B] dark:text-[#00BFA6] shadow-2xs shrink-0 active:scale-95 transition-transform"
+          >
+            <BarChart3 className="w-4 h-4" />
+            <span className="text-xs font-extrabold tracking-tight">
+              Statistik
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigateTab('profile')}
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 border border-amber-200 dark:border-amber-700/60 text-amber-800 dark:text-amber-300 shadow-2xs shrink-0 active:scale-95 transition-transform"
+            title="Total XP belajar kamu"
+          >
+            <Zap className="w-4 h-4 fill-amber-500 text-amber-500" />
+            <span className="text-xs font-extrabold tracking-tight">
+              {progress.xp} XP
+            </span>
+          </button>
+        </div>
       </header>
+
+      {/* Friendly Backup Reminder Banner */}
+      {showBackupReminder && (
+        <section
+          aria-label="Pengingat backup data"
+          className="rounded-2xl bg-amber-50 dark:bg-amber-950/45 border border-amber-200 dark:border-amber-800/70 px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs"
+        >
+          <div className="flex items-start gap-2.5 min-w-0 flex-1">
+            <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+              <HardDriveDownload className="w-4 h-4" />
+            </div>
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-xs font-extrabold text-amber-900 dark:text-amber-200">
+                {progress.lastBackupDate
+                  ? 'Waktunya perbarui backup datamu'
+                  : 'Simpan cadangan progres belajarmu'}
+              </p>
+              <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+                {progress.lastBackupDate
+                  ? `Backup terakhir ${daysSinceBackup ?? 'lebih dari 14'} hari lalu (${formatBackupDateId(progress.lastBackupDate)}). Simpan file JSON terbaru agar progres tetap aman.`
+                  : 'Kamu belum pernah backup data belajar. Simpan file JSON agar XP, streak, dan SRS tetap aman.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-end gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                onOpenBackupSection
+                  ? onOpenBackupSection()
+                  : onNavigateTab('profile')
+              }
+              className="min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-extrabold shadow-2xs active:scale-95 transition-all"
+            >
+              Backup Sekarang
+            </button>
+            <button
+              type="button"
+              onClick={handleDismissBackupReminder}
+              aria-label="Tutup pengingat sementara"
+              title="Tutup sementara"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 flex items-center justify-center transition-colors shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-[20px] bg-linear-to-br from-[#00BFA6] to-[#00897B] p-5 md:p-6 text-white shadow-md">
@@ -156,10 +281,17 @@ export function HomeView({
                 <Flame className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
                 {progress.streak} Hari Streak
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-50">
-                <Sparkles className="w-3.5 h-3.5" />
-                Target Harian Aktif
-              </span>
+              {isDailyTargetAchieved ? (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-400/25 border border-white/30 text-[11px] font-extrabold text-white">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+                  <span>Target hari ini tercapai!</span>
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-teal-50">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Target Harian Aktif
+                </span>
+              )}
             </div>
 
             <div>
@@ -173,40 +305,115 @@ export function HomeView({
           </div>
 
           <div className="lg:col-span-5 space-y-3">
-            {/* Minna 1 Progress */}
-            <div className="bg-black/15 rounded-2xl p-3 space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold">
-                <span>Progres Minna 1 (Bab 1–25)</span>
-                <span>
-                  {minna1Completed}/25 Bab • Sisa {minna1Remaining} bab
-                </span>
+            {/* Minna 1 Progress & SRS Hari Ini */}
+            <div className="bg-black/15 rounded-2xl p-3 space-y-2.5">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs font-semibold">
+                  <span>Progres Minna 1 (Bab 1–25)</span>
+                  <span>
+                    {minna1Completed}/25 Bab • Sisa {minna1Remaining} bab
+                  </span>
+                </div>
+                <div className="w-full h-2 rounded-full bg-white/25 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-white transition-all duration-500"
+                    style={{ width: `${Math.max(4, minna1Percent)}%` }}
+                  />
+                </div>
               </div>
-              <div className="w-full h-2 rounded-full bg-white/25 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-white transition-all duration-500"
-                  style={{ width: `${Math.max(4, minna1Percent)}%` }}
-                />
+
+              <div className="pt-2 border-t border-white/15 text-[11px] leading-snug space-y-1">
+                <p className="font-semibold text-white">
+                  Hari ini: {srsSummary.dueReviewTotal} review •{' '}
+                  {srsSummary.todayNewCount} kartu baru •{' '}
+                  {availableChoukaiCount} latihan dengar tersedia
+                </p>
+                {isDailyTargetAchieved && (
+                  <p className="inline-flex items-center gap-1 font-bold text-amber-200">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>Target hari ini tercapai!</span>
+                  </p>
+                )}
+                {srsSummary.waitingNewCount > 0 && (
+                  <p className="text-teal-50/90">
+                    Masih ada {srsSummary.waitingNewCount} kartu baru yang menunggu besok
+                  </p>
+                )}
               </div>
             </div>
 
-            <div className="grid grid-cols-5 gap-2">
+            <div className="space-y-2">
+              {srsSummary.todayTotalCount > 0 ? (
+                <div className="grid grid-cols-5 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenSubView({ type: 'review' })}
+                    className="min-h-[44px] col-span-3 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white text-[#00897B] font-bold text-xs shadow-xs hover:bg-teal-50 active:scale-[0.98] transition-all"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                    <span>Mulai Review ({srsSummary.todayTotalCount})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenSubView({ type: 'chapter', chapter: nextChapter })
+                    }
+                    className="min-h-[44px] col-span-2 flex items-center justify-center gap-1 py-2.5 px-2.5 rounded-xl bg-white/20 hover:bg-white/25 text-white font-bold text-xs border border-white/25 active:scale-[0.98] transition-all"
+                  >
+                    <span>Bab {nextChapter}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-5 gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenSubView({ type: 'chapter', chapter: nextChapter })
+                    }
+                    className="min-h-[44px] col-span-3 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white text-[#00897B] font-bold text-xs shadow-xs hover:bg-teal-50 active:scale-[0.98] transition-all"
+                  >
+                    <span>Lanjut Bab {nextChapter}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenSubView({
+                        type: availableChoukaiCount > 0 ? 'choukai' : 'review',
+                      })
+                    }
+                    className="min-h-[44px] col-span-2 flex items-center justify-center gap-1 py-2.5 px-2.5 rounded-xl bg-white/20 hover:bg-white/25 text-white font-bold text-xs border border-white/25 active:scale-[0.98] transition-all"
+                  >
+                    {availableChoukaiCount > 0 ? (
+                      <>
+                        <Headphones className="w-3.5 h-3.5 shrink-0" />
+                        <span>Choukai ({availableChoukaiCount})</span>
+                      </>
+                    ) : (
+                      <>
+                        <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                        <span>Review</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+
               <button
                 type="button"
-                onClick={() =>
-                  onOpenSubView({ type: 'chapter', chapter: nextChapter })
-                }
-                className="col-span-3 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white text-[#00897B] font-bold text-xs shadow-xs hover:bg-teal-50 active:scale-[0.98] transition-all"
+                onClick={() => onOpenSubView({ type: 'review', maxCards: 5 })}
+                className="min-h-[44px] w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs active:scale-[0.98] transition-all"
               >
-                <span>Lanjut Bab {nextChapter}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenSubView({ type: 'review' })}
-                className="col-span-2 flex items-center justify-center gap-1 py-2.5 px-2.5 rounded-xl bg-white/20 hover:bg-white/25 text-white font-bold text-xs border border-white/25 active:scale-[0.98] transition-all"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Review ({dueReviewCount})</span>
+                <span className="flex items-center gap-2">
+                  <Timer className="w-4 h-4 text-amber-200 shrink-0" />
+                  <span>Sesi cepat 5 kartu</span>
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold">
+                  {srsSummary.todayTotalCount > 0
+                    ? `${Math.min(5, srsSummary.todayTotalCount)} kartu`
+                    : '5 kartu'}
+                </span>
               </button>
             </div>
           </div>
@@ -390,7 +597,7 @@ export function HomeView({
                 <RotateCcw className="w-5 h-5" />
               </div>
               <span className="hidden md:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 shrink-0">
-                {dueReviewCount} jatuh tempo
+                {srsSummary.todayTotalCount} hari ini
               </span>
             </div>
             <div className="flex-1 min-w-0">
@@ -399,7 +606,7 @@ export function HomeView({
                   <span className="font-jp">復習</span> - Review Hari Ini
                 </h3>
                 <span className="md:hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 shrink-0">
-                  {dueReviewCount} jatuh tempo
+                  {srsSummary.todayTotalCount} hari ini
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 md:mt-1 line-clamp-1 md:line-clamp-2">

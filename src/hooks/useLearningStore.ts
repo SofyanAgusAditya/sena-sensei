@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BUNPO_LIST, KANJI_LIST, VOCAB_LIST } from '../data/chapters';
 import {
   calculateNextSrsState,
   clearSrsState,
   enrollChapterItems,
   enrollSingleItem,
+  isNewSrsCard,
   loadSrsState,
   makeSrsKey,
   recordMistakeInSrs,
@@ -12,8 +13,10 @@ import {
   removeSrsItem,
   sanitizeSrsMap,
   saveSrsState,
+  setSrsItemSuspended,
 } from '../services/srsService';
 import type {
+  ActivityCategory,
   BunpoItem,
   CustomLearningData,
   KanjiItem,
@@ -31,12 +34,16 @@ import {
   sanitizeCustomData,
   saveCustomData,
 } from '../utils/customDataStorage';
+import { setPreferredJapaneseVoiceURI } from '../utils/speech';
 import {
   createDefaultProgress,
   getLocalDateString,
+  getPreviousDateString,
   loadProgress,
+  recordDailyActivityEntry,
   saveProgress,
   validateAndParseBackup,
+  type DailyActivityDelta,
 } from '../utils/storage';
 
 const RATING_XP: Record<SrsRating, number> = {
@@ -46,8 +53,47 @@ const RATING_XP: Record<SrsRating, number> = {
   easy: 8,
 };
 
+const MAX_ACTIVITY_GAP_MS = 10 * 60 * 1000;
+const NEW_SESSION_CREDIT_MINUTES = 0.5;
+const MIN_GAP_CREDIT_MINUTES = 0.05;
+
 function makeCustomId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+}
+
+function applyActivityToProgress(
+  prev: UserProgress,
+  delta?: DailyActivityDelta,
+): UserProgress {
+  const today = getLocalDateString();
+  const alreadyActiveToday = prev.lastActiveDate === today && prev.streak > 0;
+  const yesterday = getPreviousDateString(today);
+  const nextStreak = alreadyActiveToday
+    ? prev.streak
+    : prev.lastActiveDate === yesterday
+      ? prev.streak + 1
+      : 1;
+  const nextLastActiveDate = alreadyActiveToday ? prev.lastActiveDate : today;
+  const nextLongestStreak = Math.max(prev.longestStreak, nextStreak);
+  const nextDailyActivity = delta
+    ? recordDailyActivityEntry(prev.dailyActivity, delta, today)
+    : prev.dailyActivity;
+
+  if (
+    alreadyActiveToday &&
+    !delta &&
+    nextLongestStreak === prev.longestStreak
+  ) {
+    return prev;
+  }
+
+  return {
+    ...prev,
+    streak: nextStreak,
+    longestStreak: nextLongestStreak,
+    lastActiveDate: nextLastActiveDate,
+    dailyActivity: nextDailyActivity,
+  };
 }
 
 export function useLearningStore() {
@@ -81,6 +127,24 @@ export function useLearningStore() {
     }
   }, [progress.darkMode]);
 
+  useEffect(() => {
+    setPreferredJapaneseVoiceURI(progress.preferredVoiceURI);
+  }, [progress.preferredVoiceURI]);
+
+  const lastActivityAtRef = useRef<number | null>(null);
+
+  const consumeStudyMinutesDelta = useCallback((): number => {
+    const now = Date.now();
+    const prev = lastActivityAtRef.current;
+    lastActivityAtRef.current = now;
+    if (prev === null) return NEW_SESSION_CREDIT_MINUTES;
+    const diffMs = now - prev;
+    if (diffMs < 0 || diffMs > MAX_ACTIVITY_GAP_MS) {
+      return NEW_SESSION_CREDIT_MINUTES;
+    }
+    return Math.max(MIN_GAP_CREDIT_MINUTES, Math.min(10, diffMs / 60_000));
+  }, []);
+
   const dataPool = useMemo<LearningDataPool>(
     () => ({
       vocab: [...VOCAB_LIST, ...customData.vocab],
@@ -90,9 +154,19 @@ export function useLearningStore() {
     [customData],
   );
 
+  const registerActivity = useCallback(() => {
+    const studyMinutesDelta = consumeStudyMinutesDelta();
+    setProgress((prev) =>
+      applyActivityToProgress(prev, { studyMinutesDelta }),
+    );
+  }, [consumeStudyMinutesDelta]);
+
   const toggleChapterComplete = useCallback(
     (chapter: number) => {
       const alreadyCompleted = progress.completedChapters.includes(chapter);
+      const studyMinutesDelta = !alreadyCompleted
+        ? consumeStudyMinutesDelta()
+        : 0;
 
       setProgress((prev) => {
         const exists = prev.completedChapters.includes(chapter);
@@ -101,49 +175,68 @@ export function useLearningStore() {
           : [...prev.completedChapters, chapter].sort((a, b) => a - b);
 
         const xpDelta = exists ? -25 : 25;
-        return {
+        const nextBase: UserProgress = {
           ...prev,
           completedChapters,
           xp: Math.max(0, prev.xp + xpDelta),
-          lastActiveDate: getLocalDateString(),
         };
+        return !exists
+          ? applyActivityToProgress(nextBase, { studyMinutesDelta })
+          : nextBase;
       });
 
       if (!alreadyCompleted) {
         setSrsMap((prev) => enrollChapterItems(prev, chapter, dataPool));
       }
     },
-    [dataPool, progress.completedChapters],
+    [consumeStudyMinutesDelta, dataPool, progress.completedChapters],
   );
 
-  const markChoukaiComplete = useCallback((id: string) => {
-    setProgress((prev) => {
-      if (prev.completedChoukaiIds.includes(id)) return prev;
-      return {
-        ...prev,
-        completedChoukaiIds: [...prev.completedChoukaiIds, id],
-        xp: prev.xp + 15,
-        lastActiveDate: getLocalDateString(),
-      };
-    });
-  }, []);
+  const markChoukaiComplete = useCallback(
+    (id: string) => {
+      const studyMinutesDelta = consumeStudyMinutesDelta();
+      setProgress((prev) => {
+        if (prev.completedChoukaiIds.includes(id)) return prev;
+        return applyActivityToProgress(
+          {
+            ...prev,
+            completedChoukaiIds: [...prev.completedChoukaiIds, id],
+            xp: prev.xp + 15,
+          },
+          { studyMinutesDelta },
+        );
+      });
+    },
+    [consumeStudyMinutesDelta],
+  );
 
-  const markDokkaiComplete = useCallback((id: string) => {
-    setProgress((prev) => {
-      if (prev.completedDokkaiIds.includes(id)) return prev;
-      return {
-        ...prev,
-        completedDokkaiIds: [...prev.completedDokkaiIds, id],
-        xp: prev.xp + 20,
-        lastActiveDate: getLocalDateString(),
-      };
-    });
-  }, []);
+  const markDokkaiComplete = useCallback(
+    (id: string) => {
+      const studyMinutesDelta = consumeStudyMinutesDelta();
+      setProgress((prev) => {
+        if (prev.completedDokkaiIds.includes(id)) return prev;
+        return applyActivityToProgress(
+          {
+            ...prev,
+            completedDokkaiIds: [...prev.completedDokkaiIds, id],
+            xp: prev.xp + 20,
+          },
+          { studyMinutesDelta },
+        );
+      });
+    },
+    [consumeStudyMinutesDelta],
+  );
 
   const rateSrsCard = useCallback(
     (itemId: string, itemType: SrsItemType, rating: SrsRating) => {
+      const key = makeSrsKey(itemType, itemId);
+      const existing = srsMap[key];
+      const wasNewCard = !existing || isNewSrsCard(existing);
+      const today = getLocalDateString();
+      const studyMinutesDelta = consumeStudyMinutesDelta();
+
       setSrsMap((prev) => {
-        const key = makeSrsKey(itemType, itemId);
         const nextState = calculateNextSrsState(
           prev[key],
           itemId,
@@ -156,19 +249,62 @@ export function useLearningStore() {
         };
       });
 
-      setProgress((prev) => ({
-        ...prev,
-        xp: prev.xp + RATING_XP[rating],
-        lastActiveDate: getLocalDateString(),
-        reviewedItems: {
-          ...prev.reviewedItems,
-          [itemId]: {
-            lastReviewed: getLocalDateString(),
-            count: (prev.reviewedItems[itemId]?.count ?? 0) + 1,
-            needsReview: rating === 'again',
+      setProgress((prev) => {
+        const currentTodayCount =
+          prev.newCardsTodayDate === today ? prev.newCardsTodayCount : 0;
+        const nextBase: UserProgress = {
+          ...prev,
+          xp: prev.xp + RATING_XP[rating],
+          ...(wasNewCard
+            ? {
+                newCardsTodayCount: currentTodayCount + 1,
+                newCardsTodayDate: today,
+              }
+            : {}),
+          reviewedItems: {
+            ...prev.reviewedItems,
+            [itemId]: {
+              lastReviewed: today,
+              count: (prev.reviewedItems[itemId]?.count ?? 0) + 1,
+              needsReview: rating === 'again',
+            },
           },
-        },
-      }));
+        };
+        return applyActivityToProgress(nextBase, {
+          cardsReviewed: 1,
+          category: itemType,
+          categoryCorrect: rating !== 'again',
+          studyMinutesDelta,
+        });
+      });
+    },
+    [consumeStudyMinutesDelta, srsMap],
+  );
+
+  const enrollSrsItem = useCallback(
+    (itemId: string, itemType: SrsItemType) => {
+      setSrsMap((prev) => enrollSingleItem(prev, itemId, itemType));
+    },
+    [],
+  );
+
+  const suspendSrsCard = useCallback(
+    (itemId: string, itemType: SrsItemType) => {
+      setSrsMap((prev) => setSrsItemSuspended(prev, itemId, itemType, true));
+    },
+    [],
+  );
+
+  const unsuspendSrsCard = useCallback(
+    (itemId: string, itemType: SrsItemType) => {
+      setSrsMap((prev) => setSrsItemSuspended(prev, itemId, itemType, false));
+    },
+    [],
+  );
+
+  const removeSrsCard = useCallback(
+    (itemId: string, itemType: SrsItemType) => {
+      setSrsMap((prev) => removeSrsItem(prev, itemId, itemType));
     },
     [],
   );
@@ -180,41 +316,85 @@ export function useLearningStore() {
       isCorrect: boolean,
       xpEarned: number,
     ) => {
+      const studyMinutesDelta = consumeStudyMinutesDelta();
       if (isCorrect) {
         setSrsMap((prev) => recordQuizSuccessInSrs(prev, itemId, itemType));
-        if (xpEarned > 0) {
-          setProgress((prev) => ({
-            ...prev,
-            xp: prev.xp + xpEarned,
-            lastActiveDate: getLocalDateString(),
-          }));
-        }
       } else {
         setSrsMap((prev) => recordMistakeInSrs(prev, itemId, itemType));
       }
+      setProgress((prev) =>
+        applyActivityToProgress(
+          xpEarned > 0 ? { ...prev, xp: prev.xp + xpEarned } : prev,
+          {
+            quizAnswered: 1,
+            quizCorrect: isCorrect ? 1 : 0,
+            category: itemType,
+            categoryCorrect: isCorrect,
+            studyMinutesDelta,
+          },
+        ),
+      );
     },
-    [],
+    [consumeStudyMinutesDelta],
   );
 
-  const recordReview = useCallback((itemId: string, remembered: boolean) => {
-    setProgress((prev) => {
-      const existing = prev.reviewedItems[itemId];
-      const count = (existing?.count ?? 0) + 1;
-      return {
-        ...prev,
-        xp: prev.xp + (remembered ? 5 : 2),
-        lastActiveDate: getLocalDateString(),
-        reviewedItems: {
-          ...prev.reviewedItems,
-          [itemId]: {
-            lastReviewed: getLocalDateString(),
-            count,
-            needsReview: !remembered,
+  const recordPracticeAnswer = useCallback(
+    (category: ActivityCategory, isCorrect: boolean, xpEarned = 0) => {
+      const studyMinutesDelta = consumeStudyMinutesDelta();
+      setProgress((prev) =>
+        applyActivityToProgress(
+          xpEarned > 0 ? { ...prev, xp: prev.xp + xpEarned } : prev,
+          {
+            quizAnswered: 1,
+            quizCorrect: isCorrect ? 1 : 0,
+            category,
+            categoryCorrect: isCorrect,
+            studyMinutesDelta,
           },
-        },
-      };
-    });
-  }, []);
+        ),
+      );
+    },
+    [consumeStudyMinutesDelta],
+  );
+
+  const awardPracticeXp = useCallback(
+    (xpEarned: number) => {
+      const studyMinutesDelta = consumeStudyMinutesDelta();
+      setProgress((prev) =>
+        applyActivityToProgress(
+          xpEarned > 0 ? { ...prev, xp: prev.xp + xpEarned } : prev,
+          { studyMinutesDelta },
+        ),
+      );
+    },
+    [consumeStudyMinutesDelta],
+  );
+
+  const recordReview = useCallback(
+    (itemId: string, remembered: boolean) => {
+      const studyMinutesDelta = consumeStudyMinutesDelta();
+      setProgress((prev) => {
+        const existing = prev.reviewedItems[itemId];
+        const count = (existing?.count ?? 0) + 1;
+        return applyActivityToProgress(
+          {
+            ...prev,
+            xp: prev.xp + (remembered ? 5 : 2),
+            reviewedItems: {
+              ...prev.reviewedItems,
+              [itemId]: {
+                lastReviewed: getLocalDateString(),
+                count,
+                needsReview: !remembered,
+              },
+            },
+          },
+          { cardsReviewed: 1, studyMinutesDelta },
+        );
+      });
+    },
+    [consumeStudyMinutesDelta],
+  );
 
   const toggleBookmarkVocab = useCallback((vocabId: string) => {
     setProgress((prev) => {
@@ -315,6 +495,43 @@ export function useLearningStore() {
     setProgress((prev) => ({ ...prev, speechRate }));
   }, []);
 
+  const setPreferredVoiceURI = useCallback((preferredVoiceURI?: string) => {
+    const trimmed = preferredVoiceURI?.trim();
+    const normalized = trimmed && trimmed.length > 0 ? trimmed : undefined;
+    setPreferredJapaneseVoiceURI(normalized);
+    setProgress((prev) => {
+      if (!normalized) {
+        const next = { ...prev };
+        delete next.preferredVoiceURI;
+        return next;
+      }
+      return { ...prev, preferredVoiceURI: normalized };
+    });
+  }, []);
+
+  const setHapticEnabled = useCallback((hapticEnabled: boolean) => {
+    setProgress((prev) => ({ ...prev, hapticEnabled }));
+  }, []);
+
+  const markBackupCompleted = useCallback(() => {
+    const today = getLocalDateString();
+    setProgress((prev) => ({ ...prev, lastBackupDate: today }));
+  }, []);
+
+  const setDailyNewCardLimit = useCallback(
+    (dailyNewCardLimit: number | null) => {
+      setProgress((prev) => ({ ...prev, dailyNewCardLimit }));
+    },
+    [],
+  );
+
+  const setMaxReviewPerSession = useCallback(
+    (maxReviewPerSession: number | null) => {
+      setProgress((prev) => ({ ...prev, maxReviewPerSession }));
+    },
+    [],
+  );
+
   const setUserName = useCallback((userName: string) => {
     const trimmed = userName.trim();
     setProgress((prev) => ({
@@ -338,6 +555,7 @@ export function useLearningStore() {
     return JSON.stringify(
       {
         ...progress,
+        lastBackupDate: getLocalDateString(),
         srs: srsMap,
         customData,
       },
@@ -387,11 +605,18 @@ export function useLearningStore() {
     srsMap,
     customData,
     dataPool,
+    registerActivity,
     toggleChapterComplete,
     markChoukaiComplete,
     markDokkaiComplete,
     rateSrsCard,
+    enrollSrsItem,
+    suspendSrsCard,
+    unsuspendSrsCard,
+    removeSrsCard,
     recordQuizOutcome,
+    recordPracticeAnswer,
+    awardPracticeXp,
     recordReview,
     toggleBookmarkVocab,
     addCustomVocab,
@@ -403,6 +628,11 @@ export function useLearningStore() {
     setDarkMode,
     setShowFurigana,
     setSpeechRate,
+    setPreferredVoiceURI,
+    setHapticEnabled,
+    markBackupCompleted,
+    setDailyNewCardLimit,
+    setMaxReviewPerSession,
     setUserName,
     setAvatarDataUrl,
     exportBackupJson,

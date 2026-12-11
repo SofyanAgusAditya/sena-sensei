@@ -1,4 +1,5 @@
-import { getWrongSrsItems } from '../services/srsService';
+import { getWrongSrsItems, makeVocabPairKey } from '../services/srsService';
+import { resolveSpeechText } from './speech';
 import type {
   BunpoItem,
   KanjiItem,
@@ -8,6 +9,7 @@ import type {
   QuizSourceMode,
   SrsItemType,
   SrsStoreMap,
+  TypingVocabFilter,
   VocabItem,
 } from '../types/learning';
 
@@ -64,33 +66,99 @@ function shuffleArray<T>(arr: T[]): T[] {
   return copy;
 }
 
+function normalizeMeaningTokens(meaning: string): Set<string> {
+  const normalized = meaning.trim().toLowerCase();
+  if (!normalized) return new Set();
+  return new Set(
+    normalized
+      .split(/[\/,]/)
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0),
+  );
+}
+
+function hasMeaningOverlap(
+  tokensA: Set<string>,
+  tokensB: Set<string>,
+): boolean {
+  for (const token of tokensA) {
+    if (tokensB.has(token)) return true;
+  }
+  return false;
+}
+
+function deduplicateVocabByPair(items: VocabItem[]): VocabItem[] {
+  const seen = new Set<string>();
+  const result: VocabItem[] = [];
+  for (const item of items) {
+    const pairKey = makeVocabPairKey(item.japanese, item.furigana);
+    if (seen.has(pairKey)) continue;
+    seen.add(pairKey);
+    result.push(item);
+  }
+  return result;
+}
+
+function filterUniqueWrongSrsItems(
+  srsMap: SrsStoreMap,
+  pool: LearningDataPool,
+) {
+  const vocabById = new Map(pool.vocab.map((v) => [v.id, v]));
+  const kanjiIds = new Set(pool.kanji.map((k) => k.id));
+  const bunpoIds = new Set(pool.bunpo.map((b) => b.id));
+  const seenVocabPairs = new Set<string>();
+
+  return getWrongSrsItems(srsMap).filter((item) => {
+    if (item.itemType === 'vocab') {
+      const vocab = vocabById.get(item.itemId);
+      if (!vocab) return false;
+      const pairKey = makeVocabPairKey(vocab.japanese, vocab.furigana);
+      if (seenVocabPairs.has(pairKey)) return false;
+      seenVocabPairs.add(pairKey);
+      return true;
+    }
+    if (item.itemType === 'kanji') return kanjiIds.has(item.itemId);
+    return bunpoIds.has(item.itemId);
+  });
+}
+
 function pickDistinctDistractors<T extends { id: string }>(
   target: T,
   preferredPool: T[],
   fallbackPool: T[],
   getMainText: (item: T) => string,
+  getMeaning: (item: T) => string,
   count: number,
 ): T[] {
   const usedIds = new Set<string>([target.id]);
-  const usedTexts = new Set<string>([getMainText(target)]);
+  const usedTexts = new Set<string>([getMainText(target).trim()]);
+  const usedMeaningTokens = new Set<string>(
+    normalizeMeaningTokens(getMeaning(target)),
+  );
   const chosen: T[] = [];
 
-  for (const candidate of shuffleArray(preferredPool)) {
+  for (const candidatePool of [preferredPool, fallbackPool]) {
     if (chosen.length >= count) break;
-    const text = getMainText(candidate);
-    if (usedIds.has(candidate.id) || usedTexts.has(text)) continue;
-    usedIds.add(candidate.id);
-    usedTexts.add(text);
-    chosen.push(candidate);
-  }
-
-  for (const candidate of shuffleArray(fallbackPool)) {
-    if (chosen.length >= count) break;
-    const text = getMainText(candidate);
-    if (usedIds.has(candidate.id) || usedTexts.has(text)) continue;
-    usedIds.add(candidate.id);
-    usedTexts.add(text);
-    chosen.push(candidate);
+    for (const candidate of shuffleArray(candidatePool)) {
+      if (chosen.length >= count) break;
+      const text = getMainText(candidate).trim();
+      const candidateMeaningTokens = normalizeMeaningTokens(
+        getMeaning(candidate),
+      );
+      if (
+        usedIds.has(candidate.id) ||
+        usedTexts.has(text) ||
+        hasMeaningOverlap(usedMeaningTokens, candidateMeaningTokens)
+      ) {
+        continue;
+      }
+      usedIds.add(candidate.id);
+      usedTexts.add(text);
+      for (const token of candidateMeaningTokens) {
+        usedMeaningTokens.add(token);
+      }
+      chosen.push(candidate);
+    }
   }
 
   return chosen;
@@ -109,6 +177,7 @@ function buildVocabQuestion(
     sameCategoryPool.length >= 4 ? sameCategoryPool : chapterPool,
     allVocab,
     (v) => v.japanese,
+    (v) => v.meaning,
     3,
   );
 
@@ -136,7 +205,7 @@ function buildVocabQuestion(
     promptPrefix: 'Manakah bahasa Jepang yang berarti ',
     promptHighlight: target.meaning,
     promptSuffix: '?',
-    audioText: target.japanese,
+    audioText: resolveSpeechText(target.furigana, target.japanese),
     options,
     correctOptionId: target.id,
     hint,
@@ -159,6 +228,7 @@ function buildKanjiQuestion(
     preferredPool.length >= 4 ? preferredPool : allKanji,
     allKanji,
     (k) => k.character,
+    (k) => k.meaning,
     3,
   );
 
@@ -194,7 +264,12 @@ function buildKanjiQuestion(
     promptPrefix: 'Pilihlah huruf Kanji yang bermakna ',
     promptHighlight: target.meaning,
     promptSuffix: '?',
-    audioText: firstEx?.word ?? target.character,
+    audioText: firstEx
+      ? resolveSpeechText(firstEx.reading, firstEx.word)
+      : resolveSpeechText(
+          target.kunyomi[0]?.replace(/[()（）]/g, '') ?? target.onyomi[0],
+          target.character,
+        ),
     options,
     correctOptionId: target.id,
     hint: hintParts.join(' • '),
@@ -217,6 +292,7 @@ function buildBunpoQuestion(
     chapterPool.length >= 4 ? chapterPool : allBunpo,
     allBunpo,
     (b) => b.pattern,
+    (b) => b.meaning,
     3,
   );
 
@@ -239,7 +315,9 @@ function buildBunpoQuestion(
     promptPrefix: 'Pola kalimat manakah yang berarti ',
     promptHighlight: target.meaning,
     promptSuffix: '?',
-    audioText: firstEx?.japanese,
+    audioText: firstEx
+      ? resolveSpeechText(firstEx.furigana, firstEx.japanese)
+      : undefined,
     options,
     correctOptionId: target.id,
     hint: firstEx
@@ -282,14 +360,7 @@ export function getAvailableQuestionPoolSize(
   kanjiLevelFilter: 'ALL' | KanjiLevel = 'ALL',
 ): number {
   if (sourceMode === 'wrong') {
-    const vocabIds = new Set(pool.vocab.map((v) => v.id));
-    const kanjiIds = new Set(pool.kanji.map((k) => k.id));
-    const bunpoIds = new Set(pool.bunpo.map((b) => b.id));
-    return getWrongSrsItems(srsMap).filter((item) => {
-      if (item.itemType === 'vocab') return vocabIds.has(item.itemId);
-      if (item.itemType === 'kanji') return kanjiIds.has(item.itemId);
-      return bunpoIds.has(item.itemId);
-    }).length;
+    return filterUniqueWrongSrsItems(srsMap, pool).length;
   }
 
   if (category === 'kanji') {
@@ -299,12 +370,14 @@ export function getAvailableQuestionPoolSize(
   }
 
   const chapterSet = new Set(chapters);
-  const vocabMain = pool.vocab.filter(
-    (v) => chapterSet.has(v.chapter) && v.category === 'main',
+  const vocabInChapters = pool.vocab.filter((v) => chapterSet.has(v.chapter));
+  const vocabMain = deduplicateVocabByPair(
+    vocabInChapters.filter((v) => v.category === 'main'),
   ).length;
-  const vocabRef = pool.vocab.filter(
-    (v) => chapterSet.has(v.chapter) && v.category === 'reference',
+  const vocabRef = deduplicateVocabByPair(
+    vocabInChapters.filter((v) => v.category === 'reference'),
   ).length;
+  const vocabMixed = deduplicateVocabByPair(vocabInChapters).length;
   const kanjiCount = pool.kanji.filter(
     (k) => k.chapter !== undefined && chapterSet.has(k.chapter),
   ).length;
@@ -318,7 +391,7 @@ export function getAvailableQuestionPoolSize(
     case 'bunpo':
       return bunpoCount;
     case 'mixed':
-      return vocabMain + vocabRef + kanjiCount + bunpoCount;
+      return vocabMixed + kanjiCount + bunpoCount;
   }
 }
 
@@ -346,7 +419,7 @@ export function generateQuizQuestions(params: {
   const safeCount = Math.min(MAX_QUIZ_QUESTION_COUNT, requested);
 
   if (sourceMode === 'wrong') {
-    const wrongItems = getWrongSrsItems(srsMap);
+    const wrongItems = filterUniqueWrongSrsItems(srsMap, pool);
     const questions = wrongItems
       .map((item) => buildQuestionForItem(item.itemId, item.itemType, pool))
       .filter((q): q is QuizQuestion => q !== null);
@@ -371,16 +444,21 @@ export function generateQuizQuestions(params: {
 
   const generated: QuizQuestion[] = [];
 
-  if (category === 'vocab_main' || category === 'mixed') {
-    vocabPool
-      .filter((v) => v.category === 'main')
-      .forEach((v) => generated.push(buildVocabQuestion(v, vocabPool, pool.vocab)));
-  }
+  if (
+    category === 'vocab_main' ||
+    category === 'vocab_reference' ||
+    category === 'mixed'
+  ) {
+    const candidateVocab =
+      category === 'vocab_main'
+        ? vocabPool.filter((v) => v.category === 'main')
+        : category === 'vocab_reference'
+          ? vocabPool.filter((v) => v.category === 'reference')
+          : vocabPool;
 
-  if (category === 'vocab_reference' || category === 'mixed') {
-    vocabPool
-      .filter((v) => v.category === 'reference')
-      .forEach((v) => generated.push(buildVocabQuestion(v, vocabPool, pool.vocab)));
+    deduplicateVocabByPair(shuffleArray(candidateVocab)).forEach((v) =>
+      generated.push(buildVocabQuestion(v, vocabPool, pool.vocab)),
+    );
   }
 
   if (category === 'mixed') {
@@ -396,4 +474,144 @@ export function generateQuizQuestions(params: {
   }
 
   return shuffleArray(generated).slice(0, safeCount);
+}
+
+export interface TypingQuizQuestion {
+  id: string;
+  mode: 'typing' | 'dictation';
+  itemId: string;
+  itemType: 'vocab';
+  chapter: number;
+  categoryLabel: string;
+  japanese: string;
+  furigana: string;
+  meaning: string;
+  notes?: string;
+  audioText: string;
+  hint: string;
+}
+
+function getVocabTypingHint(target: VocabItem): string {
+  const baseReading = (target.furigana || target.japanese)
+    .replace(/[〜～~]/g, '')
+    .replace(/（[^）]*）/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .trim();
+  const firstChar = baseReading[0] ?? target.japanese[0] ?? '';
+  const lengthTip =
+    baseReading.length > 0
+      ? `Diawali "${firstChar}..." (${baseReading.length} huruf kana)`
+      : '';
+  return [lengthTip, target.notes].filter(Boolean).join(' • ');
+}
+
+function buildTypingQuestion(
+  target: VocabItem,
+  mode: 'typing' | 'dictation',
+): TypingQuizQuestion {
+  const audioText = resolveSpeechText(target.furigana, target.japanese);
+  const hint =
+    mode === 'typing'
+      ? getVocabTypingHint(target)
+      : [`Arti: "${target.meaning}"`, target.notes].filter(Boolean).join(' • ');
+
+  return {
+    id: `q-${mode}-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
+    mode,
+    itemId: target.id,
+    itemType: 'vocab',
+    chapter: target.chapter,
+    categoryLabel:
+      target.category === 'main' ? 'Kosakata Utama' : 'Kata Referensi',
+    japanese: target.japanese,
+    furigana: target.furigana,
+    meaning: target.meaning,
+    notes: target.notes,
+    audioText,
+    hint,
+  };
+}
+
+function filterTypingWrongVocab(
+  srsMap: SrsStoreMap,
+  pool: LearningDataPool,
+): VocabItem[] {
+  const vocabById = new Map(pool.vocab.map((v) => [v.id, v]));
+  const seenPairs = new Set<string>();
+  const result: VocabItem[] = [];
+
+  for (const item of getWrongSrsItems(srsMap)) {
+    if (item.itemType !== 'vocab') continue;
+    const vocab = vocabById.get(item.itemId);
+    if (!vocab) continue;
+    const pairKey = makeVocabPairKey(vocab.japanese, vocab.furigana);
+    if (seenPairs.has(pairKey)) continue;
+    seenPairs.add(pairKey);
+    result.push(vocab);
+  }
+  return result;
+}
+
+function filterChapterTypingVocab(
+  chapters: number[],
+  vocabFilter: TypingVocabFilter,
+  pool: LearningDataPool,
+): VocabItem[] {
+  const chapterSet = new Set(chapters);
+  const filtered = pool.vocab.filter((v) => {
+    if (!chapterSet.has(v.chapter)) return false;
+    if (vocabFilter === 'main') return v.category === 'main';
+    if (vocabFilter === 'reference') return v.category === 'reference';
+    return true;
+  });
+  return deduplicateVocabByPair(filtered);
+}
+
+export function getAvailableTypingPoolSize(
+  sourceMode: QuizSourceMode,
+  chapters: number[],
+  vocabFilter: TypingVocabFilter,
+  srsMap: SrsStoreMap,
+  pool: LearningDataPool,
+): number {
+  if (sourceMode === 'wrong') {
+    return filterTypingWrongVocab(srsMap, pool).length;
+  }
+  return filterChapterTypingVocab(chapters, vocabFilter, pool).length;
+}
+
+export function buildTypingQuestionForItem(
+  itemId: string,
+  mode: 'typing' | 'dictation',
+  pool: LearningDataPool,
+): TypingQuizQuestion | null {
+  const target = pool.vocab.find((v) => v.id === itemId);
+  if (!target) return null;
+  return buildTypingQuestion(target, mode);
+}
+
+export function generateTypingQuizQuestions(params: {
+  mode: 'typing' | 'dictation';
+  sourceMode: QuizSourceMode;
+  chapters: number[];
+  vocabFilter: TypingVocabFilter;
+  count: number;
+  srsMap: SrsStoreMap;
+  pool: LearningDataPool;
+}): TypingQuizQuestion[] {
+  const { mode, sourceMode, chapters, vocabFilter, count, srsMap, pool } =
+    params;
+
+  const requested = Number.isFinite(count) ? Math.floor(count) : 0;
+  if (requested <= 0) return [];
+  const safeCount = Math.min(MAX_QUIZ_QUESTION_COUNT, requested);
+
+  const candidates =
+    sourceMode === 'wrong'
+      ? filterTypingWrongVocab(srsMap, pool)
+      : filterChapterTypingVocab(chapters, vocabFilter, pool);
+
+  return shuffleArray(candidates)
+    .slice(0, safeCount)
+    .map((vocab) => buildTypingQuestion(vocab, mode));
 }

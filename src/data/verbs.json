@@ -1,0 +1,3642 @@
+[
+  {
+    "vocabId": "v-02-24",
+    "chapter": 2,
+    "japanese": "ちがいます",
+    "furigana": "ちがいます",
+    "meaning": "Bukan / salah",
+    "group": 1
+  },
+  {
+    "vocabId": "v-04-01",
+    "chapter": 4,
+    "japanese": "起きます",
+    "furigana": "おきます",
+    "meaning": "Bangun tidur",
+    "group": 2
+  },
+  {
+    "vocabId": "v-04-02",
+    "chapter": 4,
+    "japanese": "寝ます",
+    "furigana": "ねます",
+    "meaning": "Tidur",
+    "group": 2
+  },
+  {
+    "vocabId": "v-04-03",
+    "chapter": 4,
+    "japanese": "働きます",
+    "furigana": "はたらきます",
+    "meaning": "Bekerja",
+    "group": 1
+  },
+  {
+    "vocabId": "v-04-04",
+    "chapter": 4,
+    "japanese": "休みます",
+    "furigana": "やすみます",
+    "meaning": "Beristirahat / libur",
+    "group": 1
+  },
+  {
+    "vocabId": "v-04-05",
+    "chapter": 4,
+    "japanese": "勉強します",
+    "furigana": "べんきょうします",
+    "meaning": "Belajar",
+    "group": 3
+  },
+  {
+    "vocabId": "v-04-06",
+    "chapter": 4,
+    "japanese": "終わります",
+    "furigana": "おわります",
+    "meaning": "Selesai / berakhir",
+    "group": 1
+  },
+  {
+    "vocabId": "v-05-01",
+    "chapter": 5,
+    "japanese": "行きます",
+    "furigana": "いきます",
+    "meaning": "Pergi",
+    "group": 1
+  },
+  {
+    "vocabId": "v-05-02",
+    "chapter": 5,
+    "japanese": "来ます",
+    "furigana": "きます",
+    "meaning": "Datang",
+    "group": 3
+  },
+  {
+    "vocabId": "v-05-03",
+    "chapter": 5,
+    "japanese": "帰ります",
+    "furigana": "かえります",
+    "meaning": "Pulang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-06-01",
+    "chapter": 6,
+    "japanese": "食べます",
+    "furigana": "たべます",
+    "meaning": "Makan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-06-02",
+    "chapter": 6,
+    "japanese": "飲みます",
+    "furigana": "のみます",
+    "meaning": "Minum",
+    "group": 1
+  },
+  {
+    "vocabId": "v-06-03",
+    "chapter": 6,
+    "japanese": "吸います",
+    "furigana": "すいます",
+    "meaning": "Mengisap / merokok (たばこを吸います)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-06-04",
+    "chapter": 6,
+    "japanese": "見ます",
+    "furigana": "みます",
+    "meaning": "Melihat / menonton",
+    "group": 2
+  },
+  {
+    "vocabId": "v-06-05",
+    "chapter": 6,
+    "japanese": "聞きます",
+    "furigana": "ききます",
+    "meaning": "Mendengar / mendengarkan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-06-06",
+    "chapter": 6,
+    "japanese": "読みます",
+    "furigana": "よみます",
+    "meaning": "Membaca",
+    "group": 1
+  },
+  {
+    "vocabId": "v-06-07",
+    "chapter": 6,
+    "japanese": "書きます",
+    "furigana": "かきます",
+    "meaning": "Menulis / menggambar",
+    "group": 1
+  },
+  {
+    "vocabId": "v-06-08",
+    "chapter": 6,
+    "japanese": "買います",
+    "furigana": "かいます",
+    "meaning": "Membeli",
+    "group": 1
+  },
+  {
+    "vocabId": "v-06-09",
+    "chapter": 6,
+    "japanese": "撮ります",
+    "furigana": "とります",
+    "meaning": "Mengambil (foto: 写真を撮ります)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-06-10",
+    "chapter": 6,
+    "japanese": "します",
+    "furigana": "します",
+    "meaning": "Melakukan / mengerjakan / bermain",
+    "group": 3
+  },
+  {
+    "vocabId": "v-06-11",
+    "chapter": 6,
+    "japanese": "会います",
+    "furigana": "あいます",
+    "meaning": "Bertemu (orang: 友達に会います)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-07-01",
+    "chapter": 7,
+    "japanese": "切ります",
+    "furigana": "きります",
+    "meaning": "Memotong / menggunting",
+    "group": 1
+  },
+  {
+    "vocabId": "v-07-02",
+    "chapter": 7,
+    "japanese": "送ります",
+    "furigana": "おくります",
+    "meaning": "Mengirim",
+    "group": 1
+  },
+  {
+    "vocabId": "v-07-03",
+    "chapter": 7,
+    "japanese": "あげます",
+    "furigana": "あげます",
+    "meaning": "Memberi",
+    "group": 2
+  },
+  {
+    "vocabId": "v-07-04",
+    "chapter": 7,
+    "japanese": "もらいます",
+    "furigana": "もらいます",
+    "meaning": "Menerima / mendapat",
+    "group": 1
+  },
+  {
+    "vocabId": "v-07-05",
+    "chapter": 7,
+    "japanese": "貸します",
+    "furigana": "かします",
+    "meaning": "Meminjamkan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-07-06",
+    "chapter": 7,
+    "japanese": "借ります",
+    "furigana": "かります",
+    "meaning": "Meminjam",
+    "group": 2
+  },
+  {
+    "vocabId": "v-07-07",
+    "chapter": 7,
+    "japanese": "教えます",
+    "furigana": "おしえます",
+    "meaning": "Mengajar / memberitahu",
+    "group": 2
+  },
+  {
+    "vocabId": "v-07-08",
+    "chapter": 7,
+    "japanese": "習います",
+    "furigana": "ならいます",
+    "meaning": "Belajar (dari seseorang / mengikuti kursus)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-07-09",
+    "chapter": 7,
+    "japanese": "かけます",
+    "furigana": "かけます",
+    "meaning": "Menelepon (電話をかけます)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-07-45",
+    "chapter": 7,
+    "japanese": "失礼します",
+    "furigana": "しつれいします",
+    "meaning": "Permisi (saat masuk ruangan atau berpamitan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-09-01",
+    "chapter": 9,
+    "japanese": "わかります",
+    "furigana": "わかります",
+    "meaning": "Mengerti / paham",
+    "group": 1
+  },
+  {
+    "vocabId": "v-09-02",
+    "chapter": 9,
+    "japanese": "あります",
+    "furigana": "あります",
+    "meaning": "Ada / memiliki (benda / waktu / urusan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-10-01",
+    "chapter": 10,
+    "japanese": "います",
+    "furigana": "います",
+    "meaning": "Ada / berada (untuk makhluk hidup: orang, hewan)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-10-02",
+    "chapter": 10,
+    "japanese": "あります",
+    "furigana": "あります",
+    "meaning": "Ada / berada (untuk benda mati, tumbuhan, bangunan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-11-01",
+    "chapter": 11,
+    "japanese": "います",
+    "furigana": "います",
+    "meaning": "Mempunyai (anak)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-11-02",
+    "chapter": 11,
+    "japanese": "います",
+    "furigana": "います",
+    "meaning": "Tinggal / berada (di Jepang)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-11-03",
+    "chapter": 11,
+    "japanese": "かかります",
+    "furigana": "かかります",
+    "meaning": "Memerlukan / memakan (waktu atau biaya)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-11-04",
+    "chapter": 11,
+    "japanese": "休みます",
+    "furigana": "やすみます",
+    "meaning": "Tidak masuk / cuti (dari kantor/sekolah)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-13-01",
+    "chapter": 13,
+    "japanese": "遊びます",
+    "furigana": "あそびます",
+    "meaning": "Bermain / bersenang-senang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-13-02",
+    "chapter": 13,
+    "japanese": "泳ぎます",
+    "furigana": "およぎます",
+    "meaning": "Berenang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-13-03",
+    "chapter": 13,
+    "japanese": "迎えます",
+    "furigana": "むかえます",
+    "meaning": "Menjemput / menyambut",
+    "group": 2
+  },
+  {
+    "vocabId": "v-13-04",
+    "chapter": 13,
+    "japanese": "疲れます",
+    "furigana": "つかれます",
+    "meaning": "Lelah / capek",
+    "group": 2
+  },
+  {
+    "vocabId": "v-13-05",
+    "chapter": 13,
+    "japanese": "出します",
+    "furigana": "だします",
+    "meaning": "Mengirim (surat)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-13-06",
+    "chapter": 13,
+    "japanese": "入ります",
+    "furigana": "はいります",
+    "meaning": "Masuk (ke kedai kopi / ruangan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-13-07",
+    "chapter": 13,
+    "japanese": "出ます",
+    "furigana": "でます",
+    "meaning": "Keluar (dari kedai kopi / ruangan)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-13-08",
+    "chapter": 13,
+    "japanese": "結婚します",
+    "furigana": "けっこんします",
+    "meaning": "Menikah",
+    "group": 3
+  },
+  {
+    "vocabId": "v-13-09",
+    "chapter": 13,
+    "japanese": "買い物します",
+    "furigana": "かいものします",
+    "meaning": "Berbelanja",
+    "group": 3
+  },
+  {
+    "vocabId": "v-13-10",
+    "chapter": 13,
+    "japanese": "食事します",
+    "furigana": "しょくじします",
+    "meaning": "Makan (bersama / bersantap)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-13-11",
+    "chapter": 13,
+    "japanese": "散歩します",
+    "furigana": "さんぽします",
+    "meaning": "Jalan-jalan (di taman: 公園を〜)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-14-01",
+    "chapter": 14,
+    "japanese": "つけます",
+    "furigana": "つけます",
+    "meaning": "Menyalakan (lampu / AC / TV)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-14-02",
+    "chapter": 14,
+    "japanese": "消します",
+    "furigana": "けします",
+    "meaning": "Mematikan (lampu / AC) / menghapus",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-03",
+    "chapter": 14,
+    "japanese": "開けます",
+    "furigana": "あけます",
+    "meaning": "Membuka (pintu / jendela)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-14-04",
+    "chapter": 14,
+    "japanese": "閉めます",
+    "furigana": "しめます",
+    "meaning": "Menutup (pintu / jendela)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-14-05",
+    "chapter": 14,
+    "japanese": "急ぎます",
+    "furigana": "いそぎます",
+    "meaning": "Buru-buru / bergegas",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-06",
+    "chapter": 14,
+    "japanese": "待ちます",
+    "furigana": "まちます",
+    "meaning": "Menunggu",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-07",
+    "chapter": 14,
+    "japanese": "止めます",
+    "furigana": "とめます",
+    "meaning": "Menghentikan / memarkir (mobil)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-14-08",
+    "chapter": 14,
+    "japanese": "曲がります",
+    "furigana": "まがります",
+    "meaning": "Belok (右へ〜: belok ke kanan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-09",
+    "chapter": 14,
+    "japanese": "持ちます",
+    "furigana": "もちます",
+    "meaning": "Membawa / memegang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-10",
+    "chapter": 14,
+    "japanese": "取ります",
+    "furigana": "とります",
+    "meaning": "Mengambil / mengoperkan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-11",
+    "chapter": 14,
+    "japanese": "手伝います",
+    "furigana": "てつだいます",
+    "meaning": "Membantu",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-12",
+    "chapter": 14,
+    "japanese": "呼びます",
+    "furigana": "よびます",
+    "meaning": "Memanggil",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-13",
+    "chapter": 14,
+    "japanese": "話します",
+    "furigana": "はなします",
+    "meaning": "Berbicara",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-14",
+    "chapter": 14,
+    "japanese": "見せます",
+    "furigana": "みせます",
+    "meaning": "Memperlihatkan / menunjukkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-14-15",
+    "chapter": 14,
+    "japanese": "教えます",
+    "furigana": "おしえます",
+    "meaning": "Memberitahu (alamat / jalan)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-14-16",
+    "chapter": 14,
+    "japanese": "始めます",
+    "furigana": "はじめます",
+    "meaning": "Memulai",
+    "group": 2
+  },
+  {
+    "vocabId": "v-14-17",
+    "chapter": 14,
+    "japanese": "降ります",
+    "furigana": "ふります",
+    "meaning": "Turun (hujan / salju)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-14-18",
+    "chapter": 14,
+    "japanese": "コピーします",
+    "furigana": "コピーします",
+    "meaning": "Memfotokopi",
+    "group": 3
+  },
+  {
+    "vocabId": "v-15-01",
+    "chapter": 15,
+    "japanese": "立ちます",
+    "furigana": "たちます",
+    "meaning": "Berdiri",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-02",
+    "chapter": 15,
+    "japanese": "座ります",
+    "furigana": "すわります",
+    "meaning": "Duduk",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-03",
+    "chapter": 15,
+    "japanese": "使います",
+    "furigana": "つかいます",
+    "meaning": "Menggunakan / memakai",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-04",
+    "chapter": 15,
+    "japanese": "置きます",
+    "furigana": "おきます",
+    "meaning": "Meletakkan / menaruh",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-05",
+    "chapter": 15,
+    "japanese": "作ります",
+    "furigana": "つくります",
+    "meaning": "Membuat / memproduksi",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-06",
+    "chapter": 15,
+    "japanese": "売ります",
+    "furigana": "うります",
+    "meaning": "Menjual",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-07",
+    "chapter": 15,
+    "japanese": "知ります",
+    "furigana": "しります",
+    "meaning": "Mengetahui / mengenal",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-08",
+    "chapter": 15,
+    "japanese": "住みます",
+    "furigana": "すみます",
+    "meaning": "Tinggal / bermukim (大阪に〜)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-09",
+    "chapter": 15,
+    "japanese": "研究します",
+    "furigana": "けんきゅうします",
+    "meaning": "Meneliti",
+    "group": 3
+  },
+  {
+    "vocabId": "v-15-10",
+    "chapter": 15,
+    "japanese": "思い出します",
+    "furigana": "おもいだします",
+    "meaning": "Teringat kembali / mengingat",
+    "group": 1
+  },
+  {
+    "vocabId": "v-15-11",
+    "chapter": 15,
+    "japanese": "いらっしゃいます",
+    "furigana": "いらっしゃいます",
+    "meaning": "Ada / berada (bentuk hormat dari います)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-16-01",
+    "chapter": 16,
+    "japanese": "乗ります",
+    "furigana": "のります",
+    "meaning": "Naik (kereta / kendaraan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-16-02",
+    "chapter": 16,
+    "japanese": "降ります",
+    "furigana": "おります",
+    "meaning": "Turun (dari kereta / kendaraan)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-16-03",
+    "chapter": 16,
+    "japanese": "乗り換えます",
+    "furigana": "のりかえます",
+    "meaning": "Ganti / transit (kereta atau bus)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-16-04",
+    "chapter": 16,
+    "japanese": "浴びます",
+    "furigana": "あびます",
+    "meaning": "Mandi pancuran (shower)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-16-05",
+    "chapter": 16,
+    "japanese": "入れます",
+    "furigana": "いれます",
+    "meaning": "Memasukkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-16-06",
+    "chapter": 16,
+    "japanese": "出します",
+    "furigana": "だします",
+    "meaning": "Mengeluarkan (uang: お金を出します)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-16-07",
+    "chapter": 16,
+    "japanese": "入ります",
+    "furigana": "はいります",
+    "meaning": "Masuk (diterima di universitas)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-16-08",
+    "chapter": 16,
+    "japanese": "出ます",
+    "furigana": "でます",
+    "meaning": "Lulus / tamat (dari universitas)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-16-09",
+    "chapter": 16,
+    "japanese": "やめます",
+    "furigana": "やめます",
+    "meaning": "Berhenti / mengundurkan diri (dari perusahaan)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-16-10",
+    "chapter": 16,
+    "japanese": "押します",
+    "furigana": "おします",
+    "meaning": "Menekan / mendorong (tombol)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-17-01",
+    "chapter": 17,
+    "japanese": "覚えます",
+    "furigana": "おぼえます",
+    "meaning": "Mengingat / menghafal",
+    "group": 2
+  },
+  {
+    "vocabId": "v-17-02",
+    "chapter": 17,
+    "japanese": "忘れます",
+    "furigana": "わすれます",
+    "meaning": "Lupa / melupakan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-17-03",
+    "chapter": 17,
+    "japanese": "なくします",
+    "furigana": "なくします",
+    "meaning": "Menghilangkan / kehilangan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-17-04",
+    "chapter": 17,
+    "japanese": "出します",
+    "furigana": "だします",
+    "meaning": "Mengumpulkan / menyerahkan (laporan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-17-05",
+    "chapter": 17,
+    "japanese": "払います",
+    "furigana": "はらいます",
+    "meaning": "Membayar",
+    "group": 1
+  },
+  {
+    "vocabId": "v-17-06",
+    "chapter": 17,
+    "japanese": "返します",
+    "furigana": "かえします",
+    "meaning": "Mengembalikan (benda / uang)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-17-07",
+    "chapter": 17,
+    "japanese": "出かけます",
+    "furigana": "でかけます",
+    "meaning": "Pergi keluar (dari rumah / kantor)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-17-08",
+    "chapter": 17,
+    "japanese": "脱ぎます",
+    "furigana": "ぬぎます",
+    "meaning": "Melepas (sepatu / jaket / pakaian)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-17-09",
+    "chapter": 17,
+    "japanese": "持って行きます",
+    "furigana": "もっていきます",
+    "meaning": "Membawa pergi (benda)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-17-10",
+    "chapter": 17,
+    "japanese": "持って来ます",
+    "furigana": "もってきます",
+    "meaning": "Membawa datang (benda)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-17-11",
+    "chapter": 17,
+    "japanese": "心配します",
+    "furigana": "しんぱいします",
+    "meaning": "Khawatir / cemas",
+    "group": 3
+  },
+  {
+    "vocabId": "v-17-12",
+    "chapter": 17,
+    "japanese": "残業します",
+    "furigana": "ざんぎょうします",
+    "meaning": "Lembur",
+    "group": 3
+  },
+  {
+    "vocabId": "v-17-13",
+    "chapter": 17,
+    "japanese": "出張します",
+    "furigana": "しゅっちょうします",
+    "meaning": "Dinas ke luar kota / perjalanan dinas",
+    "group": 3
+  },
+  {
+    "vocabId": "v-17-14",
+    "chapter": 17,
+    "japanese": "飲みます",
+    "furigana": "のみます",
+    "meaning": "Minum (obat)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-17-15",
+    "chapter": 17,
+    "japanese": "入ります",
+    "furigana": "はいります",
+    "meaning": "Mandi berendam (masuk ke bak mandi ofuro)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-01",
+    "chapter": 18,
+    "japanese": "できます",
+    "furigana": "できます",
+    "meaning": "Dapat / Bisa (melakukan sesuatu)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-18-02",
+    "chapter": 18,
+    "japanese": "洗います",
+    "furigana": "あらいます",
+    "meaning": "Mencuci",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-03",
+    "chapter": 18,
+    "japanese": "弾きます",
+    "furigana": "ひきます",
+    "meaning": "Bermain (alat musik petik/tuts)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-04",
+    "chapter": 18,
+    "japanese": "歌います",
+    "furigana": "うたいます",
+    "meaning": "Menyanyi",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-05",
+    "chapter": 18,
+    "japanese": "集めます",
+    "furigana": "あつめます",
+    "meaning": "Mengumpulkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-18-06",
+    "chapter": 18,
+    "japanese": "捨てます",
+    "furigana": "すてます",
+    "meaning": "Membuang",
+    "group": 2
+  },
+  {
+    "vocabId": "v-18-07",
+    "chapter": 18,
+    "japanese": "換えます",
+    "furigana": "かえます",
+    "meaning": "Menukar / Mengganti",
+    "group": 2
+  },
+  {
+    "vocabId": "v-18-08",
+    "chapter": 18,
+    "japanese": "運転します",
+    "furigana": "うんてんします",
+    "meaning": "Menyetir / Mengemudi",
+    "group": 3
+  },
+  {
+    "vocabId": "v-18-09",
+    "chapter": 18,
+    "japanese": "予約します",
+    "furigana": "よやくします",
+    "meaning": "Memesan / Membuat reservasi",
+    "group": 3
+  },
+  {
+    "vocabId": "v-18-10",
+    "chapter": 18,
+    "japanese": "見学します",
+    "furigana": "けんがくします",
+    "meaning": "Mengunjungi (untuk belajar/peninjauan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-18-29",
+    "chapter": 18,
+    "japanese": "飛びます",
+    "furigana": "とびます",
+    "meaning": "Terbang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-30",
+    "chapter": 18,
+    "japanese": "跳びます",
+    "furigana": "とびます",
+    "meaning": "Melompat",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-31",
+    "chapter": 18,
+    "japanese": "走ります",
+    "furigana": "はしります",
+    "meaning": "Berlari",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-32",
+    "chapter": 18,
+    "japanese": "潜ります",
+    "furigana": "もぐります",
+    "meaning": "Menyelam",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-33",
+    "chapter": 18,
+    "japanese": "飛び込みます",
+    "furigana": "とびこみます",
+    "meaning": "Terjun / Melompat masuk (ke air)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-34",
+    "chapter": 18,
+    "japanese": "逆立ちします",
+    "furigana": "さかだちします",
+    "meaning": "Berdiri terbalik (handstand)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-18-35",
+    "chapter": 18,
+    "japanese": "はいます",
+    "furigana": "はいます",
+    "meaning": "Merangkak",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-36",
+    "chapter": 18,
+    "japanese": "蹴ります",
+    "furigana": "けります",
+    "meaning": "Menendang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-37",
+    "chapter": 18,
+    "japanese": "振ります",
+    "furigana": "ふります",
+    "meaning": "Melambaikan / Mengayunkan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-18-38",
+    "chapter": 18,
+    "japanese": "投げます",
+    "furigana": "なげます",
+    "meaning": "Melempar",
+    "group": 2
+  },
+  {
+    "vocabId": "v-18-39",
+    "chapter": 18,
+    "japanese": "転びます",
+    "furigana": "ころびます",
+    "meaning": "Terjatuh / Tersandung",
+    "group": 1
+  },
+  {
+    "vocabId": "v-19-01",
+    "chapter": 19,
+    "japanese": "登ります",
+    "furigana": "のぼります",
+    "meaning": "Mendaki / Memanjat",
+    "group": 1
+  },
+  {
+    "vocabId": "v-19-02",
+    "chapter": 19,
+    "japanese": "泊まります",
+    "furigana": "とまります",
+    "meaning": "Menginap",
+    "group": 1
+  },
+  {
+    "vocabId": "v-19-03",
+    "chapter": 19,
+    "japanese": "掃除します",
+    "furigana": "そうじします",
+    "meaning": "Membersihkan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-19-04",
+    "chapter": 19,
+    "japanese": "洗濯します",
+    "furigana": "せんたくします",
+    "meaning": "Mencuci pakaian",
+    "group": 3
+  },
+  {
+    "vocabId": "v-19-05",
+    "chapter": 19,
+    "japanese": "練習します",
+    "furigana": "れんしゅうします",
+    "meaning": "Berlatih",
+    "group": 3
+  },
+  {
+    "vocabId": "v-19-06",
+    "chapter": 19,
+    "japanese": "なります",
+    "furigana": "なります",
+    "meaning": "Menjadi",
+    "group": 1
+  },
+  {
+    "vocabId": "v-20-01",
+    "chapter": 20,
+    "japanese": "要ります",
+    "furigana": "いります",
+    "meaning": "Memerlukan / Membutuhkan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-20-02",
+    "chapter": 20,
+    "japanese": "調べます",
+    "furigana": "しらべます",
+    "meaning": "Memeriksa / Mencari tahu / Meneliti",
+    "group": 2
+  },
+  {
+    "vocabId": "v-20-03",
+    "chapter": 20,
+    "japanese": "直します",
+    "furigana": "なおします",
+    "meaning": "Memperbaiki / Mengoreksi",
+    "group": 1
+  },
+  {
+    "vocabId": "v-20-04",
+    "chapter": 20,
+    "japanese": "修理します",
+    "furigana": "しゅうりします",
+    "meaning": "Mereparasi / Memperbaiki (barang/mesin)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-20-05",
+    "chapter": 20,
+    "japanese": "電話します",
+    "furigana": "でんわします",
+    "meaning": "Menelepon",
+    "group": 3
+  },
+  {
+    "vocabId": "v-21-01",
+    "chapter": 21,
+    "japanese": "思います",
+    "furigana": "おもいます",
+    "meaning": "Mengira / Berpendapat / Berpikir",
+    "group": 1
+  },
+  {
+    "vocabId": "v-21-02",
+    "chapter": 21,
+    "japanese": "言います",
+    "furigana": "いいます",
+    "meaning": "Berkata / Mengatakan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-21-03",
+    "chapter": 21,
+    "japanese": "足ります",
+    "furigana": "たります",
+    "meaning": "Cukup / Mencukupi",
+    "group": 2
+  },
+  {
+    "vocabId": "v-21-04",
+    "chapter": 21,
+    "japanese": "勝ちます",
+    "furigana": "かちます",
+    "meaning": "Menang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-21-05",
+    "chapter": 21,
+    "japanese": "負けます",
+    "furigana": "まけます",
+    "meaning": "Kalah",
+    "group": 2
+  },
+  {
+    "vocabId": "v-21-06",
+    "chapter": 21,
+    "japanese": "あります",
+    "furigana": "あります",
+    "meaning": "Diadakan / Berlangsung (acara/festival)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-21-07",
+    "chapter": 21,
+    "japanese": "役に立ちます",
+    "furigana": "やくにたちます",
+    "meaning": "Berguna / Bermanfaat",
+    "group": 1
+  },
+  {
+    "vocabId": "v-22-01",
+    "chapter": 22,
+    "japanese": "着ます",
+    "furigana": "きます",
+    "meaning": "Memakai (baju atasan: kemeja, mantel, jas)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-22-02",
+    "chapter": 22,
+    "japanese": "はきます",
+    "furigana": "はきます",
+    "meaning": "Memakai (celana, rok, sepatu, kaus kaki)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-22-03",
+    "chapter": 22,
+    "japanese": "かぶります",
+    "furigana": "かぶります",
+    "meaning": "Memakai (topi, helm)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-22-04",
+    "chapter": 22,
+    "japanese": "かけます",
+    "furigana": "かけます",
+    "meaning": "Memakai (kacamata)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-22-05",
+    "chapter": 22,
+    "japanese": "生まれます",
+    "furigana": "うまれます",
+    "meaning": "Lahir",
+    "group": 2
+  },
+  {
+    "vocabId": "v-22-24",
+    "chapter": 22,
+    "japanese": "ネクタイをします",
+    "furigana": "ネクタイをします",
+    "meaning": "Memakai dasi",
+    "group": 3
+  },
+  {
+    "vocabId": "v-23-01",
+    "chapter": 23,
+    "japanese": "聞きます",
+    "furigana": "ききます",
+    "meaning": "Bertanya (kepada guru/seseorang)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-23-02",
+    "chapter": 23,
+    "japanese": "回します",
+    "furigana": "まわします",
+    "meaning": "Memutar (kenop, kunci, gagang pintu)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-23-03",
+    "chapter": 23,
+    "japanese": "引きます",
+    "furigana": "ひきます",
+    "meaning": "Menarik (pintu, tuas, kartu)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-23-04",
+    "chapter": 23,
+    "japanese": "変えます",
+    "furigana": "かえます",
+    "meaning": "Mengubah / Mengganti (suara, ukuran, kondisi)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-23-05",
+    "chapter": 23,
+    "japanese": "触ります",
+    "furigana": "さわります",
+    "meaning": "Menyentuh",
+    "group": 1
+  },
+  {
+    "vocabId": "v-23-06",
+    "chapter": 23,
+    "japanese": "出ます",
+    "furigana": "でます",
+    "meaning": "Keluar (uang kembalian keluar dari mesin)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-23-07",
+    "chapter": 23,
+    "japanese": "動きます",
+    "furigana": "うごきます",
+    "meaning": "Bergerak / Bekerja / Berjalan (mesin, jam)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-23-08",
+    "chapter": 23,
+    "japanese": "歩きます",
+    "furigana": "あるきます",
+    "meaning": "Berjalan kaki",
+    "group": 1
+  },
+  {
+    "vocabId": "v-23-09",
+    "chapter": 23,
+    "japanese": "渡ります",
+    "furigana": "わたります",
+    "meaning": "Menyeberang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-23-10",
+    "chapter": 23,
+    "japanese": "気をつけます",
+    "furigana": "きをつけます",
+    "meaning": "Berhati-hati / Waspada",
+    "group": 2
+  },
+  {
+    "vocabId": "v-23-11",
+    "chapter": 23,
+    "japanese": "引っ越しします",
+    "furigana": "ひっこしします",
+    "meaning": "Pindah rumah / tempat tinggal",
+    "group": 3
+  },
+  {
+    "vocabId": "v-24-01",
+    "chapter": 24,
+    "japanese": "くれます",
+    "furigana": "くれます",
+    "meaning": "Memberi (kepada saya / pihak saya)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-24-02",
+    "chapter": 24,
+    "japanese": "連れて行きます",
+    "furigana": "つれていきます",
+    "meaning": "Mengajak pergi / Mengantarkan (seseorang/hewan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-24-03",
+    "chapter": 24,
+    "japanese": "連れて来ます",
+    "furigana": "つれてきます",
+    "meaning": "Membawa datang / Mengajak datang (seseorang)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-24-04",
+    "chapter": 24,
+    "japanese": "送ります",
+    "furigana": "おくります",
+    "meaning": "Mengantarkan pulang / Mengantar seseorang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-24-05",
+    "chapter": 24,
+    "japanese": "紹介します",
+    "furigana": "しょうかいします",
+    "meaning": "Memperkenalkan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-24-06",
+    "chapter": 24,
+    "japanese": "案内します",
+    "furigana": "あんないします",
+    "meaning": "Memandu / Menunjukkan jalan / Mengantar keliling",
+    "group": 3
+  },
+  {
+    "vocabId": "v-24-07",
+    "chapter": 24,
+    "japanese": "説明します",
+    "furigana": "せつめいします",
+    "meaning": "Menjelaskan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-24-08",
+    "chapter": 24,
+    "japanese": "いれます",
+    "furigana": "いれます",
+    "meaning": "Membuatkan / Menyeduh (kopi/teh)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-25-01",
+    "chapter": 25,
+    "japanese": "考えます",
+    "furigana": "かんがえます",
+    "meaning": "Berpikir / Mempertimbangkan / Memikirkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-25-02",
+    "chapter": 25,
+    "japanese": "着きます",
+    "furigana": "つきます",
+    "meaning": "Tiba / Sampai",
+    "group": 1
+  },
+  {
+    "vocabId": "v-25-03",
+    "chapter": 25,
+    "japanese": "留学します",
+    "furigana": "りゅうがくします",
+    "meaning": "Bersekolah / Kuliah di luar negeri",
+    "group": 3
+  },
+  {
+    "vocabId": "v-25-04",
+    "chapter": 25,
+    "japanese": "年をとります",
+    "furigana": "としをとります",
+    "meaning": "Bertambah tua / Menjadi tua",
+    "group": 1
+  },
+  {
+    "vocabId": "v-25-16",
+    "chapter": 25,
+    "japanese": "頑張ります",
+    "furigana": "がんばります",
+    "meaning": "Berusaha sebaik mungkin / Berjuang keras",
+    "group": 1
+  },
+  {
+    "vocabId": "v-26-01",
+    "chapter": 26,
+    "japanese": "見ます",
+    "furigana": "みます",
+    "meaning": "Memeriksa (dokter memeriksa pasien)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-26-02",
+    "chapter": 26,
+    "japanese": "探します",
+    "furigana": "さがします",
+    "meaning": "Mencari (tempat, barang hilang, informasi)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-26-03",
+    "chapter": 26,
+    "japanese": "遅れます",
+    "furigana": "おくれます",
+    "meaning": "Terlambat",
+    "group": 2
+  },
+  {
+    "vocabId": "v-26-04",
+    "chapter": 26,
+    "japanese": "間に合います",
+    "furigana": "まにあいます",
+    "meaning": "Tepat waktu / Sempat",
+    "group": 1
+  },
+  {
+    "vocabId": "v-26-05",
+    "chapter": 26,
+    "japanese": "やります",
+    "furigana": "やります",
+    "meaning": "Melakukan / Mengerjakan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-26-06",
+    "chapter": 26,
+    "japanese": "参加します",
+    "furigana": "さんかします",
+    "meaning": "Ikut serta / Berpartisipasi",
+    "group": 3
+  },
+  {
+    "vocabId": "v-26-07",
+    "chapter": 26,
+    "japanese": "申し込みます",
+    "furigana": "もうしこみます",
+    "meaning": "Mendaftar / Mengajukan permohonan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-26-28",
+    "chapter": 26,
+    "japanese": "出します",
+    "furigana": "だします",
+    "meaning": "Membuang / Mengeluarkan sampah ke titik kumpul",
+    "group": 1
+  },
+  {
+    "vocabId": "v-26-37",
+    "chapter": 26,
+    "japanese": "連絡します",
+    "furigana": "れんらくします",
+    "meaning": "Menghubungi",
+    "group": 3
+  },
+  {
+    "vocabId": "v-27-01",
+    "chapter": 27,
+    "japanese": "飼います",
+    "furigana": "かいます",
+    "meaning": "Memelihara (hewan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-27-02",
+    "chapter": 27,
+    "japanese": "建てます",
+    "furigana": "たてます",
+    "meaning": "Membangun (rumah, gedung)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-27-03",
+    "chapter": 27,
+    "japanese": "走ります",
+    "furigana": "はしります",
+    "meaning": "Berlari / Melaju (di jalan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-27-04",
+    "chapter": 27,
+    "japanese": "取ります",
+    "furigana": "とります",
+    "meaning": "Mengambil (libur / cuti)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-27-05",
+    "chapter": 27,
+    "japanese": "見えます",
+    "furigana": "みえます",
+    "meaning": "Terlihat / Tampak (secara alami)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-27-06",
+    "chapter": 27,
+    "japanese": "聞こえます",
+    "furigana": "きこえます",
+    "meaning": "Terdengar / Terdengar jelas (secara alami)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-27-07",
+    "chapter": 27,
+    "japanese": "できます",
+    "furigana": "できます",
+    "meaning": "Selesai dibangun / Terbentuk / Jadi",
+    "group": 2
+  },
+  {
+    "vocabId": "v-27-08",
+    "chapter": 27,
+    "japanese": "開きます",
+    "furigana": "ひらきます",
+    "meaning": "Membuka / Menyelenggarakan (kelas, kursus, rapat)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-27-34",
+    "chapter": 27,
+    "japanese": "付けます",
+    "furigana": "つけます",
+    "meaning": "Memasang / Menempelkan / Menambahkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-28-01",
+    "chapter": 28,
+    "japanese": "売れます",
+    "furigana": "うれます",
+    "meaning": "Laku terjual / Terjual habis",
+    "group": 2
+  },
+  {
+    "vocabId": "v-28-02",
+    "chapter": 28,
+    "japanese": "踊ります",
+    "furigana": "おどります",
+    "meaning": "Menari",
+    "group": 1
+  },
+  {
+    "vocabId": "v-28-03",
+    "chapter": 28,
+    "japanese": "かみます",
+    "furigana": "かみます",
+    "meaning": "Mengunyah / Menggigit",
+    "group": 1
+  },
+  {
+    "vocabId": "v-28-04",
+    "chapter": 28,
+    "japanese": "選びます",
+    "furigana": "えらびます",
+    "meaning": "Memilih",
+    "group": 1
+  },
+  {
+    "vocabId": "v-28-05",
+    "chapter": 28,
+    "japanese": "通います",
+    "furigana": "かよいます",
+    "meaning": "Pulang-pergi rutin (ke sekolah, kantor, kursus)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-28-06",
+    "chapter": 28,
+    "japanese": "メモします",
+    "furigana": "メモします",
+    "meaning": "Mencatat (catatan singkat / memo)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-28-36",
+    "chapter": 28,
+    "japanese": "おしゃべりします",
+    "furigana": "おしゃべりします",
+    "meaning": "Mengobrol / Bercengkerama santai",
+    "group": 3
+  },
+  {
+    "vocabId": "v-29-01",
+    "chapter": 29,
+    "japanese": "開きます",
+    "furigana": "あきます",
+    "meaning": "Terbuka (dengan sendirinya)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-02",
+    "chapter": 29,
+    "japanese": "閉まります",
+    "furigana": "しまります",
+    "meaning": "Tertutup (dengan sendirinya)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-03",
+    "chapter": 29,
+    "japanese": "つきます",
+    "furigana": "つきます",
+    "meaning": "Menyala (lampu/listrik)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-04",
+    "chapter": 29,
+    "japanese": "消えます",
+    "furigana": "きえます",
+    "meaning": "Padam / Mati (lampu/api)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-05",
+    "chapter": 29,
+    "japanese": "込みます",
+    "furigana": "こみます",
+    "meaning": "Macet / Penuh sesak",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-06",
+    "chapter": 29,
+    "japanese": "すきます",
+    "furigana": "すきます",
+    "meaning": "Lengang / Sepi / Kosong",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-07",
+    "chapter": 29,
+    "japanese": "壊れます",
+    "furigana": "こわれます",
+    "meaning": "Rusak / Patah / Hancur",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-08",
+    "chapter": 29,
+    "japanese": "割れます",
+    "furigana": "われます",
+    "meaning": "Pecah / Retak (gelas, piring, kaca)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-09",
+    "chapter": 29,
+    "japanese": "折れます",
+    "furigana": "おれます",
+    "meaning": "Patah (dahan, pensil, tulang)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-10",
+    "chapter": 29,
+    "japanese": "破れます",
+    "furigana": "やぶれます",
+    "meaning": "Robek / Sobek (kertas, kantong, kain)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-11",
+    "chapter": 29,
+    "japanese": "汚れます",
+    "furigana": "よごれます",
+    "meaning": "Menjadi kotor / Ternoda",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-12",
+    "chapter": 29,
+    "japanese": "付きます",
+    "furigana": "つきます",
+    "meaning": "Terpasang / Ada / Menempel",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-13",
+    "chapter": 29,
+    "japanese": "外れます",
+    "furigana": "はずれます",
+    "meaning": "Lepas / Copot (kancing, komponen)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-14",
+    "chapter": 29,
+    "japanese": "止まります",
+    "furigana": "とまります",
+    "meaning": "Berhenti (lift, kendaraan, mesin)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-15",
+    "chapter": 29,
+    "japanese": "間違えます",
+    "furigana": "まちがえます",
+    "meaning": "Keliru / Salah (melakukan atau memilih)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-16",
+    "chapter": 29,
+    "japanese": "落とします",
+    "furigana": "おとします",
+    "meaning": "Menjatuhkan / Menghilangkan (tidak sengaja)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-17",
+    "chapter": 29,
+    "japanese": "掛かります",
+    "furigana": "かかります",
+    "meaning": "Terkunci (pintu/kunci)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-34",
+    "chapter": 29,
+    "japanese": "指します",
+    "furigana": "さします",
+    "meaning": "Menunjuk (arah, angka pada jarum jam)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-29-35",
+    "chapter": 29,
+    "japanese": "倒れます",
+    "furigana": "たおれます",
+    "meaning": "Roboh / Tumbang",
+    "group": 2
+  },
+  {
+    "vocabId": "v-29-36",
+    "chapter": 29,
+    "japanese": "燃えます",
+    "furigana": "もえます",
+    "meaning": "Terbakar / Menyala api",
+    "group": 2
+  },
+  {
+    "vocabId": "v-30-01",
+    "chapter": 30,
+    "japanese": "はります",
+    "furigana": "はります",
+    "meaning": "Menempelkan (poster, prangko, pengumuman)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-30-02",
+    "chapter": 30,
+    "japanese": "掛けます",
+    "furigana": "かけます",
+    "meaning": "Menggantungkan (lukisan, kalender, jam dinding)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-30-03",
+    "chapter": 30,
+    "japanese": "飾ります",
+    "furigana": "かざります",
+    "meaning": "Memajang / Menghias",
+    "group": 1
+  },
+  {
+    "vocabId": "v-30-04",
+    "chapter": 30,
+    "japanese": "並べます",
+    "furigana": "ならべます",
+    "meaning": "Menata / Menyusun berjajar",
+    "group": 2
+  },
+  {
+    "vocabId": "v-30-05",
+    "chapter": 30,
+    "japanese": "植えます",
+    "furigana": "うえます",
+    "meaning": "Menanam (tanaman/pohon)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-30-06",
+    "chapter": 30,
+    "japanese": "戻します",
+    "furigana": "もどします",
+    "meaning": "Mengembalikan (ke tempat atau kondisi semula)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-30-07",
+    "chapter": 30,
+    "japanese": "まとめます",
+    "furigana": "まとめます",
+    "meaning": "Merangkum / Mengumpulkan jadi satu",
+    "group": 2
+  },
+  {
+    "vocabId": "v-30-08",
+    "chapter": 30,
+    "japanese": "片づけます",
+    "furigana": "かたづけます",
+    "meaning": "Membereskan / Merapikan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-30-09",
+    "chapter": 30,
+    "japanese": "しまいます",
+    "furigana": "しまいます",
+    "meaning": "Menyimpan (ke dalam laci/lemari)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-30-10",
+    "chapter": 30,
+    "japanese": "決めます",
+    "furigana": "きめます",
+    "meaning": "Memutuskan / Menentukan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-30-11",
+    "chapter": 30,
+    "japanese": "予習します",
+    "furigana": "よしゅうします",
+    "meaning": "Mempersiapkan pelajaran sebelum kelas",
+    "group": 3
+  },
+  {
+    "vocabId": "v-30-12",
+    "chapter": 30,
+    "japanese": "復習します",
+    "furigana": "ふくしゅうします",
+    "meaning": "Mengulang kembali pelajaran sesudah kelas",
+    "group": 3
+  },
+  {
+    "vocabId": "v-30-13",
+    "chapter": 30,
+    "japanese": "そのままにします",
+    "furigana": "そのままにします",
+    "meaning": "Membiarkan begitu saja / tidak mengubah keadaan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-30-42",
+    "chapter": 30,
+    "japanese": "目が覚めます",
+    "furigana": "めがさめます",
+    "meaning": "Terbangun dari tidur / Tersadar",
+    "group": 2
+  },
+  {
+    "vocabId": "v-31-01",
+    "chapter": 31,
+    "japanese": "続けます",
+    "furigana": "つづけます",
+    "meaning": "Melanjutkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-31-02",
+    "chapter": 31,
+    "japanese": "見つけます",
+    "furigana": "みつけます",
+    "meaning": "Menemukan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-31-03",
+    "chapter": 31,
+    "japanese": "受けます",
+    "furigana": "うけます",
+    "meaning": "Mengikuti / Menempuh (ujian)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-31-04",
+    "chapter": 31,
+    "japanese": "休憩します",
+    "furigana": "きゅうけいします",
+    "meaning": "Beristirahat sejenak",
+    "group": 3
+  },
+  {
+    "vocabId": "v-31-22",
+    "chapter": 31,
+    "japanese": "残ります",
+    "furigana": "のこります",
+    "meaning": "Tetap tinggal / Tersisa",
+    "group": 1
+  },
+  {
+    "vocabId": "v-31-27",
+    "chapter": 31,
+    "japanese": "卒業します",
+    "furigana": "そつぎょうします",
+    "meaning": "Lulus (dari sekolah / universitas)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-31-28",
+    "chapter": 31,
+    "japanese": "進学します",
+    "furigana": "しんがくします",
+    "meaning": "Melanjutkan pendidikan ke jenjang berikutnya",
+    "group": 3
+  },
+  {
+    "vocabId": "v-31-29",
+    "chapter": 31,
+    "japanese": "就職します",
+    "furigana": "しゅうしょくします",
+    "meaning": "Mulai bekerja / Masuk dunia kerja",
+    "group": 3
+  },
+  {
+    "vocabId": "v-32-01",
+    "chapter": 32,
+    "japanese": "運動します",
+    "furigana": "うんどうします",
+    "meaning": "Berolahraga",
+    "group": 3
+  },
+  {
+    "vocabId": "v-32-02",
+    "chapter": 32,
+    "japanese": "成功します",
+    "furigana": "せいこうします",
+    "meaning": "Berhasil / Sukses",
+    "group": 3
+  },
+  {
+    "vocabId": "v-32-03",
+    "chapter": 32,
+    "japanese": "失敗します",
+    "furigana": "しっぱいします",
+    "meaning": "Gagal",
+    "group": 3
+  },
+  {
+    "vocabId": "v-32-04",
+    "chapter": 32,
+    "japanese": "合格します",
+    "furigana": "ごうかくします",
+    "meaning": "Lulus (ujian / seleksi)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-32-05",
+    "chapter": 32,
+    "japanese": "戻ります",
+    "furigana": "もどります",
+    "meaning": "Kembali / Balik",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-06",
+    "chapter": 32,
+    "japanese": "やみます",
+    "furigana": "やみます",
+    "meaning": "Reda / Berhenti (hujan, salju)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-07",
+    "chapter": 32,
+    "japanese": "晴れます",
+    "furigana": "はれます",
+    "meaning": "Menjadi cerah",
+    "group": 2
+  },
+  {
+    "vocabId": "v-32-08",
+    "chapter": 32,
+    "japanese": "曇ります",
+    "furigana": "くもります",
+    "meaning": "Menjadi mendung / berawan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-09",
+    "chapter": 32,
+    "japanese": "吹きます",
+    "furigana": "ふきます",
+    "meaning": "Bertiup (angin)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-10",
+    "chapter": 32,
+    "japanese": "治ります",
+    "furigana": "なおります",
+    "meaning": "Sembuh (penyakit / luka)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-11",
+    "chapter": 32,
+    "japanese": "直ります",
+    "furigana": "なおります",
+    "meaning": "Pulih / Menjadi baik kembali (mesin rusak / kesalahan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-12",
+    "chapter": 32,
+    "japanese": "続きます",
+    "furigana": "つづきます",
+    "meaning": "Berlanjut / Terus berlangsung (demam, cuaca)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-13",
+    "chapter": 32,
+    "japanese": "ひきます",
+    "furigana": "ひきます",
+    "meaning": "Terkena / Terserang (masuk angin / flu)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-14",
+    "chapter": 32,
+    "japanese": "冷やします",
+    "furigana": "ひやします",
+    "meaning": "Mendinginkan / Mengompres dingin",
+    "group": 1
+  },
+  {
+    "vocabId": "v-32-38",
+    "chapter": 32,
+    "japanese": "ゆっくりします",
+    "furigana": "ゆっくりします",
+    "meaning": "Bersantai / Beristirahat dengan tenang",
+    "group": 3
+  },
+  {
+    "vocabId": "v-32-40",
+    "chapter": 32,
+    "japanese": "当たります",
+    "furigana": "あたります",
+    "meaning": "Menang (undian) / Tepat sasaran",
+    "group": 1
+  },
+  {
+    "vocabId": "v-33-01",
+    "chapter": 33,
+    "japanese": "逃げます",
+    "furigana": "にげます",
+    "meaning": "Melarikan diri / Kabur",
+    "group": 2
+  },
+  {
+    "vocabId": "v-33-02",
+    "chapter": 33,
+    "japanese": "騒ぎます",
+    "furigana": "さわぎます",
+    "meaning": "Berbuat gaduh / Ribut",
+    "group": 1
+  },
+  {
+    "vocabId": "v-33-03",
+    "chapter": 33,
+    "japanese": "あきらめます",
+    "furigana": "あきらめます",
+    "meaning": "Menyerah / Putus asa",
+    "group": 2
+  },
+  {
+    "vocabId": "v-33-04",
+    "chapter": 33,
+    "japanese": "守ります",
+    "furigana": "まもります",
+    "meaning": "Menaati (aturan) / Melindungi",
+    "group": 1
+  },
+  {
+    "vocabId": "v-33-05",
+    "chapter": 33,
+    "japanese": "上げます",
+    "furigana": "あげます",
+    "meaning": "Menaikkan / Mengangkat ke atas",
+    "group": 2
+  },
+  {
+    "vocabId": "v-33-06",
+    "chapter": 33,
+    "japanese": "下げます",
+    "furigana": "さげます",
+    "meaning": "Menurunkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-33-07",
+    "chapter": 33,
+    "japanese": "伝えます",
+    "furigana": "つたえます",
+    "meaning": "Menyampaikan (pesan / informasi)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-33-08",
+    "chapter": 33,
+    "japanese": "注意します",
+    "furigana": "ちゅういします",
+    "meaning": "Berhati-hati / Mengingatkan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-33-09",
+    "chapter": 33,
+    "japanese": "外します",
+    "furigana": "はずします",
+    "meaning": "Meninggalkan sementara (tempat duduk)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-34-01",
+    "chapter": 34,
+    "japanese": "磨きます",
+    "furigana": "みがきます",
+    "meaning": "Menggosok / Menyikat (gigi, sepatu)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-34-02",
+    "chapter": 34,
+    "japanese": "組み立てます",
+    "furigana": "くみたてます",
+    "meaning": "Merakit / Menyusun komponen",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-03",
+    "chapter": 34,
+    "japanese": "折ります",
+    "furigana": "おります",
+    "meaning": "Melipat (kertas) / Mematahkan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-34-04",
+    "chapter": 34,
+    "japanese": "気がつきます",
+    "furigana": "きがつきます",
+    "meaning": "Menyadari / Memperhatikan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-34-05",
+    "chapter": 34,
+    "japanese": "つけます",
+    "furigana": "つけます",
+    "meaning": "Mencelupkan / Membubuhkan (kecap asin / saus)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-06",
+    "chapter": 34,
+    "japanese": "見つかります",
+    "furigana": "みつかります",
+    "meaning": "Ditemukan / Ketemu (subjek ditemukan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-34-07",
+    "chapter": 34,
+    "japanese": "質問します",
+    "furigana": "しつもんします",
+    "meaning": "Bertanya / Mengajukan pertanyaan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-34-27",
+    "chapter": 34,
+    "japanese": "お茶をたてます",
+    "furigana": "おちゃをたてます",
+    "meaning": "Mengocok / Menyajikan teh hijau matcha (Sado)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-29",
+    "chapter": 34,
+    "japanese": "のせます",
+    "furigana": "のせます",
+    "meaning": "Meletakkan di atas / Menaikkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-37",
+    "chapter": 34,
+    "japanese": "煮ます",
+    "furigana": "にます",
+    "meaning": "Merebus / Memasak dengan kuah bumbu",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-38",
+    "chapter": 34,
+    "japanese": "煮えます",
+    "furigana": "にえます",
+    "meaning": "Matang (karena direbus)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-40",
+    "chapter": 34,
+    "japanese": "焼きます",
+    "furigana": "やきます",
+    "meaning": "Memanggang / Membakar",
+    "group": 1
+  },
+  {
+    "vocabId": "v-34-41",
+    "chapter": 34,
+    "japanese": "炒めます",
+    "furigana": "いためます",
+    "meaning": "Menumis",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-42",
+    "chapter": 34,
+    "japanese": "揚げます",
+    "furigana": "あげます",
+    "meaning": "Menggoreng (dengan banyak minyak)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-43",
+    "chapter": 34,
+    "japanese": "蒸します",
+    "furigana": "むします",
+    "meaning": "Mengukus",
+    "group": 1
+  },
+  {
+    "vocabId": "v-34-44",
+    "chapter": 34,
+    "japanese": "ゆでます",
+    "furigana": "ゆでます",
+    "meaning": "Merebus (dalam air mendidih, mis. telur/mi)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-34-45",
+    "chapter": 34,
+    "japanese": "混ぜます",
+    "furigana": "まぜます",
+    "meaning": "Mengaduk / Mencampur",
+    "group": 2
+  },
+  {
+    "vocabId": "v-35-01",
+    "chapter": 35,
+    "japanese": "咲きます",
+    "furigana": "さきます",
+    "meaning": "Mekar (bunga)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-35-02",
+    "chapter": 35,
+    "japanese": "変わります",
+    "furigana": "かわります",
+    "meaning": "Berubah",
+    "group": 1
+  },
+  {
+    "vocabId": "v-35-03",
+    "chapter": 35,
+    "japanese": "困ります",
+    "furigana": "こまります",
+    "meaning": "Kesulitan / Bingung / Kerepotan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-35-04",
+    "chapter": 35,
+    "japanese": "丸を付けます",
+    "furigana": "まるをつけます",
+    "meaning": "Memberi tanda lingkaran (jawaban benar)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-35-05",
+    "chapter": 35,
+    "japanese": "拾います",
+    "furigana": "ひろいます",
+    "meaning": "Memungut / Menemukan (barang di jalan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-35-06",
+    "chapter": 35,
+    "japanese": "かかります",
+    "furigana": "かかります",
+    "meaning": "Ada panggilan masuk / Tersambung (telepon)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-35-36",
+    "chapter": 35,
+    "japanese": "仲良くします",
+    "furigana": "なかよくします",
+    "meaning": "Bergaul akrab / Hidup rukun",
+    "group": 3
+  },
+  {
+    "vocabId": "v-36-01",
+    "chapter": 36,
+    "japanese": "届きます",
+    "furigana": "とどきます",
+    "meaning": "Sampai / Tiba (paket, surat, kiriman)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-36-02",
+    "chapter": 36,
+    "japanese": "出ます",
+    "furigana": "でます",
+    "meaning": "Ikut serta / Tampil (di pertandingan)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-36-03",
+    "chapter": 36,
+    "japanese": "打ちます",
+    "furigana": "うちます",
+    "meaning": "Mengetik (komputer / pengolah kata)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-36-04",
+    "chapter": 36,
+    "japanese": "貯金します",
+    "furigana": "ちょきんします",
+    "meaning": "Menabung uang",
+    "group": 3
+  },
+  {
+    "vocabId": "v-36-05",
+    "chapter": 36,
+    "japanese": "太ります",
+    "furigana": "ふとります",
+    "meaning": "Menjadi gemuk / Naik berat badan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-36-06",
+    "chapter": 36,
+    "japanese": "やせます",
+    "furigana": "やせます",
+    "meaning": "Menjadi kurus / Turun berat badan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-36-07",
+    "chapter": 36,
+    "japanese": "過ぎます",
+    "furigana": "すぎます",
+    "meaning": "Melewati / Lewat (waktu tertentu)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-36-08",
+    "chapter": 36,
+    "japanese": "慣れます",
+    "furigana": "なれます",
+    "meaning": "Menjadi terbiasa",
+    "group": 2
+  },
+  {
+    "vocabId": "v-36-29",
+    "chapter": 36,
+    "japanese": "違います",
+    "furigana": "ちがいます",
+    "meaning": "Berbeda / Salah / Keliru",
+    "group": 1
+  },
+  {
+    "vocabId": "v-36-30",
+    "chapter": 36,
+    "japanese": "チャレンジします",
+    "furigana": "チャレンジします",
+    "meaning": "Menantang diri / Mencoba tantangan baru",
+    "group": 3
+  },
+  {
+    "vocabId": "v-36-38",
+    "chapter": 36,
+    "japanese": "運びます",
+    "furigana": "はこびます",
+    "meaning": "Mengangkut / Membawa",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-01",
+    "chapter": 37,
+    "japanese": "ほめます",
+    "furigana": "ほめます",
+    "meaning": "Memuji",
+    "group": 2
+  },
+  {
+    "vocabId": "v-37-02",
+    "chapter": 37,
+    "japanese": "しかります",
+    "furigana": "しかります",
+    "meaning": "Memarahi / Menegur keras",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-03",
+    "chapter": 37,
+    "japanese": "誘います",
+    "furigana": "さそいます",
+    "meaning": "Mengajak",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-04",
+    "chapter": 37,
+    "japanese": "招待します",
+    "furigana": "しょうたいします",
+    "meaning": "Mengundang secara resmi (pesta / acara)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-37-05",
+    "chapter": 37,
+    "japanese": "頼みます",
+    "furigana": "たのみます",
+    "meaning": "Meminta tolong / Memercayakan tugas",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-06",
+    "chapter": 37,
+    "japanese": "盗みます",
+    "furigana": "ぬすみます",
+    "meaning": "Mencuri",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-07",
+    "chapter": 37,
+    "japanese": "踏みます",
+    "furigana": "ふみます",
+    "meaning": "Menginjak",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-08",
+    "chapter": 37,
+    "japanese": "壊します",
+    "furigana": "こわします",
+    "meaning": "Merusak / Memecahkan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-09",
+    "chapter": 37,
+    "japanese": "汚します",
+    "furigana": "よごします",
+    "meaning": "Mengotori",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-10",
+    "chapter": 37,
+    "japanese": "行います",
+    "furigana": "おこないます",
+    "meaning": "Mengadakan / Menyelenggarakan (acara resmi)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-11",
+    "chapter": 37,
+    "japanese": "輸出します",
+    "furigana": "ゆしゅつします",
+    "meaning": "Mengekspor",
+    "group": 3
+  },
+  {
+    "vocabId": "v-37-12",
+    "chapter": 37,
+    "japanese": "輸入します",
+    "furigana": "ゆにゅうします",
+    "meaning": "Mengimpor",
+    "group": 3
+  },
+  {
+    "vocabId": "v-37-13",
+    "chapter": 37,
+    "japanese": "翻訳します",
+    "furigana": "ほんやくします",
+    "meaning": "Menerjemahkan (buku, dokumen, tulisan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-37-14",
+    "chapter": 37,
+    "japanese": "発明します",
+    "furigana": "はつめいします",
+    "meaning": "Menciptakan / Menemukan (teknologi / produk baru)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-37-15",
+    "chapter": 37,
+    "japanese": "発見します",
+    "furigana": "はっけんします",
+    "meaning": "Menemukan (fakta alam, pulau, benda bersejarah)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-37-16",
+    "chapter": 37,
+    "japanese": "設計します",
+    "furigana": "せっけいします",
+    "meaning": "Merancang / Mendesain (gedung, jembatan, mesin)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-37-31",
+    "chapter": 37,
+    "japanese": "埋め立てます",
+    "furigana": "うめたてます",
+    "meaning": "Mereklamasi / Menguruk laut atau rawa jadi daratan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-37-35",
+    "chapter": 37,
+    "japanese": "焼けます",
+    "furigana": "やけます",
+    "meaning": "Terbakar / Matang dipanggang",
+    "group": 2
+  },
+  {
+    "vocabId": "v-37-37",
+    "chapter": 37,
+    "japanese": "眠ります",
+    "furigana": "ねむります",
+    "meaning": "Tidur / Terlelap",
+    "group": 1
+  },
+  {
+    "vocabId": "v-37-38",
+    "chapter": 37,
+    "japanese": "彫ります",
+    "furigana": "ほります",
+    "meaning": "Memahat / Mengukir (kayu / batu)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-38-01",
+    "chapter": 38,
+    "japanese": "育てます",
+    "furigana": "そだてます",
+    "meaning": "Membesarkan / Merawat hingga tumbuh (anak, tanaman)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-38-02",
+    "chapter": 38,
+    "japanese": "亡くなります",
+    "furigana": "なくなります",
+    "meaning": "Meninggal dunia (ungkapan sopan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-38-03",
+    "chapter": 38,
+    "japanese": "入院します",
+    "furigana": "にゅういんします",
+    "meaning": "Masuk rumah sakit (rawat inap)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-38-04",
+    "chapter": 38,
+    "japanese": "退院します",
+    "furigana": "たいいんします",
+    "meaning": "Keluar dari rumah sakit (selesai rawat inap)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-38-05",
+    "chapter": 38,
+    "japanese": "入れます",
+    "furigana": "いれます",
+    "meaning": "Menyalakan sakelar daya listrik",
+    "group": 2
+  },
+  {
+    "vocabId": "v-38-06",
+    "chapter": 38,
+    "japanese": "切ります",
+    "furigana": "きります",
+    "meaning": "Mematikan sakelar daya listrik",
+    "group": 1
+  },
+  {
+    "vocabId": "v-38-07",
+    "chapter": 38,
+    "japanese": "掛けます",
+    "furigana": "かけます",
+    "meaning": "Mengunci (pintu)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-38-21",
+    "chapter": 38,
+    "japanese": "整理します",
+    "furigana": "せいりします",
+    "meaning": "Merapikan / Membereskan / Mengelompokkan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-38-25",
+    "chapter": 38,
+    "japanese": "押します",
+    "furigana": "おします",
+    "meaning": "Membubuhkan / Mengecap (stempel)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-38-32",
+    "chapter": 38,
+    "japanese": "時間がたちます",
+    "furigana": "じかんがたちます",
+    "meaning": "Waktu berlalu",
+    "group": 1
+  },
+  {
+    "vocabId": "v-38-36",
+    "chapter": 38,
+    "japanese": "けんかします",
+    "furigana": "けんかします",
+    "meaning": "Bertengkar / Berkelahi",
+    "group": 3
+  },
+  {
+    "vocabId": "v-38-37",
+    "chapter": 38,
+    "japanese": "お見舞いに行きます",
+    "furigana": "おみまいにいきます",
+    "meaning": "Pergi menjenguk orang sakit",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-01",
+    "chapter": 39,
+    "japanese": "答えます",
+    "furigana": "こたえます",
+    "meaning": "Menjawab",
+    "group": 2
+  },
+  {
+    "vocabId": "v-39-02",
+    "chapter": 39,
+    "japanese": "通ります",
+    "furigana": "とおります",
+    "meaning": "Melewati / Melintas",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-03",
+    "chapter": 39,
+    "japanese": "死にます",
+    "furigana": "しにます",
+    "meaning": "Mati / Meninggal",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-04",
+    "chapter": 39,
+    "japanese": "びっくりします",
+    "furigana": "びっくりします",
+    "meaning": "Terkejut / Kaget",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-05",
+    "chapter": 39,
+    "japanese": "がっかりします",
+    "furigana": "がっかりします",
+    "meaning": "Kecewa / Patah semangat",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-06",
+    "chapter": 39,
+    "japanese": "安心します",
+    "furigana": "あんしんします",
+    "meaning": "Merasa lega / Tenang hati",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-07",
+    "chapter": 39,
+    "japanese": "遅刻します",
+    "furigana": "ちこくします",
+    "meaning": "Datang terlambat (sekolah / kerja / janji)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-08",
+    "chapter": 39,
+    "japanese": "早退します",
+    "furigana": "そうたいします",
+    "meaning": "Pulang lebih awal (sebelum jam kerja/sekolah usai)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-09",
+    "chapter": 39,
+    "japanese": "離婚します",
+    "furigana": "りこんします",
+    "meaning": "Bercerai",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-26",
+    "chapter": 39,
+    "japanese": "伺います",
+    "furigana": "うかがいます",
+    "meaning": "Berkunjung / Menghadap (bentuk merendah sopan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-29",
+    "chapter": 39,
+    "japanese": "ぶつかります",
+    "furigana": "ぶつかります",
+    "meaning": "Menabrak / Bertabrakan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-30",
+    "chapter": 39,
+    "japanese": "並びます",
+    "furigana": "ならびます",
+    "meaning": "Berbaris / Mengantre",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-33",
+    "chapter": 39,
+    "japanese": "西洋化します",
+    "furigana": "せいようかします",
+    "meaning": "Menjadi bergaya Barat (westernisasi)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-34",
+    "chapter": 39,
+    "japanese": "合います",
+    "furigana": "あいます",
+    "meaning": "Cocok / Serasi / Sesuai",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-37",
+    "chapter": 39,
+    "japanese": "ほっとします",
+    "furigana": "ほっとします",
+    "meaning": "Merasa lega (lepas dari kecemasan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-38",
+    "chapter": 39,
+    "japanese": "感動します",
+    "furigana": "かんどうします",
+    "meaning": "Terharu / Tersentuh hati",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-39",
+    "chapter": 39,
+    "japanese": "緊張します",
+    "furigana": "きんちょうします",
+    "meaning": "Gugup / Tegang",
+    "group": 3
+  },
+  {
+    "vocabId": "v-39-40",
+    "chapter": 39,
+    "japanese": "怒ります",
+    "furigana": "おこります",
+    "meaning": "Marah",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-41",
+    "chapter": 39,
+    "japanese": "泣きます",
+    "furigana": "なきます",
+    "meaning": "Menangis",
+    "group": 1
+  },
+  {
+    "vocabId": "v-39-42",
+    "chapter": 39,
+    "japanese": "笑います",
+    "furigana": "わらいます",
+    "meaning": "Tertawa",
+    "group": 1
+  },
+  {
+    "vocabId": "v-40-01",
+    "chapter": 40,
+    "japanese": "数えます",
+    "furigana": "かぞえます",
+    "meaning": "Menghitung (jumlah barang / orang satu per satu)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-40-02",
+    "chapter": 40,
+    "japanese": "測ります",
+    "furigana": "はかります",
+    "meaning": "Mengukur (panjang, suhu, tinggi) / Menimbang (berat)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-40-03",
+    "chapter": 40,
+    "japanese": "確かめます",
+    "furigana": "たしかめます",
+    "meaning": "Memastikan / Mengecek kebenaran",
+    "group": 2
+  },
+  {
+    "vocabId": "v-40-04",
+    "chapter": 40,
+    "japanese": "合います",
+    "furigana": "あいます",
+    "meaning": "Pas / Sesuai (ukuran pakaian / sepatu)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-40-05",
+    "chapter": 40,
+    "japanese": "出発します",
+    "furigana": "しゅっぱつします",
+    "meaning": "Berangkat (kereta, pesawat, rombongan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-40-06",
+    "chapter": 40,
+    "japanese": "到着します",
+    "furigana": "とうちゃくします",
+    "meaning": "Tiba / Sampai (di tujuan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-40-07",
+    "chapter": 40,
+    "japanese": "酔います",
+    "furigana": "よいます",
+    "meaning": "Mabuk (minuman keras atau mabuk perjalanan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-40-39",
+    "chapter": 40,
+    "japanese": "いらっしゃいます",
+    "furigana": "いらっしゃいます",
+    "meaning": "Ada / Datang / Pergi (bentuk hormat)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-40-44",
+    "chapter": 40,
+    "japanese": "動かします",
+    "furigana": "うごかします",
+    "meaning": "Menggerakkan / Menjalankan (kendaraan / mesin)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-40-47",
+    "chapter": 40,
+    "japanese": "手に入れます",
+    "furigana": "てにいれます",
+    "meaning": "Memperoleh / Mendapatkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-40-48",
+    "chapter": 40,
+    "japanese": "うわさします",
+    "furigana": "うわさします",
+    "meaning": "Membicarakan gosip / desas-desus",
+    "group": 3
+  },
+  {
+    "vocabId": "v-41-01",
+    "chapter": 41,
+    "japanese": "いただきます",
+    "furigana": "いただきます",
+    "meaning": "Menerima (dari orang yang lebih tinggi / bentuk merendah sopan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-41-02",
+    "chapter": 41,
+    "japanese": "くださいます",
+    "furigana": "くださいます",
+    "meaning": "Memberi (dari orang yang lebih tinggi kepada saya / bentuk hormat)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-41-03",
+    "chapter": 41,
+    "japanese": "やります",
+    "furigana": "やります",
+    "meaning": "Memberi (kepada adik/anak sendiri, hewan peliharaan, atau tanaman)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-41-04",
+    "chapter": 41,
+    "japanese": "呼びます",
+    "furigana": "よびます",
+    "meaning": "Memanggil / Mengundang datang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-41-05",
+    "chapter": 41,
+    "japanese": "取り替えます",
+    "furigana": "とりかえます",
+    "meaning": "Menukar / Mengganti (dengan yang baru atau lain)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-41-06",
+    "chapter": 41,
+    "japanese": "親切にします",
+    "furigana": "しんせつにします",
+    "meaning": "Bersikap ramah / Berbaik hati kepada seseorang",
+    "group": 3
+  },
+  {
+    "vocabId": "v-41-27",
+    "chapter": 41,
+    "japanese": "預かります",
+    "furigana": "あずかります",
+    "meaning": "Menitip / Menjaga sementara (titipan barang / anak)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-41-29",
+    "chapter": 41,
+    "japanese": "助かります",
+    "furigana": "たすかります",
+    "meaning": "Sangat terbantu / Tertolong",
+    "group": 1
+  },
+  {
+    "vocabId": "v-41-34",
+    "chapter": 41,
+    "japanese": "いじめます",
+    "furigana": "いじめます",
+    "meaning": "Menyakiti / Mengganggu / Menindas (bully)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-41-36",
+    "chapter": 41,
+    "japanese": "助けます",
+    "furigana": "たすけます",
+    "meaning": "Menolong / Menyelamatkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-41-39",
+    "chapter": 41,
+    "japanese": "暮らします",
+    "furigana": "くらします",
+    "meaning": "Hidup / Menjalani kehidupan",
+    "group": 1
+  },
+  {
+    "vocabId": "v-42-01",
+    "chapter": 42,
+    "japanese": "包みます",
+    "furigana": "つつみます",
+    "meaning": "Membungkus",
+    "group": 1
+  },
+  {
+    "vocabId": "v-42-02",
+    "chapter": 42,
+    "japanese": "沸かします",
+    "furigana": "わかします",
+    "meaning": "Mendidihkan / Merebus hingga mendidih (air)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-42-03",
+    "chapter": 42,
+    "japanese": "計算します",
+    "furigana": "けいさんします",
+    "meaning": "Menghitung (matematika / biaya / keuangan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-42-40",
+    "chapter": 42,
+    "japanese": "保存します",
+    "furigana": "ほぞんします",
+    "meaning": "Menyimpan / Mengawetkan (makanan / data)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-43-01",
+    "chapter": 43,
+    "japanese": "増えます",
+    "furigana": "ふえます",
+    "meaning": "Bertambah / Meningkat jumlahnya",
+    "group": 2
+  },
+  {
+    "vocabId": "v-43-02",
+    "chapter": 43,
+    "japanese": "減ります",
+    "furigana": "へります",
+    "meaning": "Berkurang / Menyusut",
+    "group": 1
+  },
+  {
+    "vocabId": "v-43-03",
+    "chapter": 43,
+    "japanese": "上がります",
+    "furigana": "あがります",
+    "meaning": "Naik / Meningkat (harga, nilai, suhu)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-43-04",
+    "chapter": 43,
+    "japanese": "下がります",
+    "furigana": "さがります",
+    "meaning": "Turun / Mereda (harga, demam)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-43-05",
+    "chapter": 43,
+    "japanese": "切れます",
+    "furigana": "きれます",
+    "meaning": "Putus (tali / kabel / masa berlaku)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-43-06",
+    "chapter": 43,
+    "japanese": "取れます",
+    "furigana": "とれます",
+    "meaning": "Lepas / Copot (kancing / pegangan)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-43-07",
+    "chapter": 43,
+    "japanese": "落ちます",
+    "furigana": "おちます",
+    "meaning": "Jatuh / Terjatuh",
+    "group": 2
+  },
+  {
+    "vocabId": "v-43-08",
+    "chapter": 43,
+    "japanese": "なくなります",
+    "furigana": "なくなります",
+    "meaning": "Habis / Kosong (bensin, uang, stok)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-43-31",
+    "chapter": 43,
+    "japanese": "おなかがすきます",
+    "furigana": "おなかがすきます",
+    "meaning": "Merasa lapar",
+    "group": 1
+  },
+  {
+    "vocabId": "v-43-32",
+    "chapter": 43,
+    "japanese": "のどが渇きます",
+    "furigana": "のどがかわきます",
+    "meaning": "Merasa haus",
+    "group": 1
+  },
+  {
+    "vocabId": "v-44-01",
+    "chapter": 44,
+    "japanese": "乾きます",
+    "furigana": "かわきます",
+    "meaning": "Menjadi kering",
+    "group": 1
+  },
+  {
+    "vocabId": "v-44-02",
+    "chapter": 44,
+    "japanese": "ぬれます",
+    "furigana": "ぬれます",
+    "meaning": "Menjadi basah",
+    "group": 2
+  },
+  {
+    "vocabId": "v-44-03",
+    "chapter": 44,
+    "japanese": "滑ります",
+    "furigana": "すべります",
+    "meaning": "Terpeleset / Tergelincir / Licin",
+    "group": 1
+  },
+  {
+    "vocabId": "v-44-04",
+    "chapter": 44,
+    "japanese": "起きます",
+    "furigana": "おきます",
+    "meaning": "Terjadi (kecelakaan / peristiwa)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-44-05",
+    "chapter": 44,
+    "japanese": "調節します",
+    "furigana": "ちょうせつします",
+    "meaning": "Mengatur / Menyesuaikan (suhu, volume, kecerahan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-44-27",
+    "chapter": 44,
+    "japanese": "いやがります",
+    "furigana": "いやがります",
+    "meaning": "Tampak keberatan / tidak suka (pihak ketiga)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-44-30",
+    "chapter": 44,
+    "japanese": "別れます",
+    "furigana": "わかれます",
+    "meaning": "Berpisah",
+    "group": 2
+  },
+  {
+    "vocabId": "v-44-35",
+    "chapter": 44,
+    "japanese": "すっきりします",
+    "furigana": "すっきりします",
+    "meaning": "Terasa segar / lega / rapi kembali",
+    "group": 3
+  },
+  {
+    "vocabId": "v-45-01",
+    "chapter": 45,
+    "japanese": "謝ります",
+    "furigana": "あやまります",
+    "meaning": "Meminta maaf",
+    "group": 1
+  },
+  {
+    "vocabId": "v-45-02",
+    "chapter": 45,
+    "japanese": "あいます",
+    "furigana": "あいます",
+    "meaning": "Mengalami / Tertimpa (kecelakaan / musibah)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-45-03",
+    "chapter": 45,
+    "japanese": "信じます",
+    "furigana": "しんじます",
+    "meaning": "Memercayai / Percaya",
+    "group": 2
+  },
+  {
+    "vocabId": "v-45-04",
+    "chapter": 45,
+    "japanese": "用意します",
+    "furigana": "よういします",
+    "meaning": "Menyiapkan / Mempersiapkan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-45-05",
+    "chapter": 45,
+    "japanese": "キャンセルします",
+    "furigana": "キャンセルします",
+    "meaning": "Membatalkan (reservasi / pesanan / rencana)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-45-06",
+    "chapter": 45,
+    "japanese": "うまくいきます",
+    "furigana": "うまくいきます",
+    "meaning": "Berjalan lancar / Berhasil dengan baik",
+    "group": 1
+  },
+  {
+    "vocabId": "v-45-24",
+    "chapter": 45,
+    "japanese": "優勝します",
+    "furigana": "ゆうしょうします",
+    "meaning": "Menang juara utama / Menjuarai turnamen",
+    "group": 3
+  },
+  {
+    "vocabId": "v-45-29",
+    "chapter": 45,
+    "japanese": "鳴ります",
+    "furigana": "なります",
+    "meaning": "Berbunyi (alarm, telepon, bel)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-45-30",
+    "chapter": 45,
+    "japanese": "セットします",
+    "furigana": "セットします",
+    "meaning": "Menyetel / Mengatur waktu (alarm, mesin)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-46-01",
+    "chapter": 46,
+    "japanese": "渡します",
+    "furigana": "わたします",
+    "meaning": "Menyerahkan / Memberikan langsung",
+    "group": 1
+  },
+  {
+    "vocabId": "v-46-02",
+    "chapter": 46,
+    "japanese": "帰ってきます",
+    "furigana": "かえってきます",
+    "meaning": "Pulang kembali",
+    "group": 3
+  },
+  {
+    "vocabId": "v-46-03",
+    "chapter": 46,
+    "japanese": "出ます",
+    "furigana": "でます",
+    "meaning": "Berangkat / Bertolak (bus, kereta)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-46-19",
+    "chapter": 46,
+    "japanese": "向かいます",
+    "furigana": "むかいます",
+    "meaning": "Menuju ke arah",
+    "group": 1
+  },
+  {
+    "vocabId": "v-46-23",
+    "chapter": 46,
+    "japanese": "手に入ります",
+    "furigana": "てにはいります",
+    "meaning": "Diperoleh / Didapatkan (tersedia bagi kita)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-46-27",
+    "chapter": 46,
+    "japanese": "入力します",
+    "furigana": "にゅうりょくします",
+    "meaning": "Memasukkan data / Menginput",
+    "group": 3
+  },
+  {
+    "vocabId": "v-46-29",
+    "chapter": 46,
+    "japanese": "出ます",
+    "furigana": "でます",
+    "meaning": "Terbit / Dirilis (buku / majalah)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-46-30",
+    "chapter": 46,
+    "japanese": "出版します",
+    "furigana": "しゅっぱんします",
+    "meaning": "Menerbitkan (buku / karya cetak)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-47-01",
+    "chapter": 47,
+    "japanese": "集まります",
+    "furigana": "あつまります",
+    "meaning": "Berkumpul",
+    "group": 1
+  },
+  {
+    "vocabId": "v-47-02",
+    "chapter": 47,
+    "japanese": "長生きします",
+    "furigana": "ながいきします",
+    "meaning": "Berumur panjang / Hidup lama",
+    "group": 3
+  },
+  {
+    "vocabId": "v-47-03",
+    "chapter": 47,
+    "japanese": "します",
+    "furigana": "します",
+    "meaning": "Terdengar / Terasa adanya (suara / bunyi)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-47-04",
+    "chapter": 47,
+    "japanese": "します",
+    "furigana": "します",
+    "meaning": "Terasa (rasa makanan / minuman)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-47-05",
+    "chapter": 47,
+    "japanese": "します",
+    "furigana": "します",
+    "meaning": "Tercium (bau / aroma)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-47-06",
+    "chapter": 47,
+    "japanese": "さします",
+    "furigana": "さします",
+    "meaning": "Memakai / Membuka payung",
+    "group": 1
+  },
+  {
+    "vocabId": "v-47-22",
+    "chapter": 47,
+    "japanese": "知り合います",
+    "furigana": "しりあいます",
+    "meaning": "Berkenalan (saling mengenal)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-47-24",
+    "chapter": 47,
+    "japanese": "世話になります",
+    "furigana": "せわになります",
+    "meaning": "Menerima bantuan / Jasa / Diurus seseorang",
+    "group": 1
+  },
+  {
+    "vocabId": "v-47-27",
+    "chapter": 47,
+    "japanese": "比べます",
+    "furigana": "くらべます",
+    "meaning": "Membandingkan",
+    "group": 2
+  },
+  {
+    "vocabId": "v-47-33",
+    "chapter": 47,
+    "japanese": "婚約します",
+    "furigana": "こんやくします",
+    "meaning": "Bertunangan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-48-01",
+    "chapter": 48,
+    "japanese": "降ろします",
+    "furigana": "おろします",
+    "meaning": "Menurunkan (penumpang atau barang dari atas)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-48-02",
+    "chapter": 48,
+    "japanese": "届けます",
+    "furigana": "とどけます",
+    "meaning": "Mengantarkan / Mengirimkan sampai ke tangan penerima",
+    "group": 2
+  },
+  {
+    "vocabId": "v-48-03",
+    "chapter": 48,
+    "japanese": "世話をします",
+    "furigana": "せわをします",
+    "meaning": "Merawat / Mengasuh / Mengurus",
+    "group": 3
+  },
+  {
+    "vocabId": "v-48-04",
+    "chapter": 48,
+    "japanese": "録音します",
+    "furigana": "ろくおんします",
+    "meaning": "Merekam suara / audio",
+    "group": 3
+  },
+  {
+    "vocabId": "v-48-18",
+    "chapter": 48,
+    "japanese": "楽しみます",
+    "furigana": "たのしみます",
+    "meaning": "Menikmati",
+    "group": 1
+  },
+  {
+    "vocabId": "v-48-22",
+    "chapter": 48,
+    "japanese": "競争します",
+    "furigana": "きょうそうします",
+    "meaning": "Berlomba / Bersaing",
+    "group": 3
+  },
+  {
+    "vocabId": "v-48-28",
+    "chapter": 48,
+    "japanese": "とらえます",
+    "furigana": "とらえます",
+    "meaning": "Memikat / Menangkap (hati / perhatian)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-48-34",
+    "chapter": 48,
+    "japanese": "許可します",
+    "furigana": "きょかします",
+    "meaning": "Mengizinkan / Memberi persetujuan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-48-35",
+    "chapter": 48,
+    "japanese": "任せます",
+    "furigana": "まかせます",
+    "meaning": "Memercayakan / Menyerahkan keputusan kepada pihak lain",
+    "group": 2
+  },
+  {
+    "vocabId": "v-49-01",
+    "chapter": 49,
+    "japanese": "利用します",
+    "furigana": "りようします",
+    "meaning": "Menggunakan / Memanfaatkan (fasilitas / layanan)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-49-02",
+    "chapter": 49,
+    "japanese": "勤めます",
+    "furigana": "つとめます",
+    "meaning": "Bekerja (sebagai pegawai di suatu perusahaan/instansi)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-49-03",
+    "chapter": 49,
+    "japanese": "かけます",
+    "furigana": "かけます",
+    "meaning": "Duduk (di kursi, bentuk halus)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-49-04",
+    "chapter": 49,
+    "japanese": "過ごします",
+    "furigana": "すごします",
+    "meaning": "Menghabiskan / Melewati (waktu / liburan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-49-05",
+    "chapter": 49,
+    "japanese": "召し上がります",
+    "furigana": "めしあがります",
+    "meaning": "Makan / Minum (bahasa hormat 尊敬語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-49-06",
+    "chapter": 49,
+    "japanese": "おっしゃいます",
+    "furigana": "おっしゃいます",
+    "meaning": "Berkata / Mengatakan (bahasa hormat 尊敬語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-49-07",
+    "chapter": 49,
+    "japanese": "なさいます",
+    "furigana": "なさいます",
+    "meaning": "Melakukan / Mengerjakan (bahasa hormat 尊敬語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-49-08",
+    "chapter": 49,
+    "japanese": "ご覧になります",
+    "furigana": "ごらんになります",
+    "meaning": "Melihat / Menonton (bahasa hormat 尊敬語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-49-21",
+    "chapter": 49,
+    "japanese": "出します",
+    "furigana": "だします",
+    "meaning": "Mengalami / Timbul (demam)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-49-27",
+    "chapter": 49,
+    "japanese": "受賞します",
+    "furigana": "じゅしょうします",
+    "meaning": "Meraih penghargaan / Memenangkan hadiah kehormatan",
+    "group": 3
+  },
+  {
+    "vocabId": "v-50-01",
+    "chapter": 50,
+    "japanese": "まいります",
+    "furigana": "まいります",
+    "meaning": "Pergi / Datang (bahasa merendah 謙譲語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-50-02",
+    "chapter": 50,
+    "japanese": "おります",
+    "furigana": "おります",
+    "meaning": "Ada / Sedang ~ (bahasa merendah 謙譲語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-50-03",
+    "chapter": 50,
+    "japanese": "申します",
+    "furigana": "もうします",
+    "meaning": "Bernama / Mengatakan (bahasa merendah 謙譲語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-50-04",
+    "chapter": 50,
+    "japanese": "いたします",
+    "furigana": "いたします",
+    "meaning": "Melakukan / Mengerjakan (bahasa merendah 謙譲語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-50-05",
+    "chapter": 50,
+    "japanese": "拝見します",
+    "furigana": "はいけんします",
+    "meaning": "Melihat / Membaca (bahasa merendah 謙譲語)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-50-06",
+    "chapter": 50,
+    "japanese": "存じます",
+    "furigana": "ぞんじます",
+    "meaning": "Tahu / Mengenal / Mengira (bahasa merendah 謙譲語)",
+    "group": 2
+  },
+  {
+    "vocabId": "v-50-07",
+    "chapter": 50,
+    "japanese": "お目にかかります",
+    "furigana": "おめにかかります",
+    "meaning": "Bertemu dengan orang terhormat (bahasa merendah 謙譲語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-50-08",
+    "chapter": 50,
+    "japanese": "ございます",
+    "furigana": "ございます",
+    "meaning": "Ada (bahasa halus 丁寧語)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-50-23",
+    "chapter": 50,
+    "japanese": "放送します",
+    "furigana": "ほうそうします",
+    "meaning": "Menyiarkan (acara TV / radio)",
+    "group": 3
+  },
+  {
+    "vocabId": "v-50-29",
+    "chapter": 50,
+    "japanese": "かないます",
+    "furigana": "かないます",
+    "meaning": "Terkabul / Terwujud (impian / harapan)",
+    "group": 1
+  },
+  {
+    "vocabId": "v-50-31",
+    "chapter": 50,
+    "japanese": "協力します",
+    "furigana": "きょうりょくします",
+    "meaning": "Bekerja sama / Mendukung",
+    "group": 3
+  },
+  {
+    "vocabId": "v-50-33",
+    "chapter": 50,
+    "japanese": "感謝します",
+    "furigana": "かんしゃします",
+    "meaning": "Berterima kasih / Mengucap syukur",
+    "group": 3
+  },
+  {
+    "vocabId": "v-50-44",
+    "chapter": 50,
+    "japanese": "失礼します",
+    "furigana": "しつれいします",
+    "meaning": "Permisi (masuk/keluar ruangan atau telepon)",
+    "group": 3
+  }
+]

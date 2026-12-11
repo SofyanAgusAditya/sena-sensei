@@ -9,6 +9,11 @@ import {
 } from 'lucide-react';
 import { SESSIONS_DATA } from '../data/chapters';
 import type { UserProgress } from '../types/learning';
+import { triggerHaptic } from '../utils/haptic';
+import {
+  buildShuffledOptionsMap,
+  resolveShuffledOptions,
+} from '../utils/shuffleOptions';
 import { SpeakButton } from './SpeakButton';
 
 interface ChoukaiSessionViewProps {
@@ -29,6 +34,9 @@ export function ChoukaiSessionView({
   const [blindMode, setBlindMode] = useState(true);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [shuffledOptionsMap] = useState(() =>
+    buildShuffledOptionsMap(SESSIONS_DATA.choukai),
+  );
 
   const availableChapters = useMemo(
     () =>
@@ -65,7 +73,7 @@ export function ChoukaiSessionView({
           type="button"
           onClick={onBack}
           aria-label="Kembali"
-          className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200"
+          className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0"
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
@@ -109,7 +117,7 @@ export function ChoukaiSessionView({
                   key={opt.rate}
                   type="button"
                   onClick={() => setAudioRate(opt.rate)}
-                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all ${
+                  className={`min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] font-bold transition-all ${
                     audioRate === opt.rate
                       ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white shadow-2xs'
                       : 'bg-slate-100 dark:bg-slate-900/70 border border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -193,6 +201,7 @@ export function ChoukaiSessionView({
             const isDone = progress.completedChoukaiIds.includes(item.id);
             const isRevealed = isItemRevealed(item.id);
             const chosen = answers[item.id];
+            const shuffled = resolveShuffledOptions(shuffledOptionsMap, item);
 
             return (
               <div
@@ -220,6 +229,7 @@ export function ChoukaiSessionView({
                 <div className="flex items-center justify-between flex-wrap gap-2 bg-teal-50/70 dark:bg-teal-950/35 border border-teal-100 dark:border-teal-800/50 rounded-xl p-2.5">
                   <SpeakButton
                     text={item.japanese}
+                    furigana={item.furigana}
                     rate={audioRate}
                     label={
                       audioRate === 0.75
@@ -233,7 +243,7 @@ export function ChoukaiSessionView({
                   <button
                     type="button"
                     onClick={() => toggleReveal(item.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-teal-200/80 dark:border-teal-800 text-xs font-bold text-[#00897B] dark:text-[#00BFA6] hover:bg-teal-50 dark:hover:bg-teal-950/60 transition-colors"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-teal-200/80 dark:border-teal-800 text-xs font-bold text-[#00897B] dark:text-[#00BFA6] hover:bg-teal-50 dark:hover:bg-teal-950/60 transition-colors"
                   >
                     {isRevealed ? (
                       <>
@@ -283,8 +293,8 @@ export function ChoukaiSessionView({
                     {item.question}
                   </p>
                   <div className="space-y-1.5">
-                    {item.options.map((opt, idx) => {
-                      const isCorrect = idx === item.correctIndex;
+                    {shuffled.options.map((opt, idx) => {
+                      const isCorrect = idx === shuffled.correctIndex;
                       const isSelected = chosen === idx;
                       let cls =
                         'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-700 dark:text-slate-200';
@@ -299,17 +309,21 @@ export function ChoukaiSessionView({
                       }
                       return (
                         <button
-                          key={idx}
+                          key={opt.originalIndex}
                           type="button"
                           onClick={() => {
+                            triggerHaptic(
+                              isCorrect ? 'success' : 'error',
+                              progress.hapticEnabled,
+                            );
                             setAnswers((prev) => ({ ...prev, [item.id]: idx }));
                             if (isCorrect) {
                               onMarkChoukaiComplete(item.id);
                             }
                           }}
-                          className={`w-full text-left px-3 py-2 rounded-xl border text-xs transition-all ${cls}`}
+                          className={`min-h-[44px] w-full text-left px-3 py-2.5 rounded-xl border text-xs transition-all ${cls}`}
                         >
-                          {opt}
+                          {opt.text}
                         </button>
                       );
                     })}
@@ -320,7 +334,7 @@ export function ChoukaiSessionView({
                   <button
                     type="button"
                     onClick={() => onMarkChoukaiComplete(item.id)}
-                    className="w-full py-2 rounded-xl border border-teal-200 dark:border-teal-800 text-xs font-bold text-[#00897B] dark:text-[#00BFA6] hover:bg-teal-50 dark:hover:bg-teal-950/50"
+                    className="min-h-[44px] w-full py-2.5 rounded-xl border border-teal-200 dark:border-teal-800 text-xs font-bold text-[#00897B] dark:text-[#00BFA6] hover:bg-teal-50 dark:hover:bg-teal-950/50"
                   >
                     Tandai Selesai (+15 XP)
                   </button>

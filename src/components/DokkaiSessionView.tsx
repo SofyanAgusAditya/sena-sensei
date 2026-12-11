@@ -2,6 +2,12 @@ import { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpenText, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { SESSIONS_DATA } from '../data/chapters';
 import type { UserProgress } from '../types/learning';
+import { triggerHaptic } from '../utils/haptic';
+import {
+  buildShuffledOptionsMap,
+  resolveShuffledOptions,
+} from '../utils/shuffleOptions';
+import { resolveSpeechText } from '../utils/speech';
 import { SpeakButton } from './SpeakButton';
 
 interface DokkaiSessionViewProps {
@@ -20,6 +26,9 @@ export function DokkaiSessionView({
   const [selectedChapter, setSelectedChapter] = useState<number | 'all'>('all');
   const [showTranslation, setShowTranslation] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [shuffledOptionsMap] = useState(() =>
+    buildShuffledOptionsMap(SESSIONS_DATA.dokkai),
+  );
 
   const availableChapters = useMemo(
     () =>
@@ -41,7 +50,7 @@ export function DokkaiSessionView({
           type="button"
           onClick={onBack}
           aria-label="Kembali"
-          className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200"
+          className="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 shrink-0"
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
@@ -62,7 +71,7 @@ export function DokkaiSessionView({
           <button
             type="button"
             onClick={() => onSetShowFurigana(!progress.showFurigana)}
-            className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+            className={`min-h-[44px] py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
               progress.showFurigana
                 ? 'bg-teal-50 dark:bg-teal-950/60 border-[#00BFA6] text-[#00897B] dark:text-[#00BFA6]'
                 : 'bg-white dark:bg-slate-800 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -79,7 +88,7 @@ export function DokkaiSessionView({
           <button
             type="button"
             onClick={() => setShowTranslation((v) => !v)}
-            className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+            className={`min-h-[44px] py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
               showTranslation
                 ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-400 text-sky-700 dark:text-sky-300'
                 : 'bg-white dark:bg-slate-800 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -128,7 +137,10 @@ export function DokkaiSessionView({
           {items.map((doc) => {
             const isDone = progress.completedDokkaiIds.includes(doc.id);
             const chosen = answers[doc.id];
-            const fullPassage = doc.sentences.map((s) => s.japanese).join(' ');
+            const fullPassageSpeech = doc.sentences
+              .map((s) => resolveSpeechText(s.furigana, s.japanese))
+              .join(' ');
+            const shuffled = resolveShuffledOptions(shuffledOptionsMap, doc);
 
             return (
               <article
@@ -153,7 +165,7 @@ export function DokkaiSessionView({
                     </h2>
                   </div>
                   <SpeakButton
-                    text={fullPassage}
+                    text={fullPassageSpeech}
                     rate={progress.speechRate}
                     label="Baca"
                     variant="teal"
@@ -181,7 +193,11 @@ export function DokkaiSessionView({
                           </p>
                         )}
                       </div>
-                      <SpeakButton text={s.japanese} rate={progress.speechRate} />
+                      <SpeakButton
+                        text={s.japanese}
+                        furigana={s.furigana}
+                        rate={progress.speechRate}
+                      />
                     </div>
                   ))}
                 </div>
@@ -191,8 +207,8 @@ export function DokkaiSessionView({
                     Pemahaman Bacaan: {doc.question}
                   </p>
                   <div className="space-y-1.5">
-                    {doc.options.map((opt, idx) => {
-                      const isCorrect = idx === doc.correctIndex;
+                    {shuffled.options.map((opt, idx) => {
+                      const isCorrect = idx === shuffled.correctIndex;
                       const isSelected = chosen === idx;
                       let cls =
                         'bg-slate-50 dark:bg-slate-900/50 border-[#E2E8F0] dark:border-slate-700 text-slate-700 dark:text-slate-200';
@@ -207,17 +223,21 @@ export function DokkaiSessionView({
                       }
                       return (
                         <button
-                          key={idx}
+                          key={opt.originalIndex}
                           type="button"
                           onClick={() => {
+                            triggerHaptic(
+                              isCorrect ? 'success' : 'error',
+                              progress.hapticEnabled,
+                            );
                             setAnswers((prev) => ({ ...prev, [doc.id]: idx }));
                             if (isCorrect) {
                               onMarkDokkaiComplete(doc.id);
                             }
                           }}
-                          className={`w-full text-left px-3 py-2 rounded-xl border text-xs transition-all ${cls}`}
+                          className={`min-h-[44px] w-full text-left px-3 py-2.5 rounded-xl border text-xs transition-all ${cls}`}
                         >
-                          {opt}
+                          {opt.text}
                         </button>
                       );
                     })}
@@ -228,7 +248,7 @@ export function DokkaiSessionView({
                   <button
                     type="button"
                     onClick={() => onMarkDokkaiComplete(doc.id)}
-                    className="w-full py-2.5 rounded-xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white text-xs font-bold shadow-xs"
+                    className="min-h-[44px] w-full py-2.5 rounded-xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white text-xs font-bold shadow-xs"
                   >
                     Selesai Membaca (+20 XP)
                   </button>
