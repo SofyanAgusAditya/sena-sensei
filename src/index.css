@@ -7,15 +7,43 @@
 }
 
 @layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
   html {
     font-family: var(--font-sans);
-    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     font-synthesis-weight: none;
+  }
+
+  button,
+  a,
+  nav,
+  aside,
+  [role="button"],
+  [role="switch"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable] {
+    user-select: text;
+    -webkit-user-select: text;
   }
 }
 
