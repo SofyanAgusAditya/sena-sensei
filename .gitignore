@@ -1,0 +1,11 @@
+raw_data/
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+.DS_Store
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json

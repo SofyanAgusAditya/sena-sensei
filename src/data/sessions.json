@@ -1,0 +1,2777 @@
+{
+  "choukai": [
+    {
+      "id": "ch-01-01",
+      "minnaLevel": 1,
+      "chapter": 1,
+      "title": "Perkenalan di Kantor IMC",
+      "japanese": "はじめまして。私はアンディです。インドネシア人です。IMCの社員です。どうぞよろしくお願いします。",
+      "furigana": "はじめまして。わたしはアンディです。インドネシアじんです。IMCのしゃいんです。どうぞよろしくおねがいします。",
+      "meaning": "Perkenalkan. Saya Andi. Saya orang Indonesia. Saya karyawan IMC. Senang bekerja sama dengan Anda.",
+      "question": "Di perusahaan mana Andi bekerja?",
+      "options": ["Sakura", "IMC", "Fuji Bank"],
+      "correctIndex": 1,
+      "hint": "Dengarkan kata sebelum の社員 (no shain)."
+    },
+    {
+      "id": "ch-01-02",
+      "minnaLevel": 1,
+      "chapter": 1,
+      "title": "Menanyakan Profesi Seseorang",
+      "japanese": "あの方はどなたですか。― 山田さんです。さくら病院の医者です。",
+      "furigana": "あのかたはどなたですか。― やまださんです。さくらびょういんのいしゃです。",
+      "meaning": "Beliau itu siapa? — Itu Bapak Yamada. Beliau dokter di Rumah Sakit Sakura.",
+      "question": "Apa profesi Bapak Yamada?",
+      "options": ["Dokter di RS Sakura", "Guru di Universitas Sakura", "Peneliti di Jakarta"],
+      "correctIndex": 0,
+      "hint": "Perhatikan kata びょういん (rumah sakit) dan いしゃ (dokter)."
+    },
+    {
+      "id": "ch-02-01",
+      "minnaLevel": 1,
+      "chapter": 2,
+      "title": "Menanyakan Benda di Meja",
+      "japanese": "すみません、それは何ですか。― これは日本語の辞書です。ミラーさんのです。",
+      "furigana": "すみません、それはなんですか。― これはにほんごのじしょです。ミラーさんのです。",
+      "meaning": "Permisi, itu apa? — Ini kamus bahasa Jepang. Milik Saudara Miller.",
+      "question": "Benda apakah yang sedang ditanyakan?",
+      "options": ["Buku agenda", "Kamus bahasa Jepang", "Majalah bahasa Inggris"],
+      "correctIndex": 1,
+      "hint": "Dengarkan kata setelah にほんごの (nihongo no)."
+    },
+    {
+      "id": "ch-02-02",
+      "minnaLevel": 1,
+      "chapter": 2,
+      "title": "Hadiah Perkenalan Tetangga",
+      "japanese": "これはコーヒーです。ほんの気持ちです。どうぞ。― どうもありがとうございます。",
+      "furigana": "これはコーヒーです。ほんのきもちです。どうぞ。― どうもありがとうございます。",
+      "meaning": "Ini kopi. Hanya tanda perhatian kecil. Silakan. — Terima kasih banyak.",
+      "question": "Apa yang diberikan sebagai hadiah?",
+      "options": ["Teh hijau", "Payung", "Kopi"],
+      "correctIndex": 2,
+      "hint": "Dengarkan kata Katakana tepat setelah これは."
+    },
+    {
+      "id": "ch-03-01",
+      "minnaLevel": 1,
+      "chapter": 3,
+      "title": "Menanyakan Konter Sepatu & Harga",
+      "japanese": "すみません、靴売り場はどこですか。― 地下一階でございます。― あのイタリアの靴はいくらですか。― 一万二千円です。",
+      "furigana": "すみません、くつうりばはどこですか。― ちかいっかいでございます。― あのイタリアのくつはいくらですか。― いちまんにせんえんです。",
+      "meaning": "Permisi, bagian penjualan sepatu di mana? — Di lantai B1. — Sepatu Italia itu harganya berapa? — 12.000 yen.",
+      "question": "Di lantai berapakah konter sepatu berada dan berapa harganya?",
+      "options": [
+        "Lantai 1 • 10.200 yen",
+        "Lantai B1 • 12.000 yen",
+        "Lantai 2 • 20.000 yen"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan ちかいっかい (B1) dan いちまんにせんえん (12.000 yen)."
+    },
+    {
+      "id": "ch-04-01",
+      "minnaLevel": 1,
+      "chapter": 4,
+      "title": "Jam Buka Perpustakaan",
+      "japanese": "図書館は何時から何時までですか。― 午前九時から午後六時までです。休みは月曜日です。",
+      "furigana": "としょかんはなんじからなんじまでですか。― ごぜんくじからごごろくじまでです。やすみはげつようびです。",
+      "meaning": "Perpustakaan buka dari jam berapa sampai jam berapa? — Dari pukul 9 pagi sampai pukul 6 sore. Hari liburnya hari Senin.",
+      "question": "Hari apakah perpustakaan tersebut tutup/libur?",
+      "options": ["Hari Senin", "Hari Rabu", "Hari Minggu"],
+      "correctIndex": 0,
+      "hint": "Dengarkan nama hari tepat setelah 休みは (yasumi wa)."
+    },
+    {
+      "id": "ch-05-01",
+      "minnaLevel": 1,
+      "chapter": 5,
+      "title": "Rencana Pergi ke Kyoto",
+      "japanese": "来週の土曜日、友達と新幹線で京都へ行きます。東京駅で九時半の電車に乗ります。",
+      "furigana": "らいしゅうのどようび、ともだちとしんかんせんできょうとへいきます。とうきょうえきでくじはんのでんしゃにのります。",
+      "meaning": "Sabtu minggu depan, saya pergi ke Kyoto naik Shinkansen bersama teman. Saya naik kereta pukul 09.30 di Stasiun Tokyo.",
+      "question": "Dengan apakah pembicara pergi ke Kyoto?",
+      "options": ["Bus malam", "Pesawat terbang", "Shinkansen"],
+      "correctIndex": 2,
+      "hint": "Dengarkan nama transportasi sebelum partikel で."
+    },
+    {
+      "id": "ch-06-01",
+      "minnaLevel": 1,
+      "chapter": 6,
+      "title": "Ajakan Makan Siang & Film",
+      "japanese": "あしたの昼、いっしょに食堂で昼ごはんを食べませんか。― ええ、いいですね。それから、映画を見ましょう。",
+      "furigana": "あしたのひる、いっしょにしょくどうでひるごはんをたべませんか。― ええ、いいですね。それから、えいがをみましょう。",
+      "meaning": "Besok siang, maukah makan siang bersama di kantin? — Ya, ide bagus. Setelah itu, mari kita menonton film.",
+      "question": "Apa rencana mereka setelah makan siang di kantin?",
+      "options": ["Bermain tenis", "Menonton film", "Membeli kemeja"],
+      "correctIndex": 1,
+      "hint": "Perhatikan kegiatan setelah kata sambung それから (sorekara)."
+    },
+    {
+      "id": "ch-07-01",
+      "minnaLevel": 1,
+      "chapter": 7,
+      "title": "Hadiah Ulang Tahun untuk Ibu",
+      "japanese": "きのうは母の誕生日でした。私は母にきれいな花をあげました。妹は手紙を書きました。",
+      "furigana": "きのうはははのたんじょうびでした。わたしはははにきれいなはなをあげました。いもうとはてがみをかきました。",
+      "meaning": "Kemarin adalah hari ulang tahun ibu saya. Saya memberi bunga yang indah kepada ibu. Adik perempuan saya menulis surat.",
+      "question": "Apa yang diberikan pembicara kepada ibunya?",
+      "options": ["Bunga", "Kemeja", "Cokelat"],
+      "correctIndex": 0,
+      "hint": "Dengarkan benda sebelum あげました (agemashita)."
+    },
+    {
+      "id": "ch-08-01",
+      "minnaLevel": 1,
+      "chapter": 8,
+      "title": "Kesan Tentang Kota Kyoto",
+      "japanese": "京都はどうですか。― 古い町ですが、とてもきれいです。そして、お寺が有名です。",
+      "furigana": "きょうとはどうですか。― ふるいまちですが、とてもきれいです。そして、おてらがゆうめいです。",
+      "meaning": "Bagaimana kota Kyoto? — Kota tua, tetapi sangat indah. Selain itu, kuil-kuilnya terkenal.",
+      "question": "Bagaimana kesan pembicara tentang kota Kyoto?",
+      "options": [
+        "Baru dan sangat ramai",
+        "Kota tua yang sangat indah",
+        "Tidak begitu menarik"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan kata sifat ふるい dan とてもきれい."
+    },
+    {
+      "id": "ch-09-01",
+      "minnaLevel": 1,
+      "chapter": 9,
+      "title": "Alasan Menolak Ajakan Konser",
+      "japanese": "あしたの晩、いっしょにジャズのコンサートへ行きませんか。― すみません、あしたは少し用事がありますから…。",
+      "furigana": "あしたのばん、いっしょにジャズのコンサートへいきませんか。― すみません、あしたはすこしようじがありますから…。",
+      "meaning": "Besok malam, maukah pergi ke konser jazz bersama? — Maaf, karena besok saya ada sedikit urusan...",
+      "question": "Mengapa lawan bicara tidak bisa pergi ke konser?",
+      "options": [
+        "Karena tidak suka musik jazz",
+        "Karena tidak punya uang kecil",
+        "Karena ada sedikit urusan besok"
+      ],
+      "correctIndex": 2,
+      "hint": "Dengarkan alasan sebelum から (kara)."
+    },
+    {
+      "id": "ch-10-01",
+      "minnaLevel": 1,
+      "chapter": 10,
+      "title": "Mencari Baterai di Rumah",
+      "japanese": "すみません、電池はどこにありますか。― テーブルの上の青い箱の中にありますよ。",
+      "furigana": "すみません、でんちはどこにありますか。― テーブルのうえのあおいはこのなかにありますよ。",
+      "meaning": "Permisi, baterainya ada di mana? — Ada di dalam kotak biru di atas meja.",
+      "question": "Di manakah baterai berada?",
+      "options": [
+        "Di dalam kotak biru di atas meja",
+        "Di sebelah kulkas",
+        "Di bawah tempat tidur"
+      ],
+      "correctIndex": 0,
+      "hint": "Perhatikan kata posisi うえ (atas) dan なか (dalam)."
+    },
+    {
+      "id": "ch-11-01",
+      "minnaLevel": 1,
+      "chapter": 11,
+      "title": "Membeli Prangko & Kartu Pos",
+      "japanese": "すみません、八十円の切手を五枚と、はがきを二枚ください。― はい、全部で五百四円です。",
+      "furigana": "すみません、はちじゅうえんのきってをごまいと、はがきをにまいください。― はい、ぜんぶでごひゃくよえんです。",
+      "meaning": "Permisi, tolong beri lima lembar prangko 80 yen dan dua lembar kartu pos. — Baik, total semuanya 504 yen.",
+      "question": "Berapa lembar prangko yang dibeli?",
+      "options": ["2 lembar", "5 lembar", "8 lembar"],
+      "correctIndex": 1,
+      "hint": "Dengarkan jumlah sebelum kata 枚 (mai) untuk 切手."
+    },
+    {
+      "id": "ch-12-01",
+      "minnaLevel": 1,
+      "chapter": 12,
+      "title": "Memilih Musim Favorit",
+      "japanese": "一年でどの季節がいちばん好きですか。― 私は春がいちばん好きです。桜がきれいですから。",
+      "furigana": "いちねんでどのきせつがいちばんすきですか。― わたしははるがいちばんすきです。さくらがきれいですから。",
+      "meaning": "Dalam satu tahun, musim apa yang paling Anda suka? — Saya paling suka musim semi. Karena bunga sakuranya indah.",
+      "question": "Musim apakah yang paling disukai dan apa alasannya?",
+      "options": [
+        "Musim gugur karena daun maple merah",
+        "Musim dingin karena ada salju",
+        "Musim semi karena bunga sakuranya indah"
+      ],
+      "correctIndex": 2,
+      "hint": "Perhatikan nama musim はる (haru) dan kata さくら."
+    },
+    {
+      "id": "ch-13-01",
+      "minnaLevel": 1,
+      "chapter": 13,
+      "title": "Rencana Makan Siang di Kantin",
+      "japanese": "おなかがすきましたね。何か食べませんか。― ええ、そうしましょう。私は牛丼が食べたいです。",
+      "furigana": "おなかがすきましたね。なにかたべませんか。― ええ、そうしましょう。わたしはぎゅうどんがたべたいです。",
+      "meaning": "Saya sudah lapar ya. Maukah makan sesuatu? — Ya, mari kita makan. Saya ingin makan gyudon.",
+      "question": "Makanan apakah yang ingin dimakan oleh lawan bicara?",
+      "options": ["Nasi kari", "Gyudon (nasi daging sapi)", "Roti lapis"],
+      "correctIndex": 1,
+      "hint": "Dengarkan nama makanan sebelum がたべたいです."
+    },
+    {
+      "id": "ch-14-01",
+      "minnaLevel": 1,
+      "chapter": 14,
+      "title": "Menunjukkan Arah ke Taksi",
+      "japanese": "運転手さん、次の信号を右へ曲がってください。それから、あの白いビルの前で止めてください。",
+      "furigana": "うんてんしゅさん、つぎのしんごうをみぎへまがってください。それから、あのしろいビルのまえでとめてください。",
+      "meaning": "Pak Sopir, tolong belok kanan di lampu lalu lintas berikutnya. Lalu, tolong berhenti di depan gedung putih itu.",
+      "question": "Di manakah penumpang meminta sopir untuk berhenti?",
+      "options": [
+        "Di sebelah lampu lalu lintas",
+        "Di depan gedung putih",
+        "Di belakang stasiun"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan tempat sebelum でとめてください."
+    },
+    {
+      "id": "ch-15-01",
+      "minnaLevel": 1,
+      "chapter": 15,
+      "title": "Aturan di Dalam Museum Seni",
+      "japanese": "すみません、この絵の写真を撮ってもいいですか。― すみません、美術館の中では写真を撮ってはいけません。",
+      "furigana": "すみません、このえのしゃしんをとってもいいですか。― すみません、びじゅつかんのなかではしゃしんをとってはいけません。",
+      "meaning": "Permisi, bolehkah mengambil foto lukisan ini? — Maaf, di dalam gedung kesenian tidak boleh mengambil foto.",
+      "question": "Bolehkah pengunjung memotret di dalam museum seni?",
+      "options": [
+        "Boleh asalkan tanpa lampu kilat",
+        "Hanya boleh memotret pemandangan luar",
+        "Tidak boleh memotret di dalam museum seni"
+      ],
+      "correctIndex": 2,
+      "hint": "Perhatikan akhiran てはいけません (te wa ikemasen)."
+    },
+    {
+      "id": "ch-16-01",
+      "minnaLevel": 1,
+      "chapter": 16,
+      "title": "Menanyakan Rute ke Rumah Sakit",
+      "japanese": "さくら病院までどうやって行きますか。― ここからバスに乗って、三番目の駅の前で降ります。",
+      "furigana": "さくらびょういんまでどうやっていきますか。― ここからバスにのって、さんばんめのえきのまえでおります。",
+      "meaning": "Bagaimana cara pergi ke Rumah Sakit Sakura? — Dari sini naik bus, lalu turun di depan stasiun ketiga.",
+      "question": "Naik transportasi apakah untuk pergi ke Rumah Sakit Sakura?",
+      "options": ["Bus", "Kereta bawah tanah", "Sepeda"],
+      "correctIndex": 0,
+      "hint": "Dengarkan kata transportasi sebelum にのって."
+    },
+    {
+      "id": "ch-17-01",
+      "minnaLevel": 1,
+      "chapter": 17,
+      "title": "Nasihat Dokter Saat Flu",
+      "japanese": "かぜですね。二、三日お風呂に入らないでください。そして、きょうは早く寝なければなりません。",
+      "furigana": "かぜですね。に、さんにちおふろにはいらないでください。そして、きょうははやくねなければなりません。",
+      "meaning": "Anda terkena flu ya. Selama dua-tiga hari tolong jangan berendam di bak mandi. Lalu hari ini Anda harus tidur cepat.",
+      "question": "Apa yang dilarang dilakukan oleh dokter selama 2–3 hari?",
+      "options": [
+        "Minum obat setelah makan",
+        "Masuk / berendam di bak mandi (おふろ)",
+        "Tidur lebih awal"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan bentuk ないでください (jangan lakukan)."
+    },
+    {
+      "id": "ch-18-01",
+      "minnaLevel": 1,
+      "chapter": 18,
+      "title": "Hobi & Rutinitas Sebelum Makan",
+      "japanese": "私の趣味はピアノを弾くことです。毎日、晩ごはんを食べるまえに三十分ぐらい練習します。",
+      "furigana": "わたしのしゅみはピアノをひくことです。まいにち、ばんごはんをたべるまえにさんじゅっぷんぐらいれんしゅうします。",
+      "meaning": "Hobi saya adalah bermain piano. Setiap hari, sebelum makan malam saya berlatih sekitar tiga puluh menit.",
+      "question": "Kapankah pembicara berlatih bermain piano setiap hari?",
+      "options": [
+        "Setelah makan malam",
+        "Sebelum makan malam (食べるまえに)",
+        "Sebelum sarapan"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan pola [Bentuk kamus] まえに."
+    },
+    {
+      "id": "ch-19-01",
+      "minnaLevel": 1,
+      "chapter": 19,
+      "title": "Akhir Pekan & Perubahan Cuaca",
+      "japanese": "この前の日曜日は部屋の掃除をしたり、洗濯したりしました。午後から雨が降って、だんだん寒くなりました。",
+      "furigana": "このまえのにちようびはへやのそうじをしたり、せんたくしたりしました。ごごからあめがふって、だんだんさむくなりました。",
+      "meaning": "Hari Minggu lalu saya antara lain membersihkan kamar dan mencuci pakaian. Mulai siang hujan turun dan lama-kelamaan menjadi dingin.",
+      "question": "Apa yang dilakukan pembicara pada hari Minggu lalu?",
+      "options": [
+        "Mendaki Gunung Fuji",
+        "Membersihkan kamar dan mencuci pakaian",
+        "Pergi menonton sumo"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan aktivitas yang memakai akhiran 〜たり、〜たりしました."
+    },
+    {
+      "id": "ch-20-01",
+      "minnaLevel": 1,
+      "chapter": 20,
+      "title": "Rencana Liburan dengan Ragam Biasa",
+      "japanese": "ねえ、夏休みは国へ帰るの？ ― ううん、帰らないよ。みんなで京都へ行く。よかったら、君もいっしょに行かない？",
+      "furigana": "ねえ、なつやすみはくにへかえるの？ ― ううん、かえらないよ。みんなできょうとへいく。よかったら、きみもいっしょにいかない？",
+      "meaning": "Hei, liburan musim panas mau pulang ke negaramu? — Enggak, aku tidak pulang lho. Kita semua pergi ke Kyoto. Kalau mau, kamu ikut pergi bareng juga enggak?",
+      "question": "Apa rencana lawan bicara pada liburan musim panas nanti?",
+      "options": [
+        "Pulang ke negara asal",
+        "Pergi ke Kyoto bersama teman-teman",
+        "Belajar untuk ujian di rumah"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan jawaban ragam biasa setelah ううん、帰らないよ."
+    },
+    {
+      "id": "ch-21-01",
+      "minnaLevel": 1,
+      "chapter": 21,
+      "title": "Informasi Acara & Kutipan Ucapan",
+      "japanese": "先生は「あしたの午後、市民会館で日本の伝統音楽のコンサートがあります」と言いました。とてもすごいと思いますから、ぜひ行きたいです。",
+      "furigana": "せんせいは「あしたのごご、しみんかいかんでにほんのでんとうおんがくのコンサートがあります」といいました。とてもすごいとおもいますから、ぜひいきたいです。",
+      "meaning": "Guru berkata, 'Besok siang ada konser musik tradisional Jepang di Balai Kota.' Karena saya rasa sangat hebat, saya sangat ingin pergi.",
+      "question": "Di manakah konser musik tradisional Jepang akan diadakan besok siang?",
+      "options": [
+        "Di taman kota",
+        "Di Balai Kota (市民会館)",
+        "Di gedung sekolah"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan nama tempat sebelum partikel で pada kalimat kutipan."
+    },
+    {
+      "id": "ch-22-01",
+      "minnaLevel": 1,
+      "chapter": 22,
+      "title": "Mengidentifikasi Ciri-Ciri Seseorang",
+      "japanese": "あそこで白い帽子をかぶって、眼鏡をかけている人はだれですか。― ああ、あの人は先月インドネシアから来たカリナさんです。",
+      "furigana": "あそこでしろいぼうしをかぶって、めがねをかけているひとはだれですか。― ああ、あのひとはせんげつインドネシアからきたカリナさんです。",
+      "meaning": "Orang yang di sana sedang memakai topi putih dan berkacamata itu siapa? — Oh, orang itu saudari Karina yang datang dari Indonesia bulan lalu.",
+      "question": "Bagaimanakah ciri-ciri saudari Karina?",
+      "options": [
+        "Memakai mantel merah dan sepatu bot",
+        "Memakai topi putih dan berkacamata",
+        "Memakai setelan jas hitam dan tas besar"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan kata kerja pakaian かぶって dan かけている."
+    },
+    {
+      "id": "ch-23-01",
+      "minnaLevel": 1,
+      "chapter": 23,
+      "title": "Menanyakan Arah ke Perpustakaan",
+      "japanese": "すみません、図書館はどこですか。― この道をまっすぐ行って、二つ目の信号を右へ曲がると、左にありますよ。",
+      "furigana": "すみません、としょかんはどこですか。― このみちをまっすぐいって、ふたつめのしんごうをみぎへまがると、ひだりにありますよ。",
+      "meaning": "Permisi, perpustakaannya di mana ya? — Jalan lurus melewati jalan ini, lalu kalau belok kanan di lampu merah kedua, ada di sebelah kiri lho.",
+      "question": "Di lampu merah keberapakah harus belok kanan menuju perpustakaan?",
+      "options": [
+        "Lampu merah pertama (一つ目)",
+        "Lampu merah kedua (二つ目)",
+        "Di ujung jembatan"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan bilangan urutan dengan akhiran 〜目 sebelum 信号."
+    },
+    {
+      "id": "ch-24-01",
+      "minnaLevel": 1,
+      "chapter": 24,
+      "title": "Bantuan Saat Pindahan Rumah",
+      "japanese": "きのうの引っ越し、大変でしたね。だれが手伝ってくれましたか。― 高橋さんがワゴン車で荷物を運んでくれました。それに、奥さんがお弁当を作ってくれました。",
+      "furigana": "きのうのひっこし、たいへんでしたね。だれがてつだってくれましたか。― たかはしさんがワゴンしゃでにもつをはこんでくれました。それに、おくさんがおべんとうをつくってくれました。",
+      "meaning": "Pindahan kemarin berat ya. Siapa yang membantu Anda? — Saudara Takahashi mengangkutkan barang-barang dengan mobil van. Selain itu, istrinya membuatkan kotak bekal makanan.",
+      "question": "Apa yang dilakukan oleh istri saudara Takahashi?",
+      "options": [
+        "Mengangkut barang dengan mobil van",
+        "Membuatkan kotak bekal makanan (お弁当)",
+        "Menyeduhkan kopi di rumah baru"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan kata yang mengikuti 奥さんが..."
+    },
+    {
+      "id": "ch-25-01",
+      "minnaLevel": 1,
+      "chapter": 25,
+      "title": "Rencana Hanami & Kondisi Cuaca",
+      "japanese": "あしたのお花見、どうしますか。― もしあした雨が降ったら、公園へ行きません。でも、雨が降らなくても、風が強かったら、うちでパーティーをしましょう。",
+      "furigana": "あしたのおはなみ、どうしますか。― もしあしたあめがふったら、こうえんへいきません。でも、あめがふらなくても、かぜがつよかったら、うちでパーティーをしましょう。",
+      "meaning": "Bagaimana acara hanami besok? — Seandainya besok hujan turun, kita tidak pergi ke taman. Tetapi meskipun tidak hujan, kalau anginnya kencang, mari berpesta di rumah saja.",
+      "question": "Kapankah mereka akan mengadakan pesta di rumah meskipun tidak turun hujan?",
+      "options": [
+        "Kalau udaranya panas",
+        "Kalau anginnya kencang (風が強かったら)",
+        "Kalau semua orang sibuk"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan syarat kedua setelah でも、雨が降らなくても."
+    },
+    {
+      "id": "ch-26-01",
+      "minnaLevel": 2,
+      "chapter": 26,
+      "title": "Jadwal & Lokasi Pembuangan Sampah",
+      "japanese": "すみません、燃えるごみはいつ出したらいいですか。― 月曜日と木曜日の朝です。あのごみ置き場に出してください。",
+      "furigana": "すみません、もえるごみはいつだしたらいいですか。― げつようびともくようびのあさです。あのごみおきばにだしてください。",
+      "meaning": "Permisi, sampah yang dapat dibakar sebaiknya dikeluarkan kapan ya? — Hari Senin dan Kamis pagi. Tolong keluarkan di tempat pembuangan sampah itu.",
+      "question": "Kapankah sampah yang dapat dibakar boleh dikeluarkan?",
+      "options": [
+        "Setiap hari setelah makan malam",
+        "Senin dan Kamis pagi",
+        "Hanya hari Minggu pagi"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan nama hari sebelum の朝です."
+    },
+    {
+      "id": "ch-27-01",
+      "minnaLevel": 2,
+      "chapter": 27,
+      "title": "Pemandangan & Fasilitas Apartemen Baru",
+      "japanese": "新しいマンションはどうですか。― 窓からきれいな海が見えます。そして、朝は鳥の声も聞こえますよ。でも、近くに小さいスーパーしかありません。",
+      "furigana": "あたらしいマンションはどうですか。― まどからきれいなうみがみえます。そして、あさはとりのこえもきこえますよ。でも、ちかくにちいさいスーパーしかありません。",
+      "meaning": "Bagaimana apartemen barunya? — Dari jendela terlihat laut yang indah. Lalu di pagi hari suara burung juga terdengar lho. Tetapi di dekatnya hanya ada supermarket kecil.",
+      "question": "Apakah kekurangan di sekitar apartemen baru tersebut?",
+      "options": [
+        "Tidak ada jendela ke arah luar",
+        "Di dekatnya hanya ada supermarket kecil",
+        "Terlalu ramai oleh suara mobil"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan kalimat setelah でも dengan pola 〜しかありません."
+    },
+    {
+      "id": "ch-28-01",
+      "minnaLevel": 2,
+      "chapter": 28,
+      "title": "Alasan Memilih Toko Roti Favorit",
+      "japanese": "どうしていつも駅前のパン屋で買うんですか。― あの店は味もいいし、値段も安いし、それに店員さんも優しいからです。",
+      "furigana": "どうしていつもえきまえのパンやでかうんですか。― あのみせはあじもいいし、ねだんもやすいし、それにてんいんさんもやさしいからです。",
+      "meaning": "Mengapa selalu membeli di toko roti depan stasiun? — Karena di toko itu rasanya enak, harganya murah, selain itu pegawainya juga ramah.",
+      "question": "Mengapa pembicara selalu berbelanja di toko roti depan stasiun?",
+      "options": [
+        "Karena bukanya 24 jam",
+        "Karena rasanya enak, murah, dan pegawainya ramah",
+        "Karena tidak perlu antre"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan tiga alasan yang dirangkai dengan 〜し、〜し、それに."
+    },
+    {
+      "id": "ch-29-01",
+      "minnaLevel": 2,
+      "chapter": 29,
+      "title": "Payung Tertinggal di Kereta",
+      "japanese": "どうしたんですか。― 今朝、電車を降りるとき、網棚に傘を忘れてしまいました。それで、今駅員さんに聞きました。駅にありました！",
+      "furigana": "どうしたんですか。― けさ、でんしゃをおりるとき、あみだなにかさをわすれてしまいました。それで、いまえきいんさんにききました。えきにありました！",
+      "meaning": "Ada apa? — Pagi tadi saat turun dari kereta, saya terlanjur melupakan payung di rak atas kereta. Karena itu tadi saya bertanya kepada petugas stasiun. Ternyata ketemu di stasiun!",
+      "question": "Di manakah payung pembicara tertinggal tadi pagi?",
+      "options": [
+        "Di dalam ruang kelas",
+        "Di rak barang atas kereta (網棚)",
+        "Di samping pintu masuk stasiun"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan tempat sebelum に傘を忘れてしまいました."
+    },
+    {
+      "id": "ch-30-01",
+      "minnaLevel": 2,
+      "chapter": 30,
+      "title": "Persiapan Ruang Rapat untuk Besok",
+      "japanese": "あしたのミーティングの準備はもうしてありますか。― はい、会議室にいすが二十並べてあります。それに、資料も机の上に置いておきました。",
+      "furigana": "あしたのミーティングのじゅんびはもうしてありますか。― はい、かいぎしつにいすがにじゅうならべてあります。それに、しりょうもつくえのうえにおいておきました。",
+      "meaning": "Apakah persiapan rapat besok sudah dilakukan? — Ya, di ruang rapat sudah tertata dua puluh kursi. Selain itu, dokumennya juga sudah saya taruh terlebih dahulu di atas meja.",
+      "question": "Benda apakah yang sudah disiapkan terlebih dahulu di atas meja ruang rapat?",
+      "options": [
+        "Peta dan kalender",
+        "Dokumen / berkas (資料)",
+        "Vas bunga dan kopi"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan kata setelah それに yang memakai pola 置いておきました."
+    },
+    {
+      "id": "ch-31-01",
+      "minnaLevel": 2,
+      "chapter": 31,
+      "title": "Rencana Liburan Panjang",
+      "japanese": "今年の連休はどうするんですか。― まだ決めていませんが、北海道のほうへ旅行しようと思っています。",
+      "furigana": "ことしのれんきゅうはどうするんですか。― まだきめていませんが、ほっかいどうのほうへりょこうしようとおもっています。",
+      "meaning": "Liburan panjang tahun ini bagaimana rencananya? — Saya belum menentukannya, tetapi saya berencana pergi berwisata ke arah Hokkaido.",
+      "question": "Ke manakah lawan bicara berencana pergi saat liburan panjang?",
+      "options": [
+        "Ke luar negeri bersama perusahaan",
+        "Ke arah Hokkaido",
+        "Tetap bekerja di kantor pusat"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan nama wilayah sebelum のほうへ旅行しようと思っています."
+    },
+    {
+      "id": "ch-32-01",
+      "minnaLevel": 2,
+      "chapter": 32,
+      "title": "Saran Saat Demam & Batuk",
+      "japanese": "きのうから熱が続いて、せきも出るんです。― それはいけませんね。もしかしたらインフルエンザかもしれませんよ。早く病院へ行ったほうがいいですよ。",
+      "furigana": "きのうからねつがつづいて、せきもでるんです。― それはいけませんね。もしかしたらインフルエンザかもしれませんよ。はやくびょういんへいったほうがいいですよ。",
+      "meaning": "Sejak kemarin demam saya terus berlanjut dan batuk juga. — Waduh, kasihan ya. Jangan-jangan influenza lho. Sebaiknya cepat pergi ke rumah sakit.",
+      "question": "Saran apakah yang diberikan oleh lawan bicara?",
+      "options": [
+        "Minum banyak air dingin lalu olahraga",
+        "Cepat pergi ke rumah sakit karena mungkin saja influenza",
+        "Berendam lama di air panas"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan pola saran 〜たほうがいいですよ."
+    },
+    {
+      "id": "ch-33-01",
+      "minnaLevel": 2,
+      "chapter": 33,
+      "title": "Menitipkan Pesan di Kantor",
+      "japanese": "すみません、山下さんは今いますか。― すみません、今席を外しています。― じゃあ、「三時の電車で本社へ戻ります」と伝えていただけませんか。",
+      "furigana": "すみません、やましたさんはいまいますか。― すみません、いませきをはずしています。― じゃあ、「さんじのでんしゃでほんしゃへもどります」とつたえていただけませんか。",
+      "meaning": "Permisi, apakah saudara Yamashita sekarang ada? — Maaf, sekarang beliau sedang beranjak sebentar dari kursinya. — Kalau begitu, bisakah tolong sampaikan bahwa 'Saya kembali ke kantor pusat dengan kereta pukul tiga'?",
+      "question": "Pesan apakah yang dititipkan untuk saudara Yamashita?",
+      "options": [
+        "Rapat besok dibatalkan",
+        "Akan kembali ke kantor pusat dengan kereta pukul tiga",
+        "Sedang beristirahat karena sakit kepala"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan isi kutipan di antara tanda petik 「...」と伝えていただけませんか."
+    },
+    {
+      "id": "ch-34-01",
+      "minnaLevel": 2,
+      "chapter": 34,
+      "title": "Langkah Memasak Hidangan Ayam",
+      "japanese": "この料理はどうやって作るんですか。― はじめに鶏肉とたまねぎを切ってください。それから鍋に入れて煮ます。肉が煮えたあとで、ご飯の上にのせます。",
+      "furigana": "このりょうりはどうやってつくるんですか。― はじめにとりにくとたまねぎをきってください。それからなべにいれてにます。にくがにえたあとで、ごはんのうえにのせます。",
+      "meaning": "Masakan ini bagaimana cara membuatnya? — Pertama-tama potonglah daging ayam dan bawang bombai. Lalu masukkan ke panci dan rebus. Setelah dagingnya matang direbus, taruhlah di atas nasi.",
+      "question": "Kapankah masakan ditaruh di atas nasi?",
+      "options": [
+        "Sebelum memotong bawang bombai",
+        "Setelah daging ayam matang direbus (煮えたあとで)",
+        "Sebelum memasukkan bahan ke panci"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan kondisi tepat sebelum 〜あとで、ご飯の上にのせます."
+    },
+    {
+      "id": "ch-35-01",
+      "minnaLevel": 2,
+      "chapter": 35,
+      "title": "Rekomendasi Wisata Musim Gugur",
+      "japanese": "秋の連休にきれいな紅葉を見に行きたいんですが、どこがいいですか。― 紅葉なら、京都のお寺がいいですよ。京都へ行けば、古い建物もたくさん見られます。",
+      "furigana": "あきのれんきゅうにきれいなこうようをみにいきたいんですが、どこがいいですか。― こうようなら、きょうとのおてらがいいですよ。きょうとへいけば、ふるいたてものもたくさんみられます。",
+      "meaning": "Pada liburan panjang musim gugur saya ingin pergi melihat daun musim gugur yang indah, di mana ya yang bagus? — Kalau untuk daun musim gugur, kuil di Kyoto bagus lho. Kalau pergi ke Kyoto, Anda juga bisa melihat banyak bangunan tua.",
+      "question": "Di manakah tempat yang direkomendasikan untuk melihat daun musim gugur (紅葉)?",
+      "options": [
+        "Di resor ski di Hokkaido",
+        "Di kuil-kuil di Kyoto",
+        "Di pulau selatan Okinawa"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan nama kota dan tempat setelah 紅葉なら、..."
+    },
+    {
+      "id": "ch-36-01",
+      "minnaLevel": 2,
+      "chapter": 36,
+      "title": "Kebiasaan Jalan Kaki Setiap Pagi",
+      "japanese": "最近、毎日運動するようにしているんですか。― はい、太らないように、毎朝駅まで歩くようにしています。もうすぐ健康診断ですから。",
+      "furigana": "さいきん、まいにちうんどうするようにしているんですか。― はい、ふとらないように、まいあさえきまであるくようにしています。もうすぐけんこうしんだんですから。",
+      "meaning": "Apakah akhir-akhir ini Anda membiasakan diri berolahraga setiap hari? — Ya, supaya tidak bertambah gemuk, setiap pagi saya membiasakan diri berjalan kaki sampai stasiun. Karena sebentar lagi ada pemeriksaan kesehatan rutin.",
+      "question": "Mengapa pembicara membiasakan diri berjalan kaki ke stasiun setiap pagi?",
+      "options": [
+        "Supaya bisa menabung untuk wisata",
+        "Supaya tidak gemuk menjelang pemeriksaan kesehatan",
+        "Karena sepeda miliknya rusak"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan alasan tujuan dengan pola 〜ないように."
+    },
+    {
+      "id": "ch-37-01",
+      "minnaLevel": 2,
+      "chapter": 37,
+      "title": "Pengalaman Kurang Menyenangkan Saat Pulang",
+      "japanese": "きのう、大変でしたね。どうしたんですか。― 帰りの電車の中で隣の人に足を踏まれたんです。それに、駅を出たとき急に雨に降られました。",
+      "furigana": "きのう、たいへんでしたね。どうしたんですか。― かえりのでんしゃのなかでとなりのひとにあしをふまれたんです。それに、えきをでたとききゅうにあめにふられました。",
+      "meaning": "Kemarin berat ya hari Anda. Ada apa? — Di dalam kereta saat pulang, kaki saya terinjak oleh orang di sebelah. Selain itu, ketika keluar stasiun tiba-tiba saya kehujanan.",
+      "question": "Kejadian tidak menyenangkan apakah yang dialami di dalam kereta saat pulang?",
+      "options": [
+        "Dompetnya dicuri orang",
+        "Kakinya terinjak oleh orang di sebelah",
+        "Dimarahi oleh petugas stasiun"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan kalimat pasif setelah 帰りの電車の中で."
+    },
+    {
+      "id": "ch-38-01",
+      "minnaLevel": 2,
+      "chapter": 38,
+      "title": "Lupa Mematikan Listrik AC",
+      "japanese": "あ、いけない！ ― どうしたんですか。― 部屋を出るとき、エアコンの電源を切るのを忘れました。すぐ戻らなければなりません。",
+      "furigana": "あ、いけない！ ― どうしたんですか。― へやをでるとき、エアコンのでんげんをきるのをわすれました。すぐもどらなければなりません。",
+      "meaning": "Aduh, gawat! — Ada apa? — Saat keluar kamar, saya lupa mematikan daya AC. Saya harus segera kembali.",
+      "question": "Apakah yang dilupakan oleh pembicara saat keluar kamar?",
+      "options": [
+        "Membubuhkan stempel di surat edaran",
+        "Mematikan daya listrik AC (電源)",
+        "Mengunci pintu balkon"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan frasa sebelum 〜のを忘れました."
+    },
+    {
+      "id": "ch-39-01",
+      "minnaLevel": 2,
+      "chapter": 39,
+      "title": "Terlambat Akibat Kemacetan & Kecelakaan",
+      "japanese": "すみません、道が込んでいて、電車も事故で止まったので、遅刻してしまいました。― そうですか。けががなくてよかったですね。安心しました。",
+      "furigana": "すみません、みちがこんでいて、でんしゃもじこでとまったので、ちこくしてしまいました。― そうですか。けががなくてよかったですね。あんしんしました。",
+      "meaning": "Maaf, karena jalannya macet dan keretanya juga berhenti akibat kecelakaan, saya pun menjadi datang terlambat. — Begitu ya. Syukurlah tidak terluka. Saya merasa lega.",
+      "question": "Mengapa pembicara datang terlambat?",
+      "options": [
+        "Karena kesiangan bangun pagi",
+        "Karena jalan macet dan kereta berhenti akibat kecelakaan",
+        "Karena salah naik kereta ekspres"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan dua penyebab sebelum 〜ので、遅刻してしまいました."
+    },
+    {
+      "id": "ch-40-01",
+      "minnaLevel": 2,
+      "chapter": 40,
+      "title": "Memastikan Tanggal Pesta Tutup Tahun",
+      "japanese": "今年の忘年会は何日にするか、もう決まりましたか。― まだ決まっていません。きょうの夕方までにみんなに聞いて、確かめてみます。",
+      "furigana": "ことしのぼうねんかいはなんにちにするか、もうきまりましたか。― まだきまっていません。きょうのゆうがたまでにみんなにきいて、たしかめてみます。",
+      "meaning": "Apakah sudah diputuskan tanggal berapa pesta tutup tahun tahun ini akan diadakan? — Belum diputuskan. Sebelum petang nanti saya akan mencoba bertanya kepada semua orang untuk memastikannya.",
+      "question": "Apakah tanggal pelaksanaan pesta tutup tahun sudah diputuskan?",
+      "options": [
+        "Sudah diputuskan minggu lalu",
+        "Belum diputuskan, akan dipastikan dulu kepada semua orang",
+        "Pesta tutup tahun tahun ini dibatalkan"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan jawaban まだ決まっていません."
+    },
+    {
+      "id": "ch-41-01",
+      "minnaLevel": 2,
+      "chapter": 41,
+      "title": "Kebaikan Guru Bahasa Jepang",
+      "japanese": "日本語の先生に作文の間違いを直していただきました。それから、お祝いにきれいな絵はがきもくださいました。",
+      "furigana": "にほんごのせんせいにさくぶんのまちがいをなおしていただきました。それから、おいわいにきれいなえはがきもくださいました。",
+      "meaning": "Saya mendapat bantuan dari guru bahasa Jepang untuk mengoreksi kesalahan karangan. Setelah itu, beliau juga berbaik hati memberi kartu pos bergambar yang indah sebagai hadiah ucapan selamat.",
+      "question": "Apakah yang diberikan oleh guru bahasa Jepang kepada pembicara?",
+      "options": [
+        "Kamus bahasa Jepang",
+        "Kartu pos bergambar yang indah (絵はがき)",
+        "Buku cerita bergambar"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan benda sebelum 〜もくださいました."
+    },
+    {
+      "id": "ch-42-01",
+      "minnaLevel": 2,
+      "chapter": 42,
+      "title": "Menabung Demi Membeli Rumah Sendiri",
+      "japanese": "毎月たくさん貯金しているんですね。― ええ、将来自分の家を買うために頑張っています。あと、来年は弁護士の試験も受けるつもりです。",
+      "furigana": "まいつきたくさんちょきんしているんですね。― ええ、しょうらいじぶんのいえをかうためにがんばっています。あと、らいねんはべんごしのしけんもうけるつもりです。",
+      "meaning": "Setiap bulan menabung cukup banyak ya. — Ya, saya berusaha keras demi membeli rumah sendiri di masa depan. Selain itu, tahun depan saya berencana mengikuti ujian pengacara juga.",
+      "question": "Untuk tujuan apakah lawan bicara rajin menabung setiap bulan?",
+      "options": [
+        "Untuk berwisata keliling dunia",
+        "Untuk membeli rumah sendiri di masa depan",
+        "Untuk membeli alat dapur dan blender"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan klausa sebelum 〜ために頑張っています."
+    },
+    {
+      "id": "ch-43-01",
+      "minnaLevel": 2,
+      "chapter": 43,
+      "title": "Awan Gelap & Mengambil Payung",
+      "japanese": "外を見てください。黒い雲が出てきて、今にも雨が降りそうですね。― 本当だ。駅へ行く前に、家で傘を取ってきます。",
+      "furigana": "そとをみてください。くろいくもがでてきて、いまにもあめがふりそうですね。― ほんとうだ。えきへいくまえに、いえでかさをとってきます。",
+      "meaning": "Lihatlah ke luar. Awan hitam bermunculan dan kelihatannya sebentar lagi hujan akan turun ya. — Benar juga. Sebelum pergi ke stasiun, saya ambil payung sebentar di rumah dulu ya.",
+      "question": "Apa yang akan dilakukan lawan bicara sebelum pergi ke stasiun?",
+      "options": [
+        "Mengisi bensin di mobil",
+        "Mengambil payung sebentar di rumah",
+        "Membeli minuman karena haus"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan aktivitas penutup yang memakai 〜てきます."
+    },
+    {
+      "id": "ch-44-01",
+      "minnaLevel": 2,
+      "chapter": 44,
+      "title": "Memesan Potongan Rambut di Salon",
+      "japanese": "きょうはどうなさいますか。― カットをお願いします。この写真みたいにしてください。前髪ももう少し短くしてください。",
+      "furigana": "きょうはどうなさいますか。― カットをおねがいします。このしゃしんみたいにしてください。まえがみももうすこしみじかくしてください。",
+      "meaning": "Hari ini mau model seperti apa? — Tolong potong rambut saja. Buatlah seperti foto ini. Poni saya juga tolong dipendekkan sedikit lagi.",
+      "question": "Apakah permintaan pelanggan terkait poninya (前髪)?",
+      "options": [
+        "Meminta diwarnai (カラー)",
+        "Meminta dipendekkan sedikit lagi",
+        "Meminta dibuat keriting (パーマ)"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan kata sifat-い berakhiran く yang mengikuti 前髪も."
+    },
+    {
+      "id": "ch-45-01",
+      "minnaLevel": 2,
+      "chapter": 45,
+      "title": "Prosedur Garansi Perbaikan Mesin Cuci",
+      "japanese": "すみません、先週買った洗濯機が故障してしまったんですが。― 保証書がありますか。期間内の場合は無料で修理しますよ。",
+      "furigana": "すみません、せんしゅうかったせんたくきがこしょうしてしまったんですが。― ほしょうしょがありますか。きかんないのばあいはむりょうでしゅうりしますよ。",
+      "meaning": "Permisi, mesin cuci yang saya beli minggu lalu rusak. — Apakah Anda punya kartu garansi? Apabila masih di dalam masa berlaku, kami perbaiki secara gratis.",
+      "question": "Dalam kondisi bagaimanakah perbaikan mesin cuci tersebut digratiskan?",
+      "options": [
+        "Jika membawa kuitansi saja tanpa garansi",
+        "Jika masih di dalam masa berlaku kartu garansi",
+        "Jika baru dipakai satu hari"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan syarat dengan akhiran 〜の場合は."
+    },
+    {
+      "id": "ch-46-01",
+      "minnaLevel": 2,
+      "chapter": 46,
+      "title": "Estimasi Kedatangan Servis Gas",
+      "japanese": "もしもし、ガスサービスセンターですか。ガスレンジの具合が悪いんですが。― 今から修理に向かいます。三十分ぐらいで到着するはずです。",
+      "furigana": "もしもし、ガスサービスセンターですか。ガスレンジのぐあいがわるいんですが。― いまからしゅうりにむかいます。さんじゅっぷんぐらいでとうちゃくするはずです。",
+      "meaning": "Halo, apakah ini Pusat Layanan Gas? Kompor gas saya kondisinya kurang beres nih. — Mulai sekarang kami meluncur untuk memperbaikinya. Seharusnya kami tiba dalam sekitar tiga puluh menit.",
+      "question": "Kapan petugas servis gas memperkirakan akan tiba di lokasi?",
+      "options": [
+        "Baru saja tiba beberapa detik lalu",
+        "Dalam sekitar tiga puluh menit",
+        "Besok pagi sekitar pukul sembilan"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan durasi waktu sebelum 〜ぐらいで到着するはずです."
+    },
+    {
+      "id": "ch-47-01",
+      "minnaLevel": 2,
+      "chapter": 47,
+      "title": "Dugaan & Prakiraan Cuaca Hujan",
+      "japanese": "あれ、外で傘をさしている人が多いですね。― ええ、どうも雨が降ってきたようです。天気予報によると、夜遅くまで降るそうです。",
+      "furigana": "あれ、そとでかさをさしているひとがおおいですね。― ええ、どうもあめがふってきたようです。てんきよほうによると、よるおそくまでふるそうです。",
+      "meaning": "Lho, di luar banyak orang memakai payung ya. — Ya, tampaknya mulai turun hujan. Menurut prakiraan cuaca, kabarnya hujan akan turun sampai larut malam.",
+      "question": "Menurut prakiraan cuaca, sampai kapankah hujan dikabarkan akan turun?",
+      "options": [
+        "Sampai siang hari saja",
+        "Sampai larut malam (夜遅くまで)",
+        "Besok pagi tidak akan hujan"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan informasi setelah 天気予報によると."
+    },
+    {
+      "id": "ch-48-01",
+      "minnaLevel": 2,
+      "chapter": 48,
+      "title": "Memohon Izin Cuti dengan Bentuk Kausatif",
+      "japanese": "すみません、来週国から家族が来るので、二日間休ませていただけませんか。― ええ、かまいませんよ。いいことですね。",
+      "furigana": "すみません、らいしゅうくにからかぞくがくるので、ふつかかんやすませていただけませんか。― ええ、かまいませんよ。いいことですね。",
+      "meaning": "Permisi, karena minggu depan keluarga saya datang dari negara asal, bolehkah saya diizinkan libur selama dua hari? — Ya, tidak masalah lho. Hal yang sangat bagus ya.",
+      "question": "Mengapa pembicara memohon izin libur selama dua hari minggu depan?",
+      "options": [
+        "Karena harus pergi dinas ke Osaka",
+        "Karena keluarganya akan datang dari negara asal",
+        "Karena sedang sakit dan ingin beristirahat"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan alasan sebelum 〜ので、二日間休ませていただけませんか."
+    },
+    {
+      "id": "ch-49-01",
+      "minnaLevel": 2,
+      "chapter": 49,
+      "title": "Menanyakan Keberadaan Atasan dengan Sonkeigo",
+      "japanese": "田中部長はいらっしゃいますか。― 申し訳ありません。部長はさっきお帰りになりました。― そうですか。では、よろしくお伝えください。",
+      "furigana": "たなかぶちょうはいらっしゃいますか。― もうしわけありません。ぶちょうはさっきおかえりになりました。― そうですか。では、よろしくおつたえください。",
+      "meaning": "Apakah Bapak Kepala Departemen Tanaka ada di tempat? — Mohon maaf, beliau baru saja pulang tadi. — Begitu ya. Kalau begitu, tolong sampaikan salam hormat saya.",
+      "question": "Di manakah Bapak Kepala Departemen Tanaka saat ini?",
+      "options": [
+        "Sedang makan siang di restoran",
+        "Sudah pulang beberapa saat yang lalu (お帰りになりました)",
+        "Sedang berada di ruang rapat bersama tamu"
+      ],
+      "correctIndex": 1,
+      "hint": "Perhatikan pola hormat お帰りになりました."
+    },
+    {
+      "id": "ch-50-01",
+      "minnaLevel": 2,
+      "chapter": 50,
+      "title": "Sambutan Pemandu dengan Kenjougo",
+      "japanese": "はじめまして。ガイドのさくらと申します。これから江戸東京博物館をご案内いたします。どうぞよろしくお願いいたします。",
+      "furigana": "はじめまして。ガイドのさくらともうします。これからえどとうきょうはくぶつかんをごあんないいたします。どうぞよろしくおねがいいたします。",
+      "meaning": "Perkenalkan. Nama saya Sakura, pemandu wisata Anda. Mulai sekarang saya akan memandu Anda berkeliling Museum Edo-Tokyo. Mohon kerja samanya.",
+      "question": "Ke manakah pemandu bernama Sakura akan mengantar tamu berkeliling?",
+      "options": [
+        "Ke penginapan tradisional di pinggiran kota",
+        "Ke Museum Edo-Tokyo (江戸東京博物館)",
+        "Ke bandara internasional"
+      ],
+      "correctIndex": 1,
+      "hint": "Dengarkan nama tempat sebelum 〜をご案内いたします."
+    }
+  ],
+  "dokkai": [
+    {
+      "id": "dk-01-01",
+      "minnaLevel": 1,
+      "chapter": 1,
+      "title": "Perkenalan Mahasiswa Baru",
+      "subtitle": "Bab 1 • Perkenalan Diri & Afiliasi",
+      "sentences": [
+        {
+          "japanese": "はじめまして。",
+          "furigana": "はじめまして。",
+          "meaning": "Perkenalkan."
+        },
+        {
+          "japanese": "私はリナです。インドネシア人です。",
+          "furigana": "わたしはリナです。インドネシアじんです。",
+          "meaning": "Saya Rina. Saya orang Indonesia."
+        },
+        {
+          "japanese": "東京大学の学生です。二十歳です。",
+          "furigana": "とうきょうだいがくのがくせいです。はたちです。",
+          "meaning": "Saya mahasiswi Universitas Tokyo. Umur saya 20 tahun."
+        },
+        {
+          "japanese": "あの方は田中先生です。日本語の先生です。",
+          "furigana": "あのかたはたなかせんせいです。にほんごのせんせいです。",
+          "meaning": "Beliau adalah Pak/Bu Tanaka. Beliau guru bahasa Jepang."
+        },
+        {
+          "japanese": "どうぞよろしくお願いします。",
+          "furigana": "どうぞよろしくおねがいします。",
+          "meaning": "Mohon bimbingannya."
+        }
+      ],
+      "question": "Berapakah usia Rina menurut bacaan di atas?",
+      "options": ["19 tahun", "20 tahun (はたち)", "22 tahun"],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-02-01",
+      "minnaLevel": 1,
+      "chapter": 2,
+      "title": "Barang di Atas Meja",
+      "subtitle": "Bab 2 • Kata Tunjuk & Kepemilikan",
+      "sentences": [
+        {
+          "japanese": "これは私の新しい手帳です。",
+          "furigana": "これはわたしのあたらしいてちょうです。",
+          "meaning": "Ini adalah buku agenda baru milik saya."
+        },
+        {
+          "japanese": "それは日本語の本ですか。― いいえ、英語の雑誌です。",
+          "furigana": "それはにほんごのほんですか。― いいえ、えいごのざっしです。",
+          "meaning": "Apakah itu buku bahasa Jepang? — Bukan, ini majalah bahasa Inggris."
+        },
+        {
+          "japanese": "あのかばんは佐藤さんのです。",
+          "furigana": "あのかばんはさとうさんのです。",
+          "meaning": "Tas yang di sana itu milik Saudari Sato."
+        },
+        {
+          "japanese": "この時計も佐藤さんのですか。― いいえ、ちがいます。アンディさんのです。",
+          "furigana": "このとけいもさとうさんのですか。― いいえ、ちがいます。アンディさんのです。",
+          "meaning": "Apakah jam ini juga milik Saudari Sato? — Bukan. Ini milik Saudara Andi."
+        }
+      ],
+      "question": "Milik siapakah jam (とけい) yang dibicarakan?",
+      "options": ["Milik Rina", "Milik Sato", "Milik Andi"],
+      "correctIndex": 2
+    },
+    {
+      "id": "dk-03-01",
+      "minnaLevel": 1,
+      "chapter": 3,
+      "title": "Kantor Baru di Gedung Sakura",
+      "subtitle": "Bab 3 • Kata Tunjuk Tempat & Harga",
+      "sentences": [
+        {
+          "japanese": "ここはさくら会社です。私の事務所は三階です。",
+          "furigana": "ここはさくらがいしゃです。わたしのじむしょはさんがいです。",
+          "meaning": "Di sini adalah perusahaan Sakura. Kantor saya ada di lantai tiga."
+        },
+        {
+          "japanese": "会議室と食堂は二階です。お手洗いは階段の隣です。",
+          "furigana": "かいぎしつとしょくどうはにかいです。おてあらいはかいだんのとなりです。",
+          "meaning": "Ruang rapat dan kantin ada di lantai dua. Toilet ada di sebelah tangga."
+        },
+        {
+          "japanese": "一階のロビーに自動販売機があります。コーヒーは百三十円です。",
+          "furigana": "いっかいのロビーにじどうはんばいきがあります。コーヒーはひゃくさんじゅうえんです。",
+          "meaning": "Di lobi lantai satu ada mesin penjual otomatis. Kopi harganya 130 yen."
+        },
+        {
+          "japanese": "地下一階は駐車場です。とても便利です。",
+          "furigana": "ちかいっかいはちゅうしゃじょうです。とてもべんりです。",
+          "meaning": "Lantai bawah tanah 1 adalah area parkir. Sangat praktis."
+        }
+      ],
+      "question": "Di lantai berapakah ruang rapat (会議室) berada?",
+      "options": ["Lantai 1", "Lantai 2", "Lantai 3"],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-04-01",
+      "minnaLevel": 1,
+      "chapter": 4,
+      "title": "Jadwal Harian Karina",
+      "subtitle": "Bab 4 • Jam, Hari & Aktivitas Harian",
+      "sentences": [
+        {
+          "japanese": "私は毎朝六時半に起きます。",
+          "furigana": "わたしはまいあさろくじはんにおきます。",
+          "meaning": "Setiap pagi saya bangun pukul 06.30."
+        },
+        {
+          "japanese": "月曜日から金曜日まで日本語学校で勉強します。",
+          "furigana": "げつようびからきんようびまでにほんごがっこうでべんきょうします。",
+          "meaning": "Dari hari Senin sampai Jumat saya belajar di sekolah bahasa Jepang."
+        },
+        {
+          "japanese": "授業は午前九時から午後三時までです。昼休みは十二時から一時までです。",
+          "furigana": "じゅぎょうはごぜんくじからごごさんじまでです。ひるやすみはじゅうにじからいちじまでです。",
+          "meaning": "Pelajaran berlangsung dari jam 9 pagi sampai jam 3 sore. Istirahat siang dari jam 12 sampai jam 1."
+        },
+        {
+          "japanese": "きのうの晩、十一時まで勉強しました。そして、十二時に寝ました。",
+          "furigana": "きのうのばん、じゅういちじまでべんきょうしました。そして、じゅうにじにねました。",
+          "meaning": "Tadi malam saya belajar sampai pukul 11. Lalu saya tidur pukul 12."
+        }
+      ],
+      "question": "Jam berapakah pelajaran sekolah Karina selesai?",
+      "options": ["Pukul 12.00 siang", "Pukul 03.00 sore", "Pukul 06.30 sore"],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-05-01",
+      "minnaLevel": 1,
+      "chapter": 5,
+      "title": "Liburan Akhir Pekan ke Osaka",
+      "subtitle": "Bab 5 • Perpindahan, Transportasi & Tanggal",
+      "sentences": [
+        {
+          "japanese": "先月の二十日に友達と大阪へ行きました。",
+          "furigana": "せんげつのはつかにともだちとおおさかへいきました。",
+          "meaning": "Tanggal 20 bulan lalu saya pergi ke Osaka bersama teman."
+        },
+        {
+          "japanese": "新幹線で大阪駅へ行きました。駅から地下鉄でホテルへ行きました。",
+          "furigana": "しんかんせんでおおさかえきへいきました。えきからちかてつでホテルへいきました。",
+          "meaning": "Kami pergi ke Stasiun Osaka naik Shinkansen. Dari stasiun kami ke hotel naik kereta bawah tanah."
+        },
+        {
+          "japanese": "日曜日はどこへも行きませんでした。ホテルでゆっくり休みました。",
+          "furigana": "にちようびはどこへもいきませんでした。ホテルでゆっくりやすみました。",
+          "meaning": "Hari Minggu kami tidak pergi ke mana-mana. Kami beristirahat santai di hotel."
+        },
+        {
+          "japanese": "来年の四月にまた家族と京都へ行きます。",
+          "furigana": "らいねんのしがつにまたかぞくときょうとへいきます。",
+          "meaning": "Bulan April tahun depan saya akan pergi ke Kyoto lagi bersama keluarga."
+        }
+      ],
+      "question": "Tanggal berapakah penulis pergi ke Osaka?",
+      "options": [
+        "Tanggal 10 bulan lalu",
+        "Tanggal 20 bulan lalu (はつか)",
+        "Bulan April tahun depan"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-06-01",
+      "minnaLevel": 1,
+      "chapter": 6,
+      "title": "Hari Minggu di Taman",
+      "subtitle": "Bab 6 • Aktivitas Transitif & Ajakan",
+      "sentences": [
+        {
+          "japanese": "きょうは日曜日です。朝、私は家でパンと卵を食べました。そして、紅茶を飲みました。",
+          "furigana": "きょうはにちようびです。あさ、わたしはいえでパンとたまごをたべました。そして、こうちゃをのみました。",
+          "meaning": "Hari ini hari Minggu. Pagi hari saya makan roti dan telur di rumah. Lalu saya minum teh hitam."
+        },
+        {
+          "japanese": "午後、友達と公園でお花見をしました。きれいな桜の写真をたくさん撮りました。",
+          "furigana": "ごご、ともだちとこうえんでおはなみをしました。きれいなさくらのしゃしんをたくさんとりました。",
+          "meaning": "Siang harinya saya melakukan hanami di taman bersama teman. Saya mengambil banyak foto sakura yang indah."
+        },
+        {
+          "japanese": "夕方、駅前の店で昼ごはん…いいえ、晩ごはんを食べました。",
+          "furigana": "ゆうがた、えきまえのみせでばんごはんをたべました。",
+          "meaning": "Sore harinya saya makan malam di kedai depan stasiun."
+        },
+        {
+          "japanese": "来週もいっしょにテニスをしませんか。",
+          "furigana": "らいしゅうもいっしょにテニスをしませんか。",
+          "meaning": "Minggu depan juga maukah bermain tenis bersama?"
+        }
+      ],
+      "question": "Di manakah penulis mengambil foto sakura?",
+      "options": ["Di sekolah", "Di taman (公園)", "Di supermarket"],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-07-01",
+      "minnaLevel": 1,
+      "chapter": 7,
+      "title": "Kado Natal & Belajar Bahasa",
+      "subtitle": "Bab 7 • Alat, Memberi & Menerima",
+      "sentences": [
+        {
+          "japanese": "去年のクリスマスに、私は兄に新しいシャツをもらいました。",
+          "furigana": "きょねんのクリスマスに、わたしはあににあたらしいシャツをもらいました。",
+          "meaning": "Saat Natal tahun lalu, saya menerima kemeja baru dari kakak laki-laki saya."
+        },
+        {
+          "japanese": "私は妹に日本語の辞書を貸しました。妹は毎日その辞書で言葉を調べます。",
+          "furigana": "わたしはいもうとににほんごのじしょをかしました。いもうとはまいにちそのじしょでことばをしらべます。",
+          "meaning": "Saya meminjamkan kamus bahasa Jepang kepada adik perempuan saya. Adik saya mencari kata dengan kamus itu setiap hari."
+        },
+        {
+          "japanese": "私は佐藤先生に日本語を習います。先生はとても親切です。",
+          "furigana": "わたしはさとうせんせいににほんごをならいます。せんせいはとてもしんせつです。",
+          "meaning": "Saya belajar bahasa Jepang dari Bu/Pak Guru Sato. Beliau sangat ramah."
+        },
+        {
+          "japanese": "きょう、はさみと紙でカードを作りました。これから友達に送ります。",
+          "furigana": "きょう、はさみとかみでカードをつくりました。これからともだちにおくります。",
+          "meaning": "Hari ini saya membuat kartu dengan gunting dan kertas. Sebentar lagi akan saya kirim ke teman."
+        }
+      ],
+      "question": "Siapakah yang meminjam kamus bahasa Jepang?",
+      "options": [
+        "Kakak laki-laki (兄)",
+        "Adik perempuan (妹)",
+        "Guru Sato"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-08-01",
+      "minnaLevel": 1,
+      "chapter": 8,
+      "title": "Kota Asal & Kehidupan di Asrama",
+      "subtitle": "Bab 8 • Kata Sifat-i & Kata Sifat-na",
+      "sentences": [
+        {
+          "japanese": "私の町は大きくないですが、とても静かです。",
+          "furigana": "わたしのまちはおおきくないですが、とてもしずかです。",
+          "meaning": "Kota saya tidak besar, tetapi sangat tenang."
+        },
+        {
+          "japanese": "今、私は大阪の会社の寮に住んでいます。寮の部屋は新しいです。そして、とてもきれいです。",
+          "furigana": "いま、わたしはおおさかのかいしゃのりょうにすんでいます。りょうのへやはあたらしいです。そして、とてもきれいです。",
+          "meaning": "Sekarang saya tinggal di asrama perusahaan di Osaka. Kamar asramanya baru. Selain itu, sangat bersih."
+        },
+        {
+          "japanese": "大阪はにぎやかな町です。食べ物も安いです。そして、とてもおいしいです。",
+          "furigana": "おおさかはにぎやかなまちです。たべものもやすいです。そして、とてもおいしいです。",
+          "meaning": "Osaka adalah kota yang ramai. Makanannya juga murah. Selain itu, sangat enak."
+        },
+        {
+          "japanese": "日本の仕事は少し忙しいですが、毎日の生活はとても楽しいです。",
+          "furigana": "にほんのしごとはすこしいそがしいですが、まいにちのせいかつはとてもたのしいです。",
+          "meaning": "Pekerjaan di Jepang agak sibuk, tetapi kehidupan sehari-hari sangat menyenangkan."
+        }
+      ],
+      "question": "Bagaimanakah keadaan kamar asrama penulis?",
+      "options": [
+        "Tua dan sempit",
+        "Baru dan sangat bersih",
+        "Mahal dan sepi"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-09-01",
+      "minnaLevel": 1,
+      "chapter": 9,
+      "title": "Hobi Musik & Belajar Kanji",
+      "subtitle": "Bab 9 • Kemampuan, Kesukaan & Alasan",
+      "sentences": [
+        {
+          "japanese": "私は音楽が大好きです。特にジャズとクラシックが好きです。",
+          "furigana": "わたしはおんがくがだいすきです。とくにジャズとクラシックがすきです。",
+          "meaning": "Saya sangat suka musik. Terutama suka jazz dan klasik."
+        },
+        {
+          "japanese": "私はひらがなとカタカナはよくわかりますが、漢字はまだあまりわかりません。",
+          "furigana": "わたしはひらがなとカタカナはよくわかりますが、かんじはまだあまりわかりません。",
+          "meaning": "Saya sangat mengerti hiragana dan katakana, tetapi kanji masih kurang mengerti."
+        },
+        {
+          "japanese": "毎週土曜日に先生と漢字を勉強します。先生は書道がとても上手です。",
+          "furigana": "まいしゅうどようびにせんせいとかんじをべんきょうします。せんせいはしょどうがとてもじょうずです。",
+          "meaning": "Setiap hari Sabtu saya belajar kanji bersama guru. Guru sangat pandai kaligrafi."
+        },
+        {
+          "japanese": "きょうは夜友達と約束がありますから、早くうちへ帰ります。",
+          "furigana": "きょうはよるともだちとやくそくがありますから、はやくうちへかえります。",
+          "meaning": "Hari ini malamnya saya ada janji dengan teman, jadi saya pulang ke rumah lebih awal."
+        }
+      ],
+      "question": "Mengapa penulis pulang ke rumah lebih awal hari ini?",
+      "options": [
+        "Karena ada konser musik klasik",
+        "Karena ada janji dengan teman malam ini",
+        "Karena tidak mengerti hiragana"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-10-01",
+      "minnaLevel": 1,
+      "chapter": 10,
+      "title": "Suasana Taman di Dekat Stasiun",
+      "subtitle": "Bab 10 • Keberadaan & Posisi Benda/Orang",
+      "sentences": [
+        {
+          "japanese": "駅の近くにきれいな公園があります。",
+          "furigana": "えきのちかくにきれいなこうえんがあります。",
+          "meaning": "Di dekat stasiun ada taman yang indah."
+        },
+        {
+          "japanese": "公園の隣に大きい本屋と喫茶店があります。本屋は銀行と喫茶店の間にあります。",
+          "furigana": "こうえんのとなりにおおきいほんやときっさてんがあります。ほんやはぎんこうときっさてんのあいだにあります。",
+          "meaning": "Di sebelah taman ada toko buku besar dan kedai kopi. Toko buku berada di antara bank dan kedai kopi."
+        },
+        {
+          "japanese": "きょうは公園にいろいろな人がいます。木の下に男の子と犬がいます。",
+          "furigana": "きょうはこうえんにいろいろなひとがいます。きのしたにおとこのこといぬがいます。",
+          "meaning": "Hari ini di taman ada bermacam-macam orang. Di bawah pohon ada anak laki-laki dan anjing."
+        },
+        {
+          "japanese": "私の部屋は公園の前のビルの三階にあります。",
+          "furigana": "わたしのへやはこうえんのまえのビルのさんがいにあります。",
+          "meaning": "Kamar saya berada di lantai 3 gedung di depan taman."
+        }
+      ],
+      "question": "Di manakah posisi anak laki-laki dan anjing?",
+      "options": [
+        "Di dalam toko buku",
+        "Di bawah pohon",
+        "Di depan kedai kopi"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-11-01",
+      "minnaLevel": 1,
+      "chapter": 11,
+      "title": "Keluarga & Waktu Kerja di Jepang",
+      "subtitle": "Bab 11 • Satuan Hitung, Durasi & Frekuensi",
+      "sentences": [
+        {
+          "japanese": "私の家族は全部で四人です。インドネシアに両親と妹が一人います。",
+          "furigana": "わたしのかぞくはぜんぶでよにんです。インドネシアにりょうしんといもうとがひとりいます。",
+          "meaning": "Keluarga saya totalnya berempat. Di Indonesia ada kedua orang tua dan satu adik perempuan."
+        },
+        {
+          "japanese": "私は去年日本へ来ました。日本にもう一年ぐらいいます。",
+          "furigana": "わたしはきょねんにほんへきました。にほんにもういちねんぐらいいます。",
+          "meaning": "Saya datang ke Jepang tahun lalu. Saya sudah berada di Jepang sekitar satu tahun."
+        },
+        {
+          "japanese": "一週間に五日会社で働きます。うちから会社まで電車で四十五分かかります。",
+          "furigana": "いっしゅうかんにいつかかいしゃではたらきます。うちからかいしゃまででんしゃでよんじゅうごふんかかります。",
+          "meaning": "Dalam seminggu saya bekerja lima hari di perusahaan. Dari rumah ke kantor naik kereta memakan waktu 45 menit."
+        },
+        {
+          "japanese": "一か月に二回ぐらい家族にメールを送ります。",
+          "furigana": "いっかげつににかいぐらいかぞくにメールをおくります。",
+          "meaning": "Sekitar dua kali sebulan saya mengirim email kepada keluarga."
+        }
+      ],
+      "question": "Berapa lamakah perjalanan penulis dari rumah ke kantor?",
+      "options": ["15 menit", "30 menit", "45 menit"],
+      "correctIndex": 2
+    },
+    {
+      "id": "dk-12-01",
+      "minnaLevel": 1,
+      "chapter": 12,
+      "title": "Perjalanan ke Hokkaido",
+      "subtitle": "Bab 12 • Lampau Kata Sifat & Perbandingan",
+      "sentences": [
+        {
+          "japanese": "先月の夏休みに初めて北海道へ行きました。",
+          "furigana": "せんげつのなつやすみにはじめてほっかいどうへいきました。",
+          "meaning": "Pada liburan musim panas bulan lalu saya pertama kali pergi ke Hokkaido."
+        },
+        {
+          "japanese": "東京はとても暑かったですが、北海道は東京よりずっと涼しかったです。",
+          "furigana": "とうきょうはとてもあつかったですが、ほっかいどうはとうきょうよりずっとすずしかったです。",
+          "meaning": "Tokyo sangat panas, tetapi Hokkaido jauh lebih sejuk daripada Tokyo."
+        },
+        {
+          "japanese": "北海道でお寿司と天ぷらを食べました。どちらもとてもおいしかったです。",
+          "furigana": "ほっかいどうでおすしとてんぷらをたべました。どちらもとてもおいしかったです。",
+          "meaning": "Di Hokkaido saya makan sushi dan tempura. Dua-duanya sangat enak."
+        },
+        {
+          "japanese": "日本の都市の中で北海道がいちばん涼しかったです。海もきれいでした。",
+          "furigana": "にほんのとしのなかでほっかいどうがいちばんすずしかったです。うみもきれいでした。",
+          "meaning": "Di antara daerah Jepang, Hokkaido paling sejuk. Lautnya juga indah."
+        }
+      ],
+      "question": "Bagaimanakah cuaca di Hokkaido dibandingkan dengan Tokyo?",
+      "options": [
+        "Jauh lebih panas daripada Tokyo",
+        "Jauh lebih sejuk daripada Tokyo",
+        "Hujan setiap hari"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-13-01",
+      "minnaLevel": 1,
+      "chapter": 13,
+      "title": "Rencana Akhir Pekan ke Kobe",
+      "subtitle": "Bab 13 • Keinginan & Tujuan Pergi",
+      "sentences": [
+        {
+          "japanese": "週末、私は友達と神戸へ遊びに行きたいです。",
+          "furigana": "しゅうまつ、わたしはともだちとこうべへあそびにいきたいです。",
+          "meaning": "Akhir pekan ini saya ingin pergi bermain ke Kobe bersama teman."
+        },
+        {
+          "japanese": "神戸にはきれいな店がたくさんあります。そこで昼ごはんを食べたいです。そして、買い物に行きたいです。",
+          "furigana": "こうべにはきれいなみせがたくさんあります。そこでひるごはんをたべたいです。そして、かいものにいきたいです。",
+          "meaning": "Di Kobe ada banyak toko yang bagus. Saya ingin makan siang di sana lalu pergi berbelanja."
+        },
+        {
+          "japanese": "私は母の誕生日にプレゼントを買います。母は新しいかばんが欲しいです。",
+          "furigana": "わたしはははのたんじょうびにプレゼントをかいます。はははあたらしいかばんがほしいです。",
+          "meaning": "Saya membeli hadiah untuk ulang tahun ibu. Ibu saya ingin tas baru."
+        },
+        {
+          "japanese": "午後五時ごろ電車でうちへ帰ります。",
+          "furigana": "ごごごじごろでんしゃでうちへかえります。",
+          "meaning": "Sekitar pukul lima sore saya pulang ke rumah naik kereta."
+        }
+      ],
+      "question": "Mengapa penulis pergi berbelanja ke Kobe?",
+      "options": [
+        "Ingin membeli sepeda baru",
+        "Ingin membeli kado ulang tahun untuk ibu",
+        "Ingin menonton konser musik"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-14-01",
+      "minnaLevel": 1,
+      "chapter": 14,
+      "title": "Membantu Teman Baru di Kantor",
+      "subtitle": "Bab 14 • Bentuk-te, Permintaan & Menawarkan Bantuan",
+      "sentences": [
+        {
+          "japanese": "きょうは雨が降っていますから、少し寒いです。",
+          "furigana": "きょうはあめがふっていますから、すこしさむいです。",
+          "meaning": "Karena hari ini hujan sedang turun, udaranya agak dingin."
+        },
+        {
+          "japanese": "新しい社員のアンディさんは今、パソコンで資料を作っています。",
+          "furigana": "あたらしいしゃいんのアンディさんはいま、パソコンでしりょうをつくっています。",
+          "meaning": "Karyawan baru Saudara Andi sekarang sedang membuat dokumen dengan komputer."
+        },
+        {
+          "japanese": "アンディさんは「コピー機の使い方を教えてください」と言いました。",
+          "furigana": "アンディさんは「コピーきのつかいかたをおしえてください」といいました。",
+          "meaning": "Andi berkata, 'Tolong beri tahu cara menggunakan mesin fotokopi.'"
+        },
+        {
+          "japanese": "私は「いいですよ。私がコピーしましょうか」と答えました。そして、手伝いました。",
+          "furigana": "わたしは「いいですよ。わたしがコピーしましょうか」とこたえました。そして、てつだいました。",
+          "meaning": "Saya menjawab, 'Boleh, mau saya bantu fotokopikan?' lalu saya membantunya."
+        }
+      ],
+      "question": "Apa yang sedang dilakukan Saudara Andi sekarang?",
+      "options": [
+        "Sedang membuat dokumen di komputer",
+        "Sedang menjemput tamu di stasiun",
+        "Sedang pulang ke rumah"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "dk-15-01",
+      "minnaLevel": 1,
+      "chapter": 15,
+      "title": "Kehidupan Keluarga Saudara Yamada",
+      "subtitle": "Bab 15 • Izin, Larangan & Status Berkelanjutan",
+      "sentences": [
+        {
+          "japanese": "山田さんは大阪の電気の会社で働いています。",
+          "furigana": "やまださんはおおさかのでんきのかいしゃではたらいています。",
+          "meaning": "Saudara Yamada bekerja di perusahaan listrik di Osaka."
+        },
+        {
+          "japanese": "山田さんは結婚しています。ご家族と神戸の静かな町に住んでいます。",
+          "furigana": "やまださんはけっこんしています。ごかぞくとこうべのしずかなまちにすんでいます。",
+          "meaning": "Saudara Yamada sudah menikah. Beliau tinggal bersama keluarganya di kota Kobe yang tenang."
+        },
+        {
+          "japanese": "事務所の中は禁煙ですから、部屋でたばこを吸ってはいけません。",
+          "furigana": "じむしょのなかはきんえんですから、へやでたばこをすってはいけません。",
+          "meaning": "Karena di dalam kantor dilarang merokok, tidak boleh merokok di dalam ruangan."
+        },
+        {
+          "japanese": "昼休みに食堂でゆっくり食事をします。とても楽しいです。",
+          "furigana": "ひるやすみにしょくどうでゆっくりしょくじをします。とてもたのしいです。",
+          "meaning": "Saat istirahat siang beliau makan dengan santai di kantin. Sangat menyenangkan."
+        }
+      ],
+      "question": "Di manakah Saudara Yamada dan keluarganya tinggal?",
+      "options": [
+        "Di pusat kota Tokyo",
+        "Di kota Kobe yang tenang",
+        "Di dekat bandara Osaka"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-16-01",
+      "minnaLevel": 1,
+      "chapter": 16,
+      "title": "Rutinitas Pagi & Perkenalan Teman",
+      "subtitle": "Bab 16 • Urutan Kegiatan & Ciri Fisik",
+      "sentences": [
+        {
+          "japanese": "私は毎朝六時に起きて、公園をジョギングします。それから、シャワーを浴びて、朝ごはんを食べます。",
+          "furigana": "わたしはまいあさろくじにおきて、こうえんをジョギングします。それから、シャワーをあびて、あさごはんをたべます。",
+          "meaning": "Setiap pagi saya bangun pukul 6 lalu joging di taman. Setelah itu mandi shower dan sarapan."
+        },
+        {
+          "japanese": "きのう、大学を出てから、友達のサントスさんに会いました。",
+          "furigana": "きのう、だいがくをでてから、ともだちのサントスさんにあいました。",
+          "meaning": "Kemarin, setelah keluar dari kampus, saya bertemu teman saya Saudara Santos."
+        },
+        {
+          "japanese": "サントスさんは背が高くて、髪が短いです。とても頭がいい人です。",
+          "furigana": "サントスさんはせがたかくて、かみがみじかいです。とてもあたまがいいひとです。",
+          "meaning": "Saudara Santos badannya tinggi dan rambutnya pendek. Dia orang yang sangat pintar."
+        },
+        {
+          "japanese": "私たちは喫茶店でコーヒーを飲んで、楽しく話しました。",
+          "furigana": "わたしたちはきっさてんでコーヒーをのんで、たのしくはなしました。",
+          "meaning": "Kami minum kopi di kedai kopi lalu mengobrol dengan gembira."
+        }
+      ],
+      "question": "Apa yang dilakukan penulis setelah joging di taman?",
+      "options": [
+        "Langsung pergi ke kampus",
+        "Mandi shower lalu sarapan",
+        "Pergi ke bank mengambil uang"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-17-01",
+      "minnaLevel": 1,
+      "chapter": 17,
+      "title": "Pergi ke Klinik Karena Demam",
+      "subtitle": "Bab 17 • Bentuk-nai, Kewajiban & Batas Waktu",
+      "sentences": [
+        {
+          "japanese": "きのうの夜から、私はのどが痛くて、熱があります。",
+          "furigana": "きのうのよるから、わたしはのどがいたくて、ねつがあります。",
+          "meaning": "Sejak tadi malam, tenggorokan saya sakit dan saya demam."
+        },
+        {
+          "japanese": "きょうは会社を休んで、病院へ行かなければなりません。",
+          "furigana": "きょうはかいしゃをやすんで、びょういんへいかなければなりません。",
+          "meaning": "Hari ini saya harus izin tidak masuk kantor dan pergi ke rumah sakit."
+        },
+        {
+          "japanese": "病院へ行くとき、大切な健康保険証を忘れないでください。",
+          "furigana": "びょういんへいくとき、たいせつなけんこうほけんしょうをわすれないでください。",
+          "meaning": "Saat pergi ke rumah sakit, jangan lupa membawa kartu asuransi kesehatan yang penting."
+        },
+        {
+          "japanese": "お医者さんは「きょうは残業しなくてもいいです。薬を飲んで、ゆっくり休んでください」と言いました。",
+          "furigana": "おいしゃさんは「きょうはざんぎょうしなくてもいいです。くすりをのんで、ゆっくりやすんでください」といいました。",
+          "meaning": "Dokter berkata, 'Hari ini tidak usah lembur. Minumlah obat dan istirahat dengan cukup.'"
+        }
+      ],
+      "question": "Benda penting apakah yang tidak boleh dilupakan saat pergi ke rumah sakit?",
+      "options": [
+        "Paspor dan peta",
+        "Kartu asuransi kesehatan (健康保険証)",
+        "Tiket kereta"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-18-01",
+      "minnaLevel": 1,
+      "chapter": 18,
+      "title": "Hobi Mengumpulkan Prangko & Belajar Kanji",
+      "subtitle": "Bab 18 • Bentuk Kamus, Kemampuan & Hobi",
+      "sentences": [
+        {
+          "japanese": "日本へ来るまえに、私は大学で日本語を勉強しました。",
+          "furigana": "にほんへくるまえに、わたしはだいがくでにほんごをべんきょうしました。",
+          "meaning": "Sebelum datang ke Jepang, saya belajar bahasa Jepang di universitas."
+        },
+        {
+          "japanese": "私の趣味は古い切手を集めることです。",
+          "furigana": "わたしのしゅみはふるいきってをあつめることです。",
+          "meaning": "Hobi saya adalah mengumpulkan prangko lama."
+        },
+        {
+          "japanese": "今、ひらがなとカタカナを読むことができます。",
+          "furigana": "いま、ひらがなとカタカナをよむことができます。",
+          "meaning": "Sekarang saya sudah bisa membaca hiragana dan katakana."
+        },
+        {
+          "japanese": "まだなかなか難しい漢字を読むことができませんが、毎日寝るまえに練習しています。",
+          "furigana": "まだなかなかむずかしいかんじをよむことができませんが、まいにちねるまえにれんしゅうしています。",
+          "meaning": "Walaupun belum mudah membaca kanji yang sulit, setiap hari saya berlatih sebelum tidur."
+        }
+      ],
+      "question": "Apakah hobi penulis menurut bacaan di atas?",
+      "options": [
+        "Menunggang kuda di peternakan",
+        "Mengumpulkan prangko lama (古い切手)",
+        "Menulis buku harian sebelum tidur"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-19-01",
+      "minnaLevel": 1,
+      "chapter": 19,
+      "title": "Pengalaman Mendaki Gunung Fuji",
+      "subtitle": "Bab 19 • Bentuk-た, Pengalaman & Perubahan",
+      "sentences": [
+        {
+          "japanese": "私は去年、一度富士山に登ったことがあります。",
+          "furigana": "わたしはきょねん、いちどふじさんにのぼったことがあります。",
+          "meaning": "Tahun lalu saya pernah sekali mendaki Gunung Fuji."
+        },
+        {
+          "japanese": "とても高くて大変でしたが、上の景色はきれいでした。",
+          "furigana": "とてもたかくてたいへんでしたが、うえのけしきはきれいでした。",
+          "meaning": "Meskipun sangat tinggi dan melelahkan, pemandangan di atas indah."
+        },
+        {
+          "japanese": "休みの日は家で本を読んだり、お茶を習ったりしています。",
+          "furigana": "やすみのひはいえでほんをよんだり、おちゃをならったりしています。",
+          "meaning": "Pada hari libur saya antara lain membaca buku di rumah dan belajar upacara minum teh."
+        },
+        {
+          "japanese": "先生のおかげで、だんだんお茶が上手になりました。",
+          "furigana": "せんせいのおかげで、だんだんおちゃがじょうずになりました。",
+          "meaning": "Berkat guru saya, lama-kelamaan saya menjadi mahir dalam upacara minum teh."
+        }
+      ],
+      "question": "Berapa kalikah penulis pernah mendaki Gunung Fuji?",
+      "options": [
+        "Tidak pernah sekali pun",
+        "Pernah satu kali tahun lalu (一度)",
+        "Berkali-kali setiap musim panas"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-20-01",
+      "minnaLevel": 1,
+      "chapter": 20,
+      "title": "Obrolan Santai Dua Teman Kampus",
+      "subtitle": "Bab 20 • Percakapan Ragam Biasa (Futsuukei)",
+      "sentences": [
+        {
+          "japanese": "太郎：この間、僕のパソコンを修理したよ。物価は高いけど、駅前の店は安かった。",
+          "furigana": "たろう：このあいだ、ぼくのパソコンをしゅうりしたよ。ぶっかはたかいけど、えきまえのみせはやすかった。",
+          "meaning": "Taro: Tempo hari aku mereparasi komputerku lho. Biaya hidup memang mahal, tapi toko depan stasiun tadi murah."
+        },
+        {
+          "japanese": "次郎：よかったね。じゃあ、今はパソコンの調子がいい？",
+          "furigana": "じろう：よかったね。じゃあ、いまはパソコンのちょうしがいい？",
+          "meaning": "Jiro: Syukurlah ya. Kalau begitu sekarang kondisi komputernya baik?"
+        },
+        {
+          "japanese": "太郎：うん、もう大丈夫だよ。ところで、夏休みはどうするの？国へ帰るの？",
+          "furigana": "たろう：うん、もうだいじょうぶだよ。ところで、なつやすみはどうするの？くにへかえるの？",
+          "meaning": "Taro: Ya, sudah beres kok. Ngomong-ngomong, liburan musim panas rencanamu apa? Mau pulang ke negaramu?"
+        },
+        {
+          "japanese": "次郎：ううん、帰らない。あした図書館で日本の歴史の本を調べる。よかったら、君も来ない？",
+          "furigana": "じろう：ううん、かえらない。あしたとしょかんでにほんのれきしのほんをしらべる。よかったら、きみもこない？",
+          "meaning": "Jiro: Enggak, tidak pulang. Besok aku akan mencari tahu lewat buku sejarah Jepang di perpustakaan. Kalau berkenan, kamu mau ikut datang?"
+        }
+      ],
+      "question": "Mengapa Jiro mengajak Taro ke perpustakaan besok?",
+      "options": [
+        "Untuk mereparasi komputer di sana",
+        "Untuk mencari tahu isi buku sejarah Jepang",
+        "Untuk memesan tiket pulang ke negara asal"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-21-01",
+      "minnaLevel": 1,
+      "chapter": 21,
+      "title": "Opini Tentang Transportasi di Jepang",
+      "subtitle": "Bab 21 • Menyampaikan Pendapat & Kutipan",
+      "sentences": [
+        {
+          "japanese": "日本の交通について、私はとても便利だと思います。",
+          "furigana": "にほんのこうつうについて、わたしはとてもべんりだとおもいます。",
+          "meaning": "Mengenai transportasi di Jepang, saya berpendapat sangat praktis."
+        },
+        {
+          "japanese": "電車もバスもとても多いですから、毎日の生活の役に立ちます。",
+          "furigana": "でんしゃもバスもとてもおおいですから、まいにちのせいかつのやくにたちます。",
+          "meaning": "Karena kereta maupun bus sangat banyak, hal itu sangat bermanfaat untuk kehidupan sehari-hari."
+        },
+        {
+          "japanese": "しかし、朝のラッシュは大変で、少し不便だと言う人もいます。",
+          "furigana": "しかし、あさのラッシュはたいへんで、すこしふべんだというひともいます。",
+          "meaning": "Namun, ada juga orang yang mengatakan bahwa jam sibuk pagi berat dan agak merepotkan."
+        },
+        {
+          "japanese": "友だちのキムさんは「朝のラッシュは大変ですが、バスより電車のほうが速いと思います」と言いました。",
+          "furigana": "ともだちのキムさんは「あさのラッシュはたいへんですが、バスよりでんしゃのほうがはやいとおもいます」といいました。",
+          "meaning": "Teman saya Kim berkata, 'Jam sibuk pagi memang berat, tetapi saya rasa kereta lebih cepat daripada bus.'"
+        },
+        {
+          "japanese": "私も同じ意見です。",
+          "furigana": "わたしもおなじいけんです。",
+          "meaning": "Saya juga sependapat."
+        }
+      ],
+      "question": "Apakah pendapat Kim tentang kereta di pagi hari?",
+      "options": [
+        "Kereta tidak bermanfaat untuk kehidupan sehari-hari",
+        "Meskipun jam sibuk berat, kereta lebih cepat daripada bus",
+        "Bus jauh lebih cepat daripada kereta saat jam sibuk"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-22-01",
+      "minnaLevel": 1,
+      "chapter": 22,
+      "title": "Mencari Kamar Apartemen Baru",
+      "subtitle": "Bab 22 • Anak Kalimat Penjelas Kata Benda",
+      "sentences": [
+        {
+          "japanese": "私は今、駅から近くて、家賃が安いアパートを探しています。",
+          "furigana": "わたしはいま、えきからちかくて、やちんがやすいアパートをさがしています。",
+          "meaning": "Sekarang saya sedang mencari apartemen yang dekat dari stasiun dan sewa bulanannya murah."
+        },
+        {
+          "japanese": "きょう、不動産屋へ行って、静かで押し入れがある和室の部屋を見ました。",
+          "furigana": "きょう、ふどうさんやへいって、しずかでおしいれがあるわしつのへやをみました。",
+          "meaning": "Hari ini saya pergi ke agen properti dan melihat kamar bergaya Jepang yang tenang dan memiliki lemari oshiire."
+        },
+        {
+          "japanese": "ダイニングキッチンも広くて、とてもよかったです。",
+          "furigana": "ダイニングキッチンもひろくて、とてもよかったです。",
+          "meaning": "Dapur dan ruang makannya juga luas, sangat bagus."
+        },
+        {
+          "japanese": "きのう友達と見に行った部屋より、きょう見た部屋のほうがちょうどいいと思います。",
+          "furigana": "きのうともだちとみにいったへやより、きょうみたへやのほうがちょうどいいとおもいます。",
+          "meaning": "Dibandingkan kamar yang kemarin saya lihat bersama teman, saya rasa kamar yang dilihat hari ini lebih pas."
+        },
+        {
+          "japanese": "あしたは母に電話する約束がありますから、この部屋について話します。",
+          "furigana": "あしたはははにでんわするやくそくがありますから、このへやについてはなします。",
+          "meaning": "Besok saya ada janji menelepon ibu, jadi saya akan bercerita tentang kamar ini."
+        }
+      ],
+      "question": "Mengapa penulis memilih kamar yang dilihat hari ini?",
+      "options": [
+        "Karena kamar itu jauh dari stasiun",
+        "Karena tenang, ada oshiire, ruang tatami, dapur luas, dan terasa lebih pas",
+        "Karena di kamar itu tidak ada lemari penyimpanan"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-23-01",
+      "minnaLevel": 1,
+      "chapter": 23,
+      "title": "Membeli Tiket & Mencari Jalan di Jepang",
+      "subtitle": "Bab 23 • Keterangan Waktu (〜とき) & Hasil Pasti (〜と)",
+      "sentences": [
+        {
+          "japanese": "日本へ来たとき、電車に乗る方法がわかりませんでした。",
+          "furigana": "にほんへきたとき、でんしゃにのるほうほうがわかりませんでした。",
+          "meaning": "Ketika datang ke Jepang, saya tidak tahu cara naik kereta."
+        },
+        {
+          "japanese": "それで、駅で切符を買うとき、駅の人に聞きました。",
+          "furigana": "それで、えきできっぷをかうとき、えきのひとにききました。",
+          "meaning": "Karena itu, saat hendak membeli karcis di stasiun, saya bertanya kepada petugas stasiun."
+        },
+        {
+          "japanese": "駅の人は「お金を入れてボタンを押すと、切符とお釣りが出ますよ」と言いました。",
+          "furigana": "えきのひとは「おかねをいれてボタンをおすと、きっぷとおつりがでますよ」といいました。",
+          "meaning": "Petugas stasiun berkata, 'Kalau memasukkan uang dan menekan tombol, karcis dan uang kembaliannya keluar lho.'"
+        },
+        {
+          "japanese": "きのう、電気屋へ行くとき、大きい橋を渡りました。",
+          "furigana": "きのう、でんきやへいくとき、おおきいはしをわたりました。",
+          "meaning": "Kemarin ketika pergi ke toko elektronik, saya menyeberangi jembatan yang besar."
+        },
+        {
+          "japanese": "道がわからないとき、交番の人に聞きます。地図を見ると、すぐわかります。",
+          "furigana": "みちがわからないとき、こうばんのひとにききます。ちずをみると、すぐわかります。",
+          "meaning": "Saat tidak tahu jalan, saya bertanya kepada petugas pos polisi. Begitu melihat peta, langsung mengerti."
+        }
+      ],
+      "question": "Apa yang terjadi apabila memasukkan uang dan menekan tombol pada mesin tiket menurut petugas stasiun?",
+      "options": [
+        "Karcis dan uang kembalian keluar",
+        "Pintu peron otomatis terbuka",
+        "Mesin mengeluarkan bunyi keras"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "dk-24-01",
+      "minnaLevel": 1,
+      "chapter": 24,
+      "title": "Berwisata ke Kyoto Bersama Sato",
+      "subtitle": "Bab 24 • Memberi & Menerima Pertolongan",
+      "sentences": [
+        {
+          "japanese": "先週の日曜日、友達の佐藤さんが私を京都へ連れて行ってくれました。",
+          "furigana": "せんしゅうのにちようび、ともだちのさとうさんがわたしをきょうとへつれていってくれました。",
+          "meaning": "Hari Minggu minggu lalu, teman saya saudari Sato mengajak saya pergi ke Kyoto."
+        },
+        {
+          "japanese": "佐藤さんはいろいろなお寺を案内してくれました。",
+          "furigana": "さとうさんはいろいろなおてらをあんないしてくれました。",
+          "meaning": "Saudari Sato memandu saya berkeliling berbagai kuil."
+        },
+        {
+          "japanese": "そして、古いお寺の意味も丁寧に説明してくれました。",
+          "furigana": "そして、ふるいおてらのいみもていねいにせつめいしてくれました。",
+          "meaning": "Lalu ia juga menjelaskan makna kuil-kuil tua dengan saksama kepada saya."
+        },
+        {
+          "japanese": "私はお礼に、昼ごはんのあとで佐藤さんに抹茶のお菓子をあげました。",
+          "furigana": "わたしはおれいに、ひるごはんのあとでさとうさんにまっちゃのおかしをあげました。",
+          "meaning": "Sebagai ucapan terima kasih, setelah makan siang saya memberi saudari Sato kue camilan matcha."
+        },
+        {
+          "japanese": "とても楽しい一日でしたから、ぜひまた京都を案内してもらいたいです。",
+          "furigana": "とてもたのしいいちにちでしたから、ぜひまたきょうとをあんないしてもらいたいです。",
+          "meaning": "Karena harinya sangat menyenangkan, saya sangat ingin dipandu berkeliling Kyoto lagi olehnya."
+        }
+      ],
+      "question": "Apakah yang diberikan penulis kepada saudari Sato setelah makan siang?",
+      "options": [
+        "Buket bunga indah",
+        "Kue camilan matcha (お菓子)",
+        "Kartu perpustakaan"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-25-01",
+      "minnaLevel": 1,
+      "chapter": 25,
+      "title": "Pesta Perpisahan & Impian Masa Depan",
+      "subtitle": "Bab 25 • Pengandaian (〜たら) & Konsesif (〜ても)",
+      "sentences": [
+        {
+          "japanese": "来月、私は国へ帰ります。この間、クラスの友達が送別会を開いてくれました。",
+          "furigana": "らいげつ、わたしはくにへかえります。このあいだ、クラスのともだちがそうべつかいをひらいてくれました。",
+          "meaning": "Bulan depan saya pulang ke negara asal. Tempo hari teman-teman sekelas mengadakan pesta perpisahan untuk saya."
+        },
+        {
+          "japanese": "国へ帰ったら、大学の日本語の先生になりたいです。",
+          "furigana": "くにへかえったら、だいがくのにほんごのせんせいになりたいです。",
+          "meaning": "Setelah pulang ke negara asal nanti, saya ingin menjadi guru bahasa Jepang di universitas."
+        },
+        {
+          "japanese": "そして、チャンスがあったら、もう一度日本へ留学したいと思っています。",
+          "furigana": "そして、チャンスがあったら、もういちどにほんへりゅうがくしたいとおもっています。",
+          "meaning": "Lalu kalau ada kesempatan, saya berpikir ingin kuliah ke Jepang sekali lagi."
+        },
+        {
+          "japanese": "いくら仕事が忙しくても、日本の友達のことを忘れません。",
+          "furigana": "いくらしごとがいそがしくても、にほんのともだちのことをわすれません。",
+          "meaning": "Seberapa sibuk pun bekerja nanti, saya tidak akan melupakan teman-teman di Jepang."
+        },
+        {
+          "japanese": "みなさん、今までいろいろお世話になりました。どうぞお元気で。",
+          "furigana": "みなさん、いままでいろいろおせわになりました。どうぞおげんきで。",
+          "meaning": "Semuanya, terima kasih banyak atas segala bantuannya selama ini. Semoga sehat selalu."
+        }
+      ],
+      "question": "Apakah impian penulis setelah pulang ke negara asalnya?",
+      "options": [
+        "Membuka restoran Jepang di desa",
+        "Menjadi guru bahasa Jepang di universitas",
+        "Pindah tugas ke Kedutaan Besar"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-26-01",
+      "minnaLevel": 2,
+      "chapter": 26,
+      "title": "Aturan Membuang Sampah di Apartemen Baru",
+      "subtitle": "Bab 26 • Penjelasan (〜んです) & Meminta Saran",
+      "sentences": [
+        {
+          "japanese": "先週、新しいマンションに引っ越ししたんですが、ごみの出し方がまだよくわかりません。",
+          "furigana": "せんしゅう、あたらしいマンションにひっこししたんですが、ごみのだしかたがまだよくわかりません。",
+          "meaning": "Minggu lalu saya pindah ke apartemen baru, tetapi saya belum begitu paham cara membuang sampahnya."
+        },
+        {
+          "japanese": "それで、管理人さんに「すみませんが、瓶や缶はいつどこへ出したらいいですか」と聞きました。",
+          "furigana": "それで、かんりにんさんに「すみませんが、びんやかんはいつどこへだしたらいいですか」とききました。",
+          "meaning": "Karena itu saya bertanya kepada pengurus apartemen, 'Permisi, botol dan kaleng sebaiknya dibuang kapan dan ke mana ya?'"
+        },
+        {
+          "japanese": "管理人さんは「水曜日の朝、玄関の横の青い置き場に出してください」と教えてくれました。",
+          "furigana": "かんりにんさんは「すいようびのあさ、げんかんのよこのあおいおきばにだしてください」とおしえてくれました。",
+          "meaning": "Pengurus memberi tahu, 'Tolong keluarkan pada Rabu pagi di tempat pembuangan biru sebelah pintu masuk.'"
+        },
+        {
+          "japanese": "また、お湯が出ないときも管理人さんに「見に来ていただけませんか」と連絡することができます。",
+          "furigana": "また、おゆがでないときもかんりにんさんに「みにきていただけませんか」とれんらくすることができます。",
+          "meaning": "Selain itu, saat air panas tidak keluar pun saya bisa menghubungi pengurus untuk meminta tolong datang melihatnya."
+        },
+        {
+          "japanese": "とても親切な管理人さんですから、困ったとき何でも聞くことができます。",
+          "furigana": "とてもしんせつなかんりにんさんですから、こまったときなんでもきくことができます。",
+          "meaning": "Karena pengurusnya sangat ramah, saat mengalami kesulitan saya bisa menanyakan apa saja."
+        }
+      ],
+      "question": "Kapan dan di manakah botol kaca serta kaleng harus dibuang?",
+      "options": [
+        "Rabu pagi di tempat pembuangan biru samping pintu masuk",
+        "Senin sore di depan taman",
+        "Kapan saja di dalam lift"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "dk-27-01",
+      "minnaLevel": 2,
+      "chapter": 27,
+      "title": "Perkembangan Belajar & Perpustakaan Baru",
+      "subtitle": "Bab 27 • Kata Kerja Potensial & Fasilitas Baru",
+      "sentences": [
+        {
+          "japanese": "私は去年から日本語教室で勉強しています。",
+          "furigana": "わたしはきょねんからにほんごきょうしつでべんきょうしています。",
+          "meaning": "Saya belajar di kelas bahasa Jepang sejak tahun lalu."
+        },
+        {
+          "japanese": "今はひらがなとカタカナが全部読めます。漢字も百ぐらい書けます。",
+          "furigana": "いまはひらがなとカタカナがぜんぶよめます。かんじもひゃくぐらいかけます。",
+          "meaning": "Sekarang saya bisa membaca semua hiragana dan katakana. Kanji pun bisa menulis sekitar seratus huruf."
+        },
+        {
+          "japanese": "しかし、日本語の新聞はまだほとんど読めません。辞書を使わなければなりません。",
+          "furigana": "しかし、にほんごのしんぶんはまだほとんどよめません。じしょをつかわなければなりません。",
+          "meaning": "Namun, koran berbahasa Jepang hampir belum bisa saya baca. Saya harus memakai kamus."
+        },
+        {
+          "japanese": "先月、家の近くに大きい図書館ができました。そこでは日本の古い映画も見られます。",
+          "furigana": "せんげつ、いえのちかくにおおきいとしょかんができました。そこではにほんのふるいえいがもみられます。",
+          "meaning": "Bulan lalu, di dekat rumah telah selesai dibangun perpustakaan besar. Di sana kita juga bisa menonton film lama Jepang."
+        },
+        {
+          "japanese": "いつか日本人の友達と自由に話したいです。",
+          "furigana": "いつかにほんじんのともだちとじゆうにはなしたいです。",
+          "meaning": "Suatu hari nanti saya ingin berbicara dengan bebas bersama teman-teman orang Jepang."
+        }
+      ],
+      "question": "Fasilitas baru apakah yang selesai dibangun dekat rumah penulis bulan lalu?",
+      "options": [
+        "Sekolah bahasa Inggris baru",
+        "Perpustakaan besar tempat bisa menonton film lama Jepang",
+        "Stasiun dan toko furnitur baru"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-28-01",
+      "minnaLevel": 2,
+      "chapter": 28,
+      "title": "Kuliah Sambil Kerja Paruh Waktu",
+      "subtitle": "Bab 28 • Aktivitas Bersamaan (ながら) & Alasan Jamak (し)",
+      "sentences": [
+        {
+          "japanese": "私は今、コンビニでアルバイトをしながら、日本の大学に通っています。",
+          "furigana": "わたしはいま、コンビニでアルバイトをしながら、にほんのだいがくにかよっています。",
+          "meaning": "Sekarang saya berkuliah di universitas Jepang sambil bekerja paruh waktu di minimarket."
+        },
+        {
+          "japanese": "仕事は少し大変ですが、先輩は優しいし、給料もいいです。",
+          "furigana": "しごとはすこしたいへんですが、せんぱいはやさしいし、きゅうりょうもいいです。",
+          "meaning": "Pekerjaannya agak berat, tetapi seniornya ramah dan gajinya juga bagus."
+        },
+        {
+          "japanese": "それに、毎日お客さんと日本語で会話ができます。",
+          "furigana": "それに、まいにちおきゃくさんとにほんごでかいわができます。",
+          "meaning": "Selain itu, setiap hari saya bisa bercakap-cakap dalam bahasa Jepang dengan pelanggan."
+        },
+        {
+          "japanese": "休みにはたいていお茶を飲みながら、日本の小説を読んでいます。",
+          "furigana": "やすみにはたいていおちゃをのみながら、にほんのしょうせつをよんでいます。",
+          "meaning": "Saat hari libur biasanya saya membaca novel Jepang sambil minum teh."
+        },
+        {
+          "japanese": "それで、日本語の力もだんだん強くなりました。",
+          "furigana": "それで、にほんごのちからもだんだんつよくなりました。",
+          "meaning": "Karena itu, kemampuan bahasa Jepang saya pun berangsur-angsur menjadi semakin kuat."
+        }
+      ],
+      "question": "Bagaimana penulis menghabiskan waktu liburnya menurut bacaan di atas?",
+      "options": [
+        "Bekerja lembur seharian",
+        "Minum teh sambil membaca novel Jepang",
+        "Menari dan bernyanyi di pesta"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-29-01",
+      "minnaLevel": 2,
+      "chapter": 29,
+      "title": "Pagi Setelah Angin Topan",
+      "subtitle": "Bab 29 • Kondisi Benda (〜ている) & Bentuk 〜てしまう",
+      "sentences": [
+        {
+          "japanese": "きのうの夜、強い台風が来ました。今朝起きると、部屋の窓が少し開いていました。",
+          "furigana": "きのうのよる、つよいたいふうがきました。けさおきると、へやのまどがすこしあいていました。",
+          "meaning": "Tadi malam datang angin topan yang kencang. Begitu bangun pagi ini, jendela kamar dalam keadaan sedikit terbuka."
+        },
+        {
+          "japanese": "テーブルの上のコップが落ちて、割れていました。",
+          "furigana": "テーブルのうえのコップがおちて、われていました。",
+          "meaning": "Gelas di atas meja terjatuh dan pecah."
+        },
+        {
+          "japanese": "また、外を見ると、庭の大きい木の枝が二本折れていました。",
+          "furigana": "また、そとをみると、にわのおおきいきのえだがにほんおれていました。",
+          "meaning": "Selain itu saat melihat ke luar, dua dahan pohon besar di halaman patah."
+        },
+        {
+          "japanese": "停電でエレベーターも止まっていましたから、階段で一階へ降りました。",
+          "furigana": "ていでんでエレベーターもとまっていましたから、かいだんでいっかいへおりました。",
+          "meaning": "Karena lift juga berhenti akibat pemadaman listrik, saya turun ke lantai satu lewat tangga."
+        },
+        {
+          "japanese": "午後になって電気がつきましたから、すぐ部屋を掃除してしまいました。",
+          "furigana": "ごごになってでんきがつきましたから、すぐへやをそうじしてしまいました。",
+          "meaning": "Menjelang siang listrik kembali menyala, jadi saya langsung membereskan kebersihan kamar sampai tuntas."
+        }
+      ],
+      "question": "Mengapa penulis harus turun ke lantai satu menggunakan tangga?",
+      "options": [
+        "Karena sedang berolahraga pagi",
+        "Karena lift berhenti akibat pemadaman listrik",
+        "Karena kunci pintu hilang"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-30-01",
+      "minnaLevel": 2,
+      "chapter": 30,
+      "title": "Tas Darurat untuk Menghadapi Gempa",
+      "subtitle": "Bab 30 • Keadaan Terencana (てある) & Persiapan (ておく)",
+      "sentences": [
+        {
+          "japanese": "日本は地震が多い国ですから、家ではいろいろな準備がしてあります。",
+          "furigana": "にほんはじしんがおおいくにですから、いえではいろいろなじゅんびがしてあります。",
+          "meaning": "Karena Jepang adalah negara yang sering mengalami gempa bumi, di rumah berbagai persiapan telah ditata."
+        },
+        {
+          "japanese": "玄関の隅に大きい非常袋が置いてあります。",
+          "furigana": "げんかんのすみにおおきいひじょうぶくろがおいてあります。",
+          "meaning": "Di sudut pintu masuk telah diletakkan sebuah tas darurat yang besar."
+        },
+        {
+          "japanese": "その袋の中には飲料水や缶詰、それから懐中電灯が入れてあります。",
+          "furigana": "そのふくろのなかにはいんりょうすいやかんづめ、それからかいちゅうでんとうがいれてあります。",
+          "meaning": "Di dalam tas tersebut sudah dimasukkan air minum kemasan, makanan kaleng, serta lampu senter."
+        },
+        {
+          "japanese": "さらに、地震のときの避難場所も家族といっしょに調べておきました。",
+          "furigana": "さらに、じしんのときのひなんばしょもかぞくといっしょにしらべておきました。",
+          "meaning": "Terlebih lagi, tempat evakuasi saat gempa pun sudah saya cari tahu lebih dulu bersama keluarga."
+        },
+        {
+          "japanese": "もし地震が来ても、大丈夫です。非常袋はそのまま玄関に置いておきます。",
+          "furigana": "もしじしんがきても、だいじょうぶです。ひじょうぶくろはそのままげんかんにおいておきます。",
+          "meaning": "Kalaupun gempa datang, tidak masalah. Tas darurat tersebut saya biarkan tetap terpasang di pintu masuk."
+        }
+      ],
+      "question": "Di manakah tas darurat bencana (非常袋) ditempatkan di rumah penulis?",
+      "options": [
+        "Di dalam laci meja",
+        "Di sudut pintu masuk (玄関の隅)",
+        "Di samping tempat tidur"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-31-01",
+      "minnaLevel": 2,
+      "chapter": 31,
+      "title": "Rencana Kuliah Pascasarjana Setelah Lulus",
+      "subtitle": "Bab 31 • Bentuk Maksud (意向形) & Rencana",
+      "sentences": [
+        {
+          "japanese": "私は来年の三月に大学を卒業する予定です。",
+          "furigana": "わたしはらいねんのさんがつにだいがくをそつぎょうするよていです。",
+          "meaning": "Saya dijadwalkan lulus dari universitas pada bulan Maret tahun depan."
+        },
+        {
+          "japanese": "大学を卒業したら、日本の大学院に進学しようと思っています。",
+          "furigana": "だいがくをそつぎょうしたら、にほんのだいがくいんにしんがくしようとおもっています。",
+          "meaning": "Setelah lulus universitas nanti, saya berencana melanjutkan studi ke program pascasarjana di Jepang."
+        },
+        {
+          "japanese": "今、入学試験のために毎日図書館で勉強を続けています。",
+          "furigana": "いま、にゅうがくしけんのためにまいにちとしょかんでべんきょうをつづけています。",
+          "meaning": "Sekarang, demi ujian masuk saya terus melanjutkan belajar setiap hari di perpustakaan."
+        },
+        {
+          "japanese": "卒業しても、まだすぐには国へ帰らないつもりです。",
+          "furigana": "そつぎょうしても、まだすぐにはくにへかえらないつもりです。",
+          "meaning": "Meskipun sudah lulus nanti, saya berencana belum akan langsung pulang ke negara asal."
+        },
+        {
+          "japanese": "大学院の試験の申し込みは、まだしていません。来月インターネットでします。",
+          "furigana": "だいがくいんのしけんのもうしこみは、まだしていません。らいげつインターネットでします。",
+          "meaning": "Pendaftaran ujian pascasarjana belum saya lakukan. Bulan depan akan saya lakukan lewat internet."
+        }
+      ],
+      "question": "Apakah rencana penulis setelah lulus universitas tahun depan?",
+      "options": [
+        "Langsung pulang ke negara asal",
+        "Melanjutkan pendidikan ke program pascasarjana (大学院) di Jepang",
+        "Membuka kursus bahasa Jepang online"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-32-01",
+      "minnaLevel": 2,
+      "chapter": 32,
+      "title": "Prakiraan Cuaca & Menjaga Kesehatan",
+      "subtitle": "Bab 32 • Saran (ほうがいい) & Dugaan (でしょう / かもしれません)",
+      "sentences": [
+        {
+          "japanese": "天気予報で「夕方から強い風が吹くでしょう」と言っていました。",
+          "furigana": "てんきよほうで「ゆうがたからつよいかぜがふくでしょう」といっていました。",
+          "meaning": "Di prakiraan cuaca dikatakan, 'Kemungkinan mulai sore hari akan bertiup angin kencang.'"
+        },
+        {
+          "japanese": "夜遅く雨が降るかもしれませんから、出かけないほうがいいです。",
+          "furigana": "よるおそくあめがふるかもしれませんから、でかけないほうがいいです。",
+          "meaning": "Karena larut malam nanti mungkin turun hujan, sebaiknya jangan bepergian keluar."
+        },
+        {
+          "japanese": "また、最近寒くて、かぜをひく人が多いです。",
+          "furigana": "また、さいきんさむくて、かぜをひくひとがおおいです。",
+          "meaning": "Selain itu, belakangan ini dingin sehingga banyak orang terserang flu."
+        },
+        {
+          "japanese": "健康のために、十分寝て、毎日運動したほうがいいですよ。",
+          "furigana": "けんこうのために、じゅうぶんねて、まいにちうんどうしたほうがいいですよ。",
+          "meaning": "Demi kesehatan, sebaiknya tidur cukup dan berolahraga setiap hari lho."
+        },
+        {
+          "japanese": "あしたはきっと天気がよくなるでしょう。",
+          "furigana": "あしたはきっとてんきがよくなるでしょう。",
+          "meaning": "Besok cuaca pasti akan membaik."
+        }
+      ],
+      "question": "Mengapa dalam bacaan disarankan agar tidak pergi keluar nanti malam?",
+      "options": [
+        "Karena ada perbaikan jalan",
+        "Karena nanti malam mungkin turun hujan",
+        "Karena semua toko sudah tutup"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-33-01",
+      "minnaLevel": 2,
+      "chapter": 33,
+      "title": "Tata Tertib & Papan Tanda di Kebun Binatang",
+      "subtitle": "Bab 33 • Membaca Arti Tanda & Memahami Peraturan",
+      "sentences": [
+        {
+          "japanese": "きょう、クラスの友達と動物園へ行きました。",
+          "furigana": "きょう、クラスのともだちとどうぶつえんへいきました。",
+          "meaning": "Hari ini saya pergi ke kebun binatang bersama teman-teman sekelas."
+        },
+        {
+          "japanese": "入口に「飲食禁止」と書いてありました。",
+          "furigana": "いりぐちに「いんしょくきんし」とかいてありました。",
+          "meaning": "Di pintu masuk tertulis 'Inshoku Kinshi'."
+        },
+        {
+          "japanese": "それは「ここで食べたり飲んだりするな」という意味です。",
+          "furigana": "それは「ここでたべたりのんだりするな」といういみです。",
+          "meaning": "Itu berarti 'Jangan makan ataupun minum di sini'."
+        },
+        {
+          "japanese": "また、壊れた機械の横の紙は「使用禁止」と読みます。",
+          "furigana": "また、こわれたきかいのよこのかみは「しようきんし」とよみます。",
+          "meaning": "Selain itu, kertas di samping mesin yang rusak dibaca 'Shiyou Kinshi' (dilarang menggunakan)."
+        },
+        {
+          "japanese": "みんな規則を守って、静かに動物を見ました。",
+          "furigana": "みんなきそくをまもって、しずかにどうぶつをみました。",
+          "meaning": "Semua orang menaati peraturan dan melihat hewan dengan tenang."
+        }
+      ],
+      "question": "Apakah arti tanda '飲食禁止' (いんしょくきんし) di pintu masuk kebun binatang?",
+      "options": [
+        "Dilarang mengambil foto",
+        "Dilarang makan dan minum di sana",
+        "Hari ini tutup"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-34-01",
+      "minnaLevel": 2,
+      "chapter": 34,
+      "title": "Merakit Rak Buku Sesuai Buku Petunjuk",
+      "subtitle": "Bab 34 • Mengikuti Petunjuk (とおりに) & Urutan (あとで / ないで)",
+      "sentences": [
+        {
+          "japanese": "きのうの日曜日、新しい本棚を買いました。",
+          "furigana": "きのうのにちようび、あたらしいほんだなをかいました。",
+          "meaning": "Hari Minggu kemarin saya membeli rak buku baru."
+        },
+        {
+          "japanese": "まず説明書の図を見て、説明書のとおりに組み立てました。",
+          "furigana": "まずせつめいしょのずをみて、せつめいしょのとおりにくみたてました。",
+          "meaning": "Mula-mula saya melihat diagram buku petunjuk lalu merakitnya sesuai petunjuk tersebut."
+        },
+        {
+          "japanese": "そして、部屋を掃除したあとで、音楽を聞きながら本を並べました。",
+          "furigana": "そして、へやをそうじしたあとで、おんがくをききながらほんをならべました。",
+          "meaning": "Lalu setelah membersihkan kamar, saya menata buku sambil mendengarkan musik."
+        },
+        {
+          "japanese": "ゆうべは疲れましたから、テレビを見ないで早く寝ました。",
+          "furigana": "ゆうべはつかれましたから、テレビをみないではやくねました。",
+          "meaning": "Karena tadi malam kelelahan, saya tidur cepat tanpa menonton TV."
+        },
+        {
+          "japanese": "今朝は起きたあとで、顔を洗って、歯を磨きました。それから、しょうゆをつけて卵料理を食べました。",
+          "furigana": "けさはおきたあとで、かおをあらって、はをみがきました。それから、しょうゆをつけてたまごりょうりをたべました。",
+          "meaning": "Pagi ini setelah bangun tidur, saya mencuci muka lalu menggosok gigi. Setelah itu, saya makan masakan telur dengan membubuhkan kecap asin."
+        }
+      ],
+      "question": "Mengapa penulis tidur cepat tadi malam tanpa menonton TV?",
+      "options": [
+        "Karena sedang merakit rak buku sampai pagi",
+        "Karena kelelahan (疲れましたから)",
+        "Karena TV-nya rusak"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-35-01",
+      "minnaLevel": 2,
+      "chapter": 35,
+      "title": "Perubahan Musim & Tips Wisata Hemat",
+      "subtitle": "Bab 35 • Bentuk Syarat (〜ば) & Saran Topik (〜なら)",
+      "sentences": [
+        {
+          "japanese": "日本は春になれば、きれいな桜が咲きます。",
+          "furigana": "にほんははるになれば、きれいなさくらがさきます。",
+          "meaning": "Di Jepang, kalau memasuki musim semi, bunga sakura yang indah bermekaran."
+        },
+        {
+          "japanese": "秋になって涼しくなれば、山の葉の色が赤や黄色に変わります。",
+          "furigana": "あきになってすずしくなれば、やまのはのいろがあかやきいろにかわります。",
+          "meaning": "Kalau memasuki musim gugur dan menjadi sejuk, warna daun di gunung berubah menjadi merah dan kuning."
+        },
+        {
+          "japanese": "旅行について詳しい友達に「安い旅行がしたいんですが、どうすればいいですか」と聞きました。",
+          "furigana": "りょこうについてくわしいともだちに「やすいりょこうがしたいんですが、どうすればいいですか」とききました。",
+          "meaning": "Saya bertanya kepada teman yang paham betul tentang wisata, 'Saya ingin wisata yang hemat, bagaimana sebaiknya ya?'"
+        },
+        {
+          "japanese": "友達は「安い旅行なら、夜行バスを使えばいいですよ」と教えてくれました。",
+          "furigana": "ともだちは「やすいりょこうなら、やこうバスをつかえばいいですよ」とおしえてくれました。",
+          "meaning": "Teman memberi tahu saya, 'Kalau untuk wisata hemat, sebaiknya menggunakan bus malam saja lho.'"
+        },
+        {
+          "japanese": "日本の観光地は行けば行くほど、いろいろな文化を知ることができます。",
+          "furigana": "にほんのかんこうちはいけばいくほど、いろいろなぶんかをしることができます。",
+          "meaning": "Tempat-tempat wisata di Jepang semakin sering dikunjungi, semakin banyak budaya yang bisa kita kenal."
+        }
+      ],
+      "question": "Cara apakah yang disarankan oleh teman untuk melakukan perjalanan wisata yang hemat?",
+      "options": [
+        "Naik bus malam (夜行バス)",
+        "Menginap di hotel paling mahal",
+        "Pergi hanya pada musim panas"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "dk-36-01",
+      "minnaLevel": 2,
+      "chapter": 36,
+      "title": "Belajar Berenang & Pola Hidup Sehat",
+      "subtitle": "Bab 36 • Perubahan Kemampuan (ように) & Kebiasaan",
+      "sentences": [
+        {
+          "japanese": "私は去年まで全く泳げませんでした。",
+          "furigana": "わたしはきょねんまでまったくおよげませんでした。",
+          "meaning": "Sampai tahun lalu saya sama sekali tidak bisa berenang."
+        },
+        {
+          "japanese": "水泳ができるように、今年の四月から水泳教室に通い始めました。",
+          "furigana": "すいえいができるように、ことしのしがつからすいえいきょうしつにかよいはじめました。",
+          "meaning": "Supaya bisa berenang, sejak bulan April tahun ini saya mulai rutin pergi ke kelas renang."
+        },
+        {
+          "japanese": "毎週二回練習して、このごろやっと五十メートル泳げるようになりました。",
+          "furigana": "まいしゅうにかいれんしゅうして、このごろやっとごじゅうメートルおよげるようになりました。",
+          "meaning": "Dengan berlatih dua kali setiap minggu, belakangan ini akhirnya saya menjadi bisa berenang 50 meter."
+        },
+        {
+          "japanese": "また、かぜをひかないように、毎日早寝早起きをするようにしています。",
+          "furigana": "また、かぜをひかないように、まいにちはやねはやおきをするようにしています。",
+          "meaning": "Selain itu, supaya tidak terserang flu, setiap hari saya membiasakan diri tidur cepat dan bangun pagi."
+        },
+        {
+          "japanese": "来月は市民の大会に出るつもりです。",
+          "furigana": "らいげつはしみんのたいかいにでるつもりです。",
+          "meaning": "Bulan depan saya berencana mengikuti perlombaan warga kota."
+        }
+      ],
+      "question": "Sudah berapa jauh penulis bisa berenang akhir-akhir ini?",
+      "options": [
+        "Belum bisa berenang sama sekali",
+        "Sudah bisa berenang 50 meter",
+        "Sudah bisa berenang 500 meter"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-37-01",
+      "minnaLevel": 2,
+      "chapter": 37,
+      "title": "Sejarah Kuil Emas Kinkaku-ji di Kyoto",
+      "subtitle": "Bab 37 • Kalimat Pasif (受身形) & Fakta Sejarah",
+      "sentences": [
+        {
+          "japanese": "京都の金閣寺には、世界中から大勢の人が見に来ます。",
+          "furigana": "きょうとのきんかくじには、せかいじゅうからおおぜいのひとがみにきます。",
+          "meaning": "Ke Kuil Kinkaku-ji di Kyoto datang banyak sekali pengunjung dari seluruh dunia."
+        },
+        {
+          "japanese": "この美しい建物は、十四世紀に建てられました。",
+          "furigana": "このうつくしいたてものは、じゅうよんせいきにたてられました。",
+          "meaning": "Bangunan yang indah ini dibangun pada abad ke-14."
+        },
+        {
+          "japanese": "しかし、一九五〇年に一度火事で焼けてしまいました。",
+          "furigana": "しかし、せんきゅうひゃくごじゅうねんにいちどかじでやけてしまいました。",
+          "meaning": "Namun, pada tahun 1950 bangunan ini pernah terbakar oleh kebakaran."
+        },
+        {
+          "japanese": "その後、一九五五年にまた同じ形で新しく作られました。",
+          "furigana": "そのご、せんきゅうひゃくごじゅうごねんにまたおなじかたちであたらしくつくられました。",
+          "meaning": "Setelah itu, pada tahun 1955 dibuat kembali dengan bentuk yang sama seperti baru."
+        },
+        {
+          "japanese": "今では日本の有名な世界遺産で、毎年たくさんの人に守られています。",
+          "furigana": "いまではにほんのゆうめいなせかいいさんで、まいとしたくさんのひとにまもられています。",
+          "meaning": "Kini tempat ini menjadi Warisan Dunia terkenal di Jepang dan dilindungi oleh banyak orang setiap tahunnya."
+        }
+      ],
+      "question": "Mengapa Kuil Kinkaku-ji dibangun ulang pada tahun 1955?",
+      "options": [
+        "Karena pernah terbakar pada tahun 1950",
+        "Karena rusak oleh angin topan",
+        "Karena terlalu kecil untuk pengunjung"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "dk-38-01",
+      "minnaLevel": 2,
+      "chapter": 38,
+      "title": "Saudari Kembar & Hobi yang Berbeda",
+      "subtitle": "Bab 38 • Nominalisasi Kata Kerja (〜のは / 〜のが / 〜のを)",
+      "sentences": [
+        {
+          "japanese": "私の姉と私は双子の姉妹です。",
+          "furigana": "わたしのあねとわたしはふたごのしまいです。",
+          "meaning": "Kakak perempuan saya dan saya adalah saudari kembar."
+        },
+        {
+          "japanese": "私が生まれたのは小さな海の町の病院です。",
+          "furigana": "わたしがうまれたのはちいさなうみのまちのびょういんです。",
+          "meaning": "Tempat saya dilahirkan adalah rumah sakit di sebuah kota pesisir yang kecil."
+        },
+        {
+          "japanese": "二人は顔がよく似ていますが、好きなことは違います。",
+          "furigana": "ふたりはかおがよくにていますが、すきなことはちがいます。",
+          "meaning": "Kami berdua wajahnya sangat mirip, tetapi hal yang kami sukai berbeda."
+        },
+        {
+          "japanese": "私は庭で花を育てるのが好きですが、姉は海岸を走るのが大好きです。",
+          "furigana": "わたしはにわではなをそだてるのがすきですが、あねはかいがんをはしるのがだいすきです。",
+          "meaning": "Saya suka merawat bunga di halaman, sedangkan kakak perempuan saya sangat suka berlari di tepi pantai."
+        },
+        {
+          "japanese": "休みの日に一緒にケーキを作るのはとても楽しいです。",
+          "furigana": "やすみのひにいっしょにケーキをつくるのはとてもたのしいです。",
+          "meaning": "Membuat kue bersama pada hari libur terasa sangat menyenangkan."
+        }
+      ],
+      "question": "Apakah kegiatan yang sangat disukai oleh kakak perempuan penulis?",
+      "options": [
+        "Merawat bunga di taman",
+        "Berlari di tepi pantai (海岸を走る)",
+        "Menggambar bersama teman"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-39-01",
+      "minnaLevel": 2,
+      "chapter": 39,
+      "title": "Kecelakaan Truk di Tengah Perjalanan",
+      "subtitle": "Bab 39 • Penyebab Kejadian (〜て / で / 〜ので)",
+      "sentences": [
+        {
+          "japanese": "きのう学校へ行く途中で、大きなトラックの事故を見ました。",
+          "furigana": "きのうがっこうへいくとちゅうで、おおきなトラックのじこをみました。",
+          "meaning": "Kemarin di tengah perjalanan menuju sekolah, saya melihat kecelakaan truk besar."
+        },
+        {
+          "japanese": "私はその事故を見て、とてもびっくりしました。",
+          "furigana": "わたしはそのじこをみて、とてもびっくりしました。",
+          "meaning": "Melihat kecelakaan tersebut, saya menjadi sangat terkejut."
+        },
+        {
+          "japanese": "道が込んでいて、バスが動かなかったので、歩いて駅へ行きました。",
+          "furigana": "みちがこんでいて、バスがうごかなかったので、あるいてえきへいきました。",
+          "meaning": "Karena jalanan macet dan bus tidak bergerak, saya pergi ke stasiun dengan berjalan kaki."
+        },
+        {
+          "japanese": "雨が降っていなかったので、あまり困りませんでした。",
+          "furigana": "あめがふっていなかったので、あまりこまりませんでした。",
+          "meaning": "Karena tidak turun hujan, saya tidak terlalu kerepotan."
+        },
+        {
+          "japanese": "教室に着いたあとで、友達がみんな元気だったので、ほっとしました。",
+          "furigana": "きょうしつについたあとで、ともだちがみんなげんきだったので、ほっとしました。",
+          "meaning": "Setelah tiba di ruang kelas, karena teman-teman semuanya sehat, saya pun merasa lega."
+        }
+      ],
+      "question": "Bagaimana penulis akhirnya pergi ke stasiun saat bus tidak bergerak?",
+      "options": [
+        "Memanggil taksi bersama teman",
+        "Berjalan kaki ke stasiun (歩いて)",
+        "Kembali pulang ke rumah"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-40-01",
+      "minnaLevel": 2,
+      "chapter": 40,
+      "title": "Persiapan Mengikuti Lomba Maraton",
+      "subtitle": "Bab 40 • Pertanyaan Sisipan (か / かどうか) & Mencoba (てみる)",
+      "sentences": [
+        {
+          "japanese": "来月、町で市民のマラソン大会があります。",
+          "furigana": "らいげつ、まちでしみんのマラソンたいかいがあります。",
+          "meaning": "Bulan depan ada perlombaan maraton warga di kota kami."
+        },
+        {
+          "japanese": "私は五キロのコースに出られるかどうか、まだわかりません。",
+          "furigana": "わたしはごキロのコースにでられるかどうか、まだわかりません。",
+          "meaning": "Saya belum tahu apakah saya bisa ikut rute 5 kilometer atau tidak."
+        },
+        {
+          "japanese": "それで、まず自分の体力と体重を測ってから、公園を少し走ってみます。",
+          "furigana": "それで、まずじぶんのたいりょくとたいじゅうをはかってから、こうえんをすこしはしってみます。",
+          "meaning": "Karena itu, mula-mula saya mengukur stamina dan berat badan sendiri dulu, lalu mencoba berlari sebentar di taman."
+        },
+        {
+          "japanese": "大会に何人以上参加するかも、申し込みの前にもう一度確かめます。",
+          "furigana": "たいかいになんにんいじょうさんかするかも、もうしこみのまえにもういちどたしかめます。",
+          "meaning": "Berapa orang atau lebih yang ikut lomba pun akan saya pastikan sekali lagi sebelum mendaftar."
+        },
+        {
+          "japanese": "最後まで走れるかどうかわかりませんが、一生懸命やってみます。",
+          "furigana": "さいごまではしれるかどうかわかりませんが、いっしょうけんめいやってみます。",
+          "meaning": "Saya belum tahu apakah bisa berlari sampai selesai atau tidak, tetapi saya akan mencoba melakukannya dengan sekuat tenaga."
+        }
+      ],
+      "question": "Apakah yang penulis lakukan terlebih dahulu sebelum mencoba berlari di taman?",
+      "options": [
+        "Mengukur tinggi gedung dan panjang jalan",
+        "Mengukur stamina dan berat badan sendiri",
+        "Membeli sepatu baru bersama teman"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-41-01",
+      "minnaLevel": 2,
+      "chapter": 41,
+      "title": "Rasa Terima Kasih & Merawat Hewan di Rumah",
+      "subtitle": "Bab 41 • Memberi & Menerima Sopan (いただきます / くださいます / やります)",
+      "sentences": [
+        {
+          "japanese": "先週、部長の奥さんから子どものおもちゃをいただきました。",
+          "furigana": "せんしゅう、ぶちょうのおくさんからこどものおもちゃをいただきました。",
+          "meaning": "Minggu lalu saya menerima mainan anak dari istri kepala departemen."
+        },
+        {
+          "japanese": "また、会社が忙しいとき、佐藤課長が車で駅まで送ってくださいました。",
+          "furigana": "また、かいしゃがいそがしいとき、さとうかちょうがくるまでえきまでおくってくださいました。",
+          "meaning": "Selain itu, ketika kantor sedang sibuk, Kepala Seksi Sato berbaik hati mengantarkan saya sampai stasiun dengan mobil."
+        },
+        {
+          "japanese": "みんなが親切にしてくれたので、とても助かりました。",
+          "furigana": "みんながしんせつにしてくれたので、とてもたすかりました。",
+          "meaning": "Karena semua orang bersikap ramah membantu, saya merasa sangat tertolong."
+        },
+        {
+          "japanese": "私の家では小さい犬を飼っていて、毎日子どもたちがえさをやっています。",
+          "furigana": "わたしのいえではちいさいいぬをかっていて、まいにちこどもたちがえさをやっています。",
+          "meaning": "Di rumah saya kami memelihara anjing kecil, dan setiap hari anak-anak memberinya makan."
+        },
+        {
+          "japanese": "週末には子どもたちに日本の昔話の絵本を読んでやります。",
+          "furigana": "しゅうまつにはこどもたちににほんのむかしばなしのえほんをよんでやります。",
+          "meaning": "Pada akhir pekan saya membacakan buku cerita bergambar dongeng Jepang untuk anak-anak."
+        }
+      ],
+      "question": "Apakah yang dilakukan Kepala Seksi Sato ketika kantor sedang sibuk?",
+      "options": [
+        "Membacakan buku cerita bergambar untuk anak",
+        "Mengantarkan penulis sampai ke stasiun dengan mobil",
+        "Memberi mainan anak-anak"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-42-01",
+      "minnaLevel": 2,
+      "chapter": 42,
+      "title": "Kegunaan Kain Tradisional Furoshiki & Ketel",
+      "subtitle": "Bab 42 • Tujuan (ために) & Kegunaan / Kebutuhan (のに)",
+      "sentences": [
+        {
+          "japanese": "日本には「ふろしき」という伝統的なものがあります。",
+          "furigana": "にほんには「ふろしき」というでんとうてきなものがあります。",
+          "meaning": "Di Jepang terdapat benda tradisional yang disebut 'furoshiki'."
+        },
+        {
+          "japanese": "ふろしきはいろいろな物を包むのに使います。",
+          "furigana": "ふろしきはいろいろなものをつつむのにつかいます。",
+          "meaning": "Furoshiki digunakan untuk membungkus berbagai macam barang."
+        },
+        {
+          "japanese": "大きい箱も小さい本も包むことができるので、とても役に立ちます。",
+          "furigana": "おおきいはこもちいさいほんもつつむことができるので、とてもやくにたちます。",
+          "meaning": "Karena bisa membungkus kotak besar maupun buku kecil, benda ini sangat bermanfaat."
+        },
+        {
+          "japanese": "また、お湯を沸かすのにやかんを使う人も多いです。",
+          "furigana": "また、おゆをわかすのにやかんをつかうひともおおいです。",
+          "meaning": "Selain itu, banyak pula orang yang memakai ketel untuk merebus air panas."
+        },
+        {
+          "japanese": "料理を準備するのにあまり時間がかからないように、便利な道具を使っています。",
+          "furigana": "りょうりをじゅんびするのにあまりじかんがかからないように、べんりなどうぐをつかっています。",
+          "meaning": "Supaya persiapan memasak tidak memakan waktu terlalu lama, kita menggunakan alat-alat yang praktis."
+        }
+      ],
+      "question": "Digunakan untuk apakah kain 'ふろしき' menurut bacaan di atas?",
+      "options": [
+        "Untuk merebus air panas",
+        "Untuk membungkus berbagai ukuran barang",
+        "Untuk menghitung biaya belanja"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-43-01",
+      "minnaLevel": 2,
+      "chapter": 43,
+      "title": "Toko Kue Baru di Dekat Stasiun",
+      "subtitle": "Bab 43 • Kesan Tampilan (〜そうです) & Pergi Kembali (〜てきます)",
+      "sentences": [
+        {
+          "japanese": "きょう、駅の近くに新しいケーキ屋さんが開いたので、行ってみました。",
+          "furigana": "きょう、えきのちかくにあたらしいケーキやさんがひらいたので、いってみました。",
+          "meaning": "Hari ini toko kue baru dibuka di dekat stasiun, jadi saya mencoba pergi ke sana."
+        },
+        {
+          "japanese": "店に入ると、とてもいい雰囲気で、おいしそうなケーキがたくさん並んでいました。",
+          "furigana": "みせにはいると、とてもいいふんいきで、おいしそうなケーキがたくさんならんでいました。",
+          "meaning": "Begitu masuk toko, suasananya sangat nyaman dan berjajar banyak kue yang kelihatan lezat."
+        },
+        {
+          "japanese": "店員さんもみんな元気そうで、笑顔で働いていました。",
+          "furigana": "てんいんさんもみんなげんきそうで、えがおではたらいていました。",
+          "meaning": "Para pegawainya juga tampak bersemangat dan bekerja dengan wajah tersenyum."
+        },
+        {
+          "japanese": "値段は少し高そうでしたが、味はすごくよさそうでした。",
+          "furigana": "ねだんはすこしたかそうでしたが、あじはすごくよさそうでした。",
+          "meaning": "Harganya kelihatan agak mahal, tetapi rasanya tampak sangat enak."
+        },
+        {
+          "japanese": "家族も好きそうなので、ケーキを四つ買ってきます。",
+          "furigana": "かぞくもすきそうなので、ケーキをよっつかってきます。",
+          "meaning": "Karena keluargaku juga kelihatan bakal suka, saya pergi membeli empat buah kue lalu membawanya pulang."
+        }
+      ],
+      "question": "Bagaimanakah kesan penulis terhadap harga dan rasa kue di toko baru tersebut?",
+      "options": [
+        "Kelihatan murah dan kurang enak",
+        "Harganya kelihatan agak mahal, tetapi rasanya tampak sangat enak",
+        "Toko tersebut kelihatan tidak ramai dan membosankan"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-44-01",
+      "minnaLevel": 2,
+      "chapter": 44,
+      "title": "Makan Terlalu Banyak di Restoran & Jalan Licin",
+      "subtitle": "Bab 44 • Terlalu (すぎる), Mudah/Sulit (やすい/にくい) & Pilihan",
+      "sentences": [
+        {
+          "japanese": "きのうの夜、友達と有名なレストランへ行きました。",
+          "furigana": "きのうのよる、ともだちとゆうめいなレストランへいきました。",
+          "meaning": "Tadi malam saya pergi ke restoran terkenal bersama teman."
+        },
+        {
+          "japanese": "和食か洋食か、少し考えましたが、私は和食にしました。",
+          "furigana": "わしょくかようしょくか、すこしかんがえましたが、わたしはわしょくにしました。",
+          "meaning": "Saya sempat menimbang masakan Jepang atau Barat, lalu saya memilih masakan Jepang."
+        },
+        {
+          "japanese": "料理はとてもおいしかったですが、量が多すぎて全部食べられませんでした。",
+          "furigana": "りょうりはとてもおいしかったですが、りょうがおおすぎてぜんぶたべられませんでした。",
+          "meaning": "Masakannya sangat enak, tetapi porsinya terlalu banyak sehingga tidak bisa saya habiskan semuanya."
+        },
+        {
+          "japanese": "食事のあとで飲んだコーヒーは少し濃すぎました。",
+          "furigana": "しょくじのあとでのんだコーヒーはすこしこすぎました。",
+          "meaning": "Kopi yang diminum setelah makan terasa agak terlalu pekat."
+        },
+        {
+          "japanese": "きょうの道は雨でぬれて滑りやすいので、気をつけて帰ります。",
+          "furigana": "きょうのみちはあめでぬれてすべりやすいので、きをつけてかえります。",
+          "meaning": "Karena jalanan hari ini basah oleh hujan dan mudah membuat terpeleset, saya pulang dengan berhati-hati."
+        }
+      ],
+      "question": "Mengapa penulis tidak bisa menghabiskan seluruh makanannya di restoran?",
+      "options": [
+        "Karena rasanya terlalu pedas",
+        "Karena porsinya terlalu banyak (多すぎて)",
+        "Karena waktunya terlalu singkat"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-45-01",
+      "minnaLevel": 2,
+      "chapter": 45,
+      "title": "Jam Weker & Aturan Keterlambatan",
+      "subtitle": "Bab 45 • Kondisi Kasus (〜場合は) & Kontras Realita (〜のに)",
+      "sentences": [
+        {
+          "japanese": "私は朝、目覚まし時計を六時にセットしたのに、なかなか起きられません。",
+          "furigana": "わたしはあさ、めざましどけいをろくじにセットしたのに、なかなかおきられません。",
+          "meaning": "Pagi hari, padahal saya sudah menyetel jam weker ke pukul enam, saya tetap sulit bangun."
+        },
+        {
+          "japanese": "ゆうべも早く寝たのに、今朝も時間どおりに起きられませんでした。",
+          "furigana": "ゆうべもはやくねたのに、けさもじかんどおりにおきられませんでした。",
+          "meaning": "Padahal tadi malam saya sudah tidur cepat, pagi ini pun tetap tidak bisa bangun tepat waktu."
+        },
+        {
+          "japanese": "授業に遅刻する場合は、必ず学校に連絡しなければなりません。",
+          "furigana": "じゅぎょうにちこくするばあいは、かならずがっこうにれんらくしなければなりません。",
+          "meaning": "Apabila akan terlambat masuk pelajaran, wajib menghubungi pihak sekolah."
+        },
+        {
+          "japanese": "それで、駅まで走って、電車が来る一分前に着きました。",
+          "furigana": "それで、えきまではしって、でんしゃがくるいっぷんまえにつきました。",
+          "meaning": "Karena itu saya berlari sampai stasiun dan tiba satu menit sebelum kereta datang."
+        },
+        {
+          "japanese": "時計がちゃんと鳴ったのに起きられないのは、本当に困った悩みです。",
+          "furigana": "とけいがちゃんとなったのにおきられないのは、ほんとうにこまったなやみです。",
+          "meaning": "Padahal jamnya sudah berbunyi dengan benar tetapi tetap tidak bisa bangun, itu sungguh masalah yang merepotkan."
+        }
+      ],
+      "question": "Apa yang harus dilakukan siswa apabila akan terlambat masuk kelas?",
+      "options": [
+        "Mengisi formulir pengembalian biaya",
+        "Harus menghubungi pihak sekolah",
+        "Menyetel dua jam weker di kelas"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-46-01",
+      "minnaLevel": 2,
+      "chapter": 46,
+      "title": "Pindah Rumah & Paket Baru Tiba",
+      "subtitle": "Bab 46 • Titik Waktu (〜ところです / 〜ばかり) & Seharusnya (〜はずです)",
+      "sentences": [
+        {
+          "japanese": "私は先月、新しい町に引っ越ししたばかりです。",
+          "furigana": "わたしはせんげつ、あたらしいまちにひっこししたばかりです。",
+          "meaning": "Saya baru bulan lalu pindah ke kota baru."
+        },
+        {
+          "japanese": "きのうインターネットで本を注文しました。あしたの朝届くはずです。",
+          "furigana": "きのうインターネットでほんをちゅうもんしました。あしたのあさとどくはずです。",
+          "meaning": "Kemarin saya memesan buku lewat internet. Seharusnya tiba besok pagi."
+        },
+        {
+          "japanese": "さっき宅配便が来て、たった今荷物を受け取ったところです。",
+          "furigana": "さっきたくはいびんがきて、たったいまにもつをうけとったところです。",
+          "meaning": "Barusan kurir pengiriman datang, saya tepat baru saja menerima barang titipan tersebut."
+        },
+        {
+          "japanese": "今はちょうど机の上を整理しているところです。",
+          "furigana": "いまはちょうどつくえのうえをせいりしているところです。",
+          "meaning": "Sekarang saya tepat sedang merapikan bagian atas meja."
+        },
+        {
+          "japanese": "これから温かいお茶を入れて飲むところです。とても楽しみです。",
+          "furigana": "これからあたたかいおちゃをいれてのむところです。とてもたのしみです。",
+          "meaning": "Mulai sekarang saya baru mau menyeduh teh hangat lalu meminumnya. Sangat menyenangkan."
+        }
+      ],
+      "question": "Apakah yang tepat baru saja selesai dilakukan oleh penulis?",
+      "options": [
+        "Pindah rumah dua tahun lalu",
+        "Menerima paket kiriman kurir (荷物を受け取った)",
+        "Sudah selesai meminum teh hangat"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-47-01",
+      "minnaLevel": 2,
+      "chapter": 47,
+      "title": "Riset Kesehatan & Kabar Tetangga",
+      "subtitle": "Bab 47 • Kabar Informasi (〜そうです), Dugaan (〜ようです) & Indra",
+      "sentences": [
+        {
+          "japanese": "大学の先生の研究によると、よく笑う人は長生きするそうです。",
+          "furigana": "だいがくのせんせいのけんきゅうによると、よくわらうひとはながいきするそうです。",
+          "meaning": "Menurut penelitian dosen universitas, kabarnya orang yang sering tertawa akan berumur panjang."
+        },
+        {
+          "japanese": "きのうの夜、隣の部屋からとてもいいにおいがしました。",
+          "furigana": "きのうのよる、となりのへやからとてもいいにおいがしました。",
+          "meaning": "Tadi malam, dari kamar sebelah tercium aroma yang sangat sedap."
+        },
+        {
+          "japanese": "どうもおいしい料理を作っていたようです。",
+          "furigana": "どうもおいしいりょうりをつくっていたようです。",
+          "meaning": "Tampaknya dia sedang memasak masakan yang lezat."
+        },
+        {
+          "japanese": "それに、友達の話によると、山田さんは来月婚約するそうです。",
+          "furigana": "それに、ともだちのはなしによると、やまださんはらいげつこんやくするそうです。",
+          "meaning": "Selain itu, menurut cerita teman, kabarnya saudara Yamada akan bertunangan bulan depan."
+        },
+        {
+          "japanese": "とても人柄がいい人ですから、きっと幸せになるでしょう。",
+          "furigana": "とてもひとがらがいいひとですから、きっとしあわせになるでしょう。",
+          "meaning": "Karena dia adalah orang yang berwatak sangat baik, pasti akan bahagia."
+        }
+      ],
+      "question": "Menurut penelitian dosen universitas, orang yang bagaimana yang berumur panjang?",
+      "options": [
+        "Orang yang tinggal di kota besar",
+        "Orang yang sering tertawa (よく笑う人)",
+        "Orang yang jarang makan sayur"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-48-01",
+      "minnaLevel": 2,
+      "chapter": 48,
+      "title": "Kebebasan Memilih Sejak Kecil",
+      "subtitle": "Bab 48 • Kalimat Kausatif (使役形) & Pemberian Kebebasan",
+      "sentences": [
+        {
+          "japanese": "私の両親は、子どものころから私に好きなことをさせてくれました。",
+          "furigana": "わたしのりょうしんは、こどものころからわたしにすきなことをさせてくれました。",
+          "meaning": "Orang tua saya sejak saya kecil selalu mengizinkan saya melakukan hal yang saya sukai."
+        },
+        {
+          "japanese": "小学校のとき、私は自分からピアノと水泳を習いたいと言いました。",
+          "furigana": "しょうがっこうのとき、わたしはじぶんからピアノとすいえいをならいたいといいました。",
+          "meaning": "Saat SD, saya sendiri yang berkata ingin belajar piano dan berenang."
+        },
+        {
+          "japanese": "親はいつも私をいろいろな教室に通わせてくれました。",
+          "furigana": "おやはいつもわたしをいろいろなきょうしつにかよわせてくれました。",
+          "meaning": "Orang tua saya selalu menyekolahkan saya ke berbagai tempat kursus tersebut."
+        },
+        {
+          "japanese": "また、ペットの犬の世話も毎日私にさせました。",
+          "furigana": "また、ペットのいぬのせわもまいにちわたしにさせました。",
+          "meaning": "Selain itu, mereka juga menugaskan saya merawat anjing peliharaan setiap hari."
+        },
+        {
+          "japanese": "将来の仕事も、親は私に自由に選ばせてくれました。",
+          "furigana": "しょうらいのしごとも、おやはわたしにじゆうにえらばせてくれました。",
+          "meaning": "Pekerjaan masa depan pun, orang tua saya mengizinkan saya memilihnya dengan bebas."
+        }
+      ],
+      "question": "Mengapa penulis bisa belajar piano dan berenang sejak SD?",
+      "options": [
+        "Karena orang tua memaksanya belajar setiap hari",
+        "Karena orang tua mengizinkan dan menyekolahkannya sesuai keinginan sendiri",
+        "Karena sekolah mewajibkan kursus tersebut"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-49-01",
+      "minnaLevel": 2,
+      "chapter": 49,
+      "title": "Kuliah Umum Penulis Terkenal",
+      "subtitle": "Bab 49 • Bahasa Hormat (尊敬語) dalam Sambutan Resmi",
+      "sentences": [
+        {
+          "japanese": "きょうの講演の講師は、世界的な作家の山本先生でいらっしゃいます。",
+          "furigana": "きょうのこうえんのこうしは、せかいてきなさっかのやまもとせんせいでいらっしゃいます。",
+          "meaning": "Pembicara kuliah umum hari ini adalah Profesor Yamamoto, penulis berskala dunia."
+        },
+        {
+          "japanese": "先生は多くの有名な作品を書かれました。",
+          "furigana": "せんせいはおおくのゆうめいなさくひんをかかれました。",
+          "meaning": "Beliau telah menulis banyak sekali karya yang terkenal."
+        },
+        {
+          "japanese": "そして、去年すばらしい作品で受賞されました。",
+          "furigana": "そして、きょねんすばらしいさくひんでじゅしょうされました。",
+          "meaning": "Lalu pada tahun lalu beliau meraih penghargaan atas karya yang luar biasa."
+        },
+        {
+          "japanese": "先生は「これからもアジアの国々を旅行したい」とおっしゃいました。",
+          "furigana": "せんせいは「これからもアジアのくにぐにをりょこうしたい」とおっしゃいました。",
+          "meaning": "Beliau berkata, 'Ke depannya pun saya ingin berwisata ke negara-negara Asia.'"
+        },
+        {
+          "japanese": "会場の皆さんも、どうぞ先生のご講演をごゆっくりお楽しみください。",
+          "furigana": "かいじょうのみなさんも、どうぞせんせいのごこうえんをごゆっくりおたのしみください。",
+          "meaning": "Hadirin di aula sekalian, silakan menikmati ceramah dari beliau dengan tenang."
+        }
+      ],
+      "question": "Apakah yang dikatakan (おっしゃいました) Profesor Yamamoto dalam kuliah umum?",
+      "options": [
+        "Ingin beristirahat panjang di penginapan tradisional",
+        "Ingin berwisata ke negara-negara Asia ke depannya",
+        "Ingin berhenti menulis karya sastra"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "dk-50-01",
+      "minnaLevel": 2,
+      "chapter": 50,
+      "title": "Pesan Perpisahan & Terima Kasih dengan Kenjougo",
+      "subtitle": "Bab 50 • Bahasa Merendah (謙譲語) & Tutur Bisnis / Surat",
+      "sentences": [
+        {
+          "japanese": "佐藤先生、先日はお忙しいところ、お目にかかれてとてもうれしかったです。",
+          "furigana": "さとうせんせい、せんじつはおいそがしいところ、おめにかかれてとてもうれしかったです。",
+          "meaning": "Profesor Sato, beberapa hari lalu di tengah kesibukan Bapak/Ibu, saya sangat senang dapat bertemu langsung dengan Anda."
+        },
+        {
+          "japanese": "また、先生が書かれた本を毎日大切に拝見しております。",
+          "furigana": "また、せんせいがかかれたほんをまいにちたいせつにはいけんしております。",
+          "meaning": "Selain itu, buku yang Bapak/Ibu tulis setiap hari saya baca dengan penuh penghargaan."
+        },
+        {
+          "japanese": "わたくしは来月、家族と一緒に国へ帰る予定でございます。",
+          "furigana": "わたくしはらいげつ、かぞくといっしょにくにへかえるよていでございます。",
+          "meaning": "Bulan depan saya berencana pulang ke negara asal bersama keluarga."
+        },
+        {
+          "japanese": "また再来年、日本へまいりますので、ぜひ先生にお目にかかりたいと存じます。",
+          "furigana": "またさらいねん、にほんへまいりますので、ぜひせんせいにおめにかかりたいとぞんじます。",
+          "meaning": "Dua tahun lagi saya akan datang kembali ke Jepang, jadi saya sangat berharap dapat bertemu lagi dengan Bapak/Ibu."
+        },
+        {
+          "japanese": "今まで本当にありがとうございました。心から感謝いたします。",
+          "furigana": "いままでほんとうにありがとうございました。こころからかんしゃいたします。",
+          "meaning": "Terima kasih banyak atas segalanya selama ini. Saya mengucap syukur dari lubuk hati yang terdalam."
+        }
+      ],
+      "question": "Kapankah penulis berencana datang kembali ke Jepang?",
+      "options": [
+        "Dua minggu lagi (再来週)",
+        "Dua tahun lagi (再来年)",
+        "Setengah tahun lagi"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}
