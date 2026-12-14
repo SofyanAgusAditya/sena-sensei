@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -18,16 +18,39 @@ import { SpeakButton } from './SpeakButton';
 
 interface ChoukaiSessionViewProps {
   progress: UserProgress;
+  chapterFilter?: number;
   onBack: () => void;
   onMarkChoukaiComplete: (id: string) => void;
 }
 
 export function ChoukaiSessionView({
   progress,
+  chapterFilter,
   onBack,
   onMarkChoukaiComplete,
 }: ChoukaiSessionViewProps) {
-  const [selectedChapter, setSelectedChapter] = useState<number | 'all'>('all');
+  const availableChapters = useMemo(
+    () =>
+      Array.from(new Set(SESSIONS_DATA.choukai.map((c) => c.chapter))).sort(
+        (a, b) => a - b,
+      ),
+    [],
+  );
+
+  const [selectedChapter, setSelectedChapter] = useState<number | 'all'>(() =>
+    chapterFilter !== undefined && availableChapters.includes(chapterFilter)
+      ? chapterFilter
+      : 'all',
+  );
+
+  useEffect(() => {
+    setSelectedChapter(
+      chapterFilter !== undefined && availableChapters.includes(chapterFilter)
+        ? chapterFilter
+        : 'all',
+    );
+  }, [availableChapters, chapterFilter]);
+
   const [audioRate, setAudioRate] = useState<0.75 | 1.0>(() =>
     progress.speechRate <= 0.85 ? 0.75 : 1.0,
   );
@@ -36,14 +59,6 @@ export function ChoukaiSessionView({
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [shuffledOptionsMap] = useState(() =>
     buildShuffledOptionsMap(SESSIONS_DATA.choukai),
-  );
-
-  const availableChapters = useMemo(
-    () =>
-      Array.from(new Set(SESSIONS_DATA.choukai.map((c) => c.chapter))).sort(
-        (a, b) => a - b,
-      ),
-    [],
   );
 
   const items =

@@ -525,18 +525,85 @@ export function loadProgress(): UserProgress {
   }
 }
 
-export function saveProgress(progress: UserProgress): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-  } catch {
-    // Ignore storage quota errors cleanly
+export interface StorageQuotaWarning {
+  code: 'quota_exceeded' | 'write_failed';
+  storageKey: string;
+  message: string;
+  timestamp: number;
+}
+
+let activeStorageWarning: StorageQuotaWarning | null = null;
+const storageWarningListeners = new Set<() => void>();
+
+function notifyStorageWarningListeners(): void {
+  for (const listener of storageWarningListeners) {
+    listener();
   }
+}
+
+export function isQuotaExceededError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const candidate = err as { name?: unknown; code?: unknown };
+  return (
+    candidate.name === 'QuotaExceededError' ||
+    candidate.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+    candidate.code === 22 ||
+    candidate.code === 1014
+  );
+}
+
+export function reportStorageWriteError(storageKey: string, err: unknown): void {
+  const quotaExceeded = isQuotaExceededError(err);
+  activeStorageWarning = {
+    code: quotaExceeded ? 'quota_exceeded' : 'write_failed',
+    storageKey,
+    message: quotaExceeded
+      ? 'Penyimpanan browser penuh sehingga perubahan terbaru gagal disimpan. Segera lakukan Export Backup JSON atau hapus/ganti foto profil dengan ukuran lebih kecil.'
+      : 'Gagal menyimpan data ke penyimpanan browser. Segera lakukan Export Backup JSON agar progres belajarmu tetap aman.',
+    timestamp: Date.now(),
+  };
+  notifyStorageWarningListeners();
+}
+
+export function clearStorageWriteWarning(storageKey?: string): void {
+  if (!activeStorageWarning) return;
+  if (storageKey && activeStorageWarning.storageKey !== storageKey) return;
+  activeStorageWarning = null;
+  notifyStorageWarningListeners();
+}
+
+export function getStorageWriteWarning(): StorageQuotaWarning | null {
+  return activeStorageWarning;
+}
+
+export function subscribeStorageWriteWarning(listener: () => void): () => void {
+  storageWarningListeners.add(listener);
+  return () => {
+    storageWarningListeners.delete(listener);
+  };
+}
+
+export function safeLocalStorageSetItem(key: string, value: string): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    window.localStorage.setItem(key, value);
+    clearStorageWriteWarning(key);
+    return true;
+  } catch (err) {
+    reportStorageWriteError(key, err);
+    return false;
+  }
+}
+
+export function saveProgress(progress: UserProgress): void {
+  safeLocalStorageSetItem(STORAGE_KEY, JSON.stringify(progress));
 }
 
 export function validateAndParseBackup(
   rawJson: string,
-): { ok: true; data: UserProgress } | { ok: false; error: string } {
+):
+  | { ok: true; data: UserProgress; raw: Record<string, unknown> }
+  | { ok: false; error: string } {
   try {
     const parsed = JSON.parse(rawJson) as unknown;
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -557,7 +624,7 @@ export function validateAndParseBackup(
     }
 
     const normalized = normalizeProgress(obj);
-    return { ok: true, data: normalized };
+    return { ok: true, data: normalized, raw: obj };
   } catch {
     return {
       ok: false,

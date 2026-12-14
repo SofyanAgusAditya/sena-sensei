@@ -154,7 +154,7 @@ export function readJapaneseNumber(n: number): string {
 
 function buildBigNumberEntries(): NumberEntry[] {
   const featured: { val: number; note: string; traps: string[] }[] = [
-    { val: 300, note: '300 dibaca さんびゃく (rendaku)', traps: ['さんひゃく', 'さんぴゃく', 'さんびゃく'] },
+    { val: 300, note: '300 dibaca さんびゃく (rendaku)', traps: ['さんひゃく', 'さんぴゃく'] },
     { val: 600, note: '600 dibaca ろっぴゃく (sokuon + p)', traps: ['ろくひゃく', 'ろくびゃく', 'ろっひゃく'] },
     { val: 800, note: '800 dibaca はっぴゃく (sokuon + p)', traps: ['はちひゃく', 'はちぴゃく', 'はっびゃく'] },
     { val: 3000, note: '3000 dibaca さんぜん (rendaku z)', traps: ['さんせん', 'さっせん', 'さんじぇん'] },

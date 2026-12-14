@@ -4,6 +4,7 @@ import type {
   KanaStatRecord,
   KanaStatsMap,
 } from '../types/learning';
+import { safeLocalStorageSetItem } from '../utils/storage';
 
 export interface KanaCell {
   hiragana: string;
@@ -380,7 +381,7 @@ export function makeKanaStatKey(
   return `${script}:${kana}`;
 }
 
-function sanitizeKanaStats(raw: unknown): KanaStatsMap {
+export function sanitizeKanaStats(raw: unknown): KanaStatsMap {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
   const result: KanaStatsMap = {};
   for (const [key, value] of Object.entries(raw)) {
@@ -430,12 +431,7 @@ export function loadKanaStats(): KanaStatsMap {
 }
 
 export function saveKanaStats(stats: KanaStatsMap): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(KANA_STATS_STORAGE_KEY, JSON.stringify(stats));
-  } catch {
-    // Ignore storage quota errors
-  }
+  safeLocalStorageSetItem(KANA_STATS_STORAGE_KEY, JSON.stringify(stats));
 }
 
 export function clearKanaStats(): void {

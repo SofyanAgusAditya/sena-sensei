@@ -13,7 +13,7 @@ import type {
   VocabItem,
 } from '../types/learning';
 import { resolveSpeechText } from '../utils/speech';
-import { getLocalDateString } from '../utils/storage';
+import { getLocalDateString, safeLocalStorageSetItem } from '../utils/storage';
 
 export const SRS_STORAGE_KEY = 'nihongo_pwa_srs_v1';
 export const LEECH_WRONG_THRESHOLD = 4;
@@ -168,12 +168,7 @@ export function loadSrsState(): SrsStoreMap {
 }
 
 export function saveSrsState(map: SrsStoreMap): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(SRS_STORAGE_KEY, JSON.stringify(map));
-  } catch {
-    // Ignore storage quota errors
-  }
+  safeLocalStorageSetItem(SRS_STORAGE_KEY, JSON.stringify(map));
 }
 
 export function clearSrsState(): void {
@@ -185,14 +180,22 @@ export function clearSrsState(): void {
   }
 }
 
+export interface SrsRateOptions {
+  isRequeued?: boolean;
+}
+
 export function calculateNextSrsState(
   existing: SrsItemState | undefined,
   itemId: string,
   itemType: SrsItemType,
   rating: SrsRating,
+  options?: SrsRateOptions,
 ): SrsItemState {
   const today = getTodayDate();
   const base = existing ?? createInitialSrsItem(itemId, itemType, true);
+  if (options?.isRequeued) {
+    return base;
+  }
 
   let interval = base.interval;
   let easeFactor = base.easeFactor || 2.5;
@@ -253,8 +256,10 @@ export function calculateNextSrsState(
 export function previewIntervalLabel(
   existing: SrsItemState | undefined,
   rating: SrsRating,
+  options?: SrsRateOptions,
 ): string {
-  if (rating === 'again') return 'Ulangi (1 hr)';
+  if (rating === 'again') return 'Ulangi sesi';
+  if (options?.isRequeued) return 'Selesai sesi';
   const next = calculateNextSrsState(
     existing,
     existing?.itemId ?? 'tmp',
@@ -275,6 +280,32 @@ export function enrollSingleItem(
     ...map,
     [key]: createInitialSrsItem(itemId, itemType, true),
   };
+}
+
+/**
+ * Enroll multiple items of the same type in a single immutable update
+ * without overwriting any existing SRS progress.
+ */
+export function enrollMultipleItems(
+  map: SrsStoreMap,
+  itemIds: string[],
+  itemType: SrsItemType,
+): SrsStoreMap {
+  if (itemIds.length === 0) return map;
+  let next: SrsStoreMap | null = null;
+
+  for (const itemId of itemIds) {
+    const key = makeSrsKey(itemType, itemId);
+    const current = next ?? map;
+    if (!current[key]) {
+      if (!next) {
+        next = { ...map };
+      }
+      next[key] = createInitialSrsItem(itemId, itemType, true);
+    }
+  }
+
+  return next ?? map;
 }
 
 export function removeSrsItem(

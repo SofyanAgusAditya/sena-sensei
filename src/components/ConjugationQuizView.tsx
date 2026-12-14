@@ -614,7 +614,7 @@ export function ConjugationQuizView({
     const lastRecord = checked ? records[records.length - 1] : undefined;
 
     return (
-      <div className="max-w-2xl mx-auto pb-24 space-y-5">
+      <div className="max-w-2xl mx-auto pb-[calc(6rem+env(safe-area-inset-bottom))] space-y-5">
         <header className="flex items-center gap-3">
           <button
             type="button"
@@ -869,7 +869,7 @@ export function ConjugationQuizView({
         )}
 
         {/* Fixed Bottom Footer */}
-        <footer className="fixed bottom-0 inset-x-0 md:left-64 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-[#E2E8F0] dark:border-slate-800">
+        <footer className="fixed bottom-0 inset-x-0 md:left-64 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-[#E2E8F0] dark:border-slate-800 pb-[env(safe-area-inset-bottom)]">
           <div className="max-w-2xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
               Question {currentIndex + 1}/{questions.length}

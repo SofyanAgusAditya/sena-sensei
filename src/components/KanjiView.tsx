@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -10,6 +10,7 @@ import {
   Plus,
   Search,
   Trash2,
+  Undo2,
   X,
 } from 'lucide-react';
 import { makeSrsKey } from '../services/srsService';
@@ -21,8 +22,11 @@ interface KanjiViewProps {
   kanjiList: KanjiItem[];
   srsMap: SrsStoreMap;
   speechRate: number;
+  initialKanjiId?: string;
+  initialQuery?: string;
   onBack: () => void;
   onEnrollKanjiToSrs: (kanjiId: string) => void;
+  onEnrollKanjiListToSrs: (kanjiIds: string[]) => void;
   onAddCustomKanji: (item: Omit<KanjiItem, 'id' | 'isCustom'>) => void;
   onDeleteCustomKanji: (id: string) => void;
 }
@@ -30,17 +34,23 @@ interface KanjiViewProps {
 type LevelFilter = 'ALL' | KanjiLevel;
 const PAGE_SIZE = 60;
 
+type CanvasPoint = { x: number; y: number };
+type CanvasStroke = CanvasPoint[];
+
 function KanjiWritingCanvas({ character }: { character: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const strokesRef = useRef<CanvasStroke[]>([]);
   const isDrawingRef = useRef(false);
-  const lastPointRef = useRef<{ x: number; y: number } | null>(null);
+  const activePointerIdRef = useRef<number | null>(null);
   const [showGuide, setShowGuide] = useState(true);
-  const [hasStrokes, setHasStrokes] = useState(false);
+  const [strokeCount, setStrokeCount] = useState(0);
 
-  const setupCanvasResolution = () => {
+  const redrawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.max(1, Math.round(rect.width * dpr));
     const height = Math.max(1, Math.round(rect.height * dpr));
@@ -49,77 +59,174 @@ function KanjiWritingCanvas({ character }: { character: string }) {
       canvas.width = width;
       canvas.height = height;
     }
+
     const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = 8;
-      ctx.strokeStyle = '#0F172A';
+    if (!ctx) return;
+
+    const brushWidth = Math.max(6, Math.round((rect.width / 280) * 8));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = brushWidth;
+    ctx.strokeStyle = '#0F172A';
+    ctx.fillStyle = '#0F172A';
+
+    for (const stroke of strokesRef.current) {
+      if (stroke.length === 0) continue;
+      if (stroke.length === 1) {
+        const pt = stroke[0];
+        ctx.beginPath();
+        ctx.arc(
+          pt.x * rect.width,
+          pt.y * rect.height,
+          brushWidth / 2,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
+        continue;
+      }
+      ctx.beginPath();
+      ctx.moveTo(stroke[0].x * rect.width, stroke[0].y * rect.height);
+      for (let i = 1; i < stroke.length; i++) {
+        ctx.lineTo(stroke[i].x * rect.width, stroke[i].y * rect.height);
+      }
+      ctx.stroke();
     }
-  };
+  }, []);
 
   useEffect(() => {
-    setupCanvasResolution();
-    setHasStrokes(false);
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (canvas && ctx) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-  }, [character]);
+    if (!canvas) return;
 
-  const getLocalPoint = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return { x: 0, y: 0 };
-    const rect = canvas.getBoundingClientRect();
-    return {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => {
+        redrawCanvas();
+      });
+      observer.observe(canvas);
+    }
+
+    const handleResize = () => {
+      redrawCanvas();
     };
-  };
+
+    window.addEventListener('resize', handleResize);
+    const visualViewport = window.visualViewport;
+    visualViewport?.addEventListener('resize', handleResize);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', handleResize);
+      visualViewport?.removeEventListener('resize', handleResize);
+    };
+  }, [redrawCanvas]);
+
+  useEffect(() => {
+    strokesRef.current = [];
+    isDrawingRef.current = false;
+    activePointerIdRef.current = null;
+    setStrokeCount(0);
+    redrawCanvas();
+  }, [character, redrawCanvas]);
+
+  const getNormalizedPoint = (
+    e: React.PointerEvent<HTMLCanvasElement>,
+    rect: DOMRect,
+  ): CanvasPoint => ({
+    x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+    y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)),
+  });
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.preventDefault();
-    setupCanvasResolution();
+    if (isDrawingRef.current) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.setPointerCapture(e.pointerId);
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
 
-    const point = getLocalPoint(e);
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture is unsupported
+    }
+
+    const point = getNormalizedPoint(e, rect);
     isDrawingRef.current = true;
-    lastPointRef.current = point;
+    activePointerIdRef.current = e.pointerId;
+    strokesRef.current.push([point]);
+    setStrokeCount(strokesRef.current.length);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetWidth = Math.max(1, Math.round(rect.width * dpr));
+    const targetHeight = Math.max(1, Math.round(rect.height * dpr));
+
+    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+      redrawCanvas();
+      return;
+    }
 
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+      const brushWidth = Math.max(6, Math.round((rect.width / 280) * 8));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.arc(
+        point.x * rect.width,
+        point.y * rect.height,
+        brushWidth / 2,
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
     }
-    setHasStrokes(true);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!isDrawingRef.current || !lastPointRef.current) return;
+    if (!isDrawingRef.current || activePointerIdRef.current !== e.pointerId) {
+      return;
+    }
     e.preventDefault();
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
 
-    const point = getLocalPoint(e);
+    const currentStroke = strokesRef.current[strokesRef.current.length - 1];
+    if (!currentStroke) return;
+    const prevPoint = currentStroke[currentStroke.length - 1];
+    const point = getNormalizedPoint(e, rect);
+
+    if (Math.hypot(point.x - prevPoint.x, point.y - prevPoint.y) < 0.002) {
+      return;
+    }
+
+    currentStroke.push(point);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const brushWidth = Math.max(6, Math.round((rect.width / 280) * 8));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = brushWidth;
+    ctx.strokeStyle = '#0F172A';
     ctx.beginPath();
-    ctx.moveTo(lastPointRef.current.x, lastPointRef.current.y);
-    ctx.lineTo(point.x, point.y);
+    ctx.moveTo(prevPoint.x * rect.width, prevPoint.y * rect.height);
+    ctx.lineTo(point.x * rect.width, point.y * rect.height);
     ctx.stroke();
-
-    lastPointRef.current = point;
   };
 
   const stopDrawing = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!isDrawingRef.current) return;
+    if (!isDrawingRef.current || activePointerIdRef.current !== e.pointerId) {
+      return;
+    }
     isDrawingRef.current = false;
-    lastPointRef.current = null;
+    activePointerIdRef.current = null;
     try {
       canvasRef.current?.releasePointerCapture(e.pointerId);
     } catch {
@@ -127,15 +234,19 @@ function KanjiWritingCanvas({ character }: { character: string }) {
     }
   };
 
+  const handleUndo = () => {
+    if (strokesRef.current.length === 0) return;
+    strokesRef.current = strokesRef.current.slice(0, -1);
+    setStrokeCount(strokesRef.current.length);
+    redrawCanvas();
+  };
+
   const handleClear = () => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.restore();
-    setHasStrokes(false);
+    strokesRef.current = [];
+    isDrawingRef.current = false;
+    activePointerIdRef.current = null;
+    setStrokeCount(0);
+    redrawCanvas();
   };
 
   return (
@@ -148,7 +259,7 @@ function KanjiWritingCanvas({ character }: { character: string }) {
           </h3>
         </div>
         <span className="text-[11px] font-medium text-slate-400">
-          {hasStrokes ? 'Coba tulis berulang' : 'Gunakan jari atau mouse'}
+          {strokeCount > 0 ? `${strokeCount} goresan` : 'Gunakan jari atau mouse'}
         </span>
       </div>
 
@@ -219,15 +330,29 @@ function KanjiWritingCanvas({ character }: { character: string }) {
         />
       </div>
 
-      <div className="flex items-center justify-between gap-2 pt-1">
-        <button
-          type="button"
-          onClick={handleClear}
-          className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-100 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-600 active:scale-95 transition-all"
-        >
-          <Eraser className="w-3.5 h-3.5" />
-          <span>Bersihkan</span>
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleUndo}
+            disabled={strokeCount === 0}
+            aria-label="Urungkan goresan terakhir"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-100 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-600 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+          >
+            <Undo2 className="w-3.5 h-3.5" />
+            <span>Undo</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleClear}
+            disabled={strokeCount === 0}
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-100 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-600 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+          >
+            <Eraser className="w-3.5 h-3.5" />
+            <span>Bersihkan</span>
+          </button>
+        </div>
 
         <button
           type="button"
@@ -255,16 +380,52 @@ export function KanjiView({
   kanjiList,
   srsMap,
   speechRate,
+  initialKanjiId,
+  initialQuery,
   onBack,
   onEnrollKanjiToSrs,
+  onEnrollKanjiListToSrs,
   onAddCustomKanji,
   onDeleteCustomKanji,
 }: KanjiViewProps) {
   const [levelFilter, setLevelFilter] = useState<LevelFilter>('ALL');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery ?? '');
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
-  const [selectedKanji, setSelectedKanji] = useState<KanjiItem | null>(null);
+  const [selectedKanji, setSelectedKanji] = useState<KanjiItem | null>(() =>
+    initialKanjiId
+      ? (kanjiList.find((k) => k.id === initialKanjiId) ?? null)
+      : null,
+  );
   const [showAddModal, setShowAddModal] = useState(false);
+  const [bulkEnrollNotice, setBulkEnrollNotice] = useState<string | null>(null);
+  const bulkNoticeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (bulkNoticeTimerRef.current !== null) {
+        window.clearTimeout(bulkNoticeTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (initialKanjiId) {
+      const found = kanjiList.find((k) => k.id === initialKanjiId);
+      if (found) {
+        setSelectedKanji(found);
+      }
+    }
+  }, [initialKanjiId, kanjiList]);
+
+  useEffect(() => {
+    if (initialQuery !== undefined) {
+      setQuery(initialQuery);
+      setVisibleLimit(PAGE_SIZE);
+      if (!initialKanjiId) {
+        setSelectedKanji(null);
+      }
+    }
+  }, [initialQuery, initialKanjiId]);
 
   // Add Kanji form state
   const [formChar, setFormChar] = useState('');
@@ -314,6 +475,33 @@ export function KanjiView({
     () => filteredKanji.slice(0, visibleLimit),
     [filteredKanji, visibleLimit],
   );
+
+  const nonChapterKanjiInFilter = useMemo(
+    () => filteredKanji.filter((k) => k.chapter === undefined),
+    [filteredKanji],
+  );
+
+  const unenrolledNonChapterKanji = useMemo(
+    () =>
+      nonChapterKanjiInFilter.filter(
+        (k) => !srsMap[makeSrsKey('kanji', k.id)],
+      ),
+    [nonChapterKanjiInFilter, srsMap],
+  );
+
+  const handleBulkEnrollNonChapter = () => {
+    if (unenrolledNonChapterKanji.length === 0) return;
+    const count = unenrolledNonChapterKanji.length;
+    onEnrollKanjiListToSrs(unenrolledNonChapterKanji.map((k) => k.id));
+    if (bulkNoticeTimerRef.current !== null) {
+      window.clearTimeout(bulkNoticeTimerRef.current);
+    }
+    setBulkEnrollNotice(`${count} kanji non-bab berhasil dimasukkan ke SRS!`);
+    bulkNoticeTimerRef.current = window.setTimeout(() => {
+      bulkNoticeTimerRef.current = null;
+      setBulkEnrollNotice(null);
+    }, 4000);
+  };
 
   const handleSelectLevel = (lvl: LevelFilter) => {
     setLevelFilter(lvl);
@@ -668,6 +856,39 @@ export function KanjiView({
             )}
           </div>
         </div>
+
+        {/* Bulk SRS Enroll for Non-Chapter Kanji */}
+        {(nonChapterKanjiInFilter.length > 0 || bulkEnrollNotice) &&
+          (unenrolledNonChapterKanji.length > 0 ? (
+            <div className="rounded-2xl bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+              <div className="min-w-0 space-y-0.5">
+                <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">
+                  {unenrolledNonChapterKanji.length} kanji non-bab belum masuk SRS
+                </p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Kanji N5–N3 tanpa nomor bab tidak otomatis terdaftar saat menyelesaikan bab Minna.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleBulkEnrollNonChapter}
+                className="min-h-[44px] px-4 py-2.5 rounded-xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-xs hover:brightness-105 active:scale-[0.98] transition-all shrink-0"
+              >
+                <Plus className="w-4 h-4 shrink-0" />
+                <span>
+                  Masukkan Kanji Non-Bab ke SRS ({unenrolledNonChapterKanji.length})
+                </span>
+              </button>
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 px-3.5 py-2.5 flex items-center gap-2 text-emerald-800 dark:text-emerald-200">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span className="text-xs font-bold">
+                {bulkEnrollNotice ??
+                  `Semua ${nonChapterKanjiInFilter.length} kanji non-bab pada filter ini sudah terdaftar di SRS`}
+              </span>
+            </div>
+          ))}
 
         {/* Kanji Grid */}
         {filteredKanji.length > 0 ? (

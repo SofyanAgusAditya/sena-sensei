@@ -9,6 +9,7 @@ import type {
   VocabCategory,
   VocabItem,
 } from '../types/learning';
+import { safeLocalStorageSetItem } from './storage';
 
 export const CUSTOM_DATA_STORAGE_KEY = 'nihongo_pwa_custom_data_v1';
 
@@ -224,12 +225,7 @@ export function loadCustomData(): CustomLearningData {
 }
 
 export function saveCustomData(data: CustomLearningData): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(CUSTOM_DATA_STORAGE_KEY, JSON.stringify(data));
-  } catch {
-    // Ignore storage quota errors
-  }
+  safeLocalStorageSetItem(CUSTOM_DATA_STORAGE_KEY, JSON.stringify(data));
 }
 
 export function clearCustomData(): void {

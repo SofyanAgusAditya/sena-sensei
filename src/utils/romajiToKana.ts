@@ -300,7 +300,19 @@ export function convertRomajiToKana(
 
     // Nasal 'n' rules
     if (ch === 'n') {
-      if (nextChar === 'n' || nextChar === "'") {
+      if (nextChar === "'") {
+        out += nasalN;
+        i += 2;
+        continue;
+      }
+      if (nextChar === 'n') {
+        const thirdChar = lower[2] ?? '';
+        // Consume only the first n when followed by a vowel or y so the second n forms な/に/ぬ/ね/の/にゃ/にゅ/にょ
+        if (ASCII_VOWEL_RE.test(thirdChar) || thirdChar === 'y') {
+          out += nasalN;
+          i += 1;
+          continue;
+        }
         out += nasalN;
         i += 2;
         continue;
@@ -323,6 +335,7 @@ export function convertRomajiToKana(
 
     // Longest-match lookup (4 -> 3 -> 2 -> 1)
     let matchedLen = 0;
+    let matchedSlice = '';
     let matchedKana = '';
     const maxLen = Math.min(4, input.length - i);
     for (let len = maxLen; len >= 1; len--) {
@@ -330,12 +343,24 @@ export function convertRomajiToKana(
       const mapped = ROMAJI_TO_HIRAGANA[slice];
       if (mapped) {
         matchedLen = len;
+        matchedSlice = slice;
         matchedKana = mapped;
         break;
       }
     }
 
     if (matchedLen > 0) {
+      if (matchedSlice === 'wa') {
+        const nextAfter = (input[i + matchedLen] ?? '').toLowerCase();
+        const isWordEnd = !nextAfter || !ASCII_LETTER_RE.test(nextAfter);
+        const outHiragana = katakanaToHiragana(out);
+        if (
+          isWordEnd &&
+          (outHiragana.endsWith('こんにち') || outHiragana.endsWith('こんばん'))
+        ) {
+          matchedKana = 'は';
+        }
+      }
       out += formatKanaUnit(matchedKana, target);
       i += matchedLen;
       continue;
@@ -403,8 +428,14 @@ export function isTypingAnswerCorrect(
     const norm = normalizeJapaneseAnswer(rawVariant);
     if (norm) {
       userVariants.add(norm);
+      if (norm === 'こんにちわ') userVariants.add('こんにちは');
+      if (norm === 'こんばんわ') userVariants.add('こんばんは');
       const soft = stripSoftPunctuation(norm);
-      if (soft) userVariants.add(soft);
+      if (soft) {
+        userVariants.add(soft);
+        if (soft === 'こんにちわ') userVariants.add('こんにちは');
+        if (soft === 'こんばんわ') userVariants.add('こんばんは');
+      }
     }
   }
 

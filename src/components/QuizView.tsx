@@ -1294,7 +1294,7 @@ export function QuizView({
     })();
 
     return (
-      <div className="max-w-2xl mx-auto pb-24 space-y-5">
+      <div className="max-w-2xl mx-auto pb-[calc(6rem+env(safe-area-inset-bottom))] space-y-5">
         <div className="space-y-5">
           {/* Header Atas: X, Progress Bar + Combo Streak, XP Badge */}
           <header className="flex items-center gap-3">
@@ -1655,10 +1655,8 @@ export function QuizView({
                 )}
               </div>
 
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Tips: ketik dobel konsonan untuk っ (mis. <span className="font-jp font-semibold">gakkou</span>),{' '}
-                <span className="font-semibold">nn</span> atau <span className="font-semibold">n</span> sebelum konsonan untuk ん, dan{' '}
-                <span className="font-semibold">-</span> untuk bunyi panjang (ー).
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                Tips: ketik <span className="font-semibold">nn</span>/<span className="font-semibold">n&apos;</span> untuk ん, dobel konsonan untuk っ (<span className="font-jp font-semibold">gakkou</span>), <span className="font-semibold">-</span> untuk ー, dan serapan mis. <span className="font-semibold">thi</span> → <span className="font-jp font-semibold">ティ</span>.
               </p>
             </section>
           )}
@@ -1859,7 +1857,7 @@ export function QuizView({
         </div>
 
         {/* Fixed Bottom Footer */}
-        <footer className="fixed bottom-0 inset-x-0 md:left-64 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-[#E2E8F0] dark:border-slate-800">
+        <footer className="fixed bottom-0 inset-x-0 md:left-64 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-[#E2E8F0] dark:border-slate-800 pb-[env(safe-area-inset-bottom)]">
           <div className="max-w-2xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
               Question {currentIndex + 1}/{questions.length}

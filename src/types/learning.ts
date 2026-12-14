@@ -272,6 +272,6 @@ export type SubView =
   | { type: 'dokkai'; chapterFilter?: number }
   | { type: 'review'; maxCards?: number; mode?: 'standard' | 'leech' }
   | { type: 'stats' }
-  | { type: 'kanji' }
-  | { type: 'vocab' }
-  | { type: 'bunpo' };
+  | { type: 'kanji'; initialKanjiId?: string; initialQuery?: string }
+  | { type: 'vocab'; initialQuery?: string }
+  | { type: 'bunpo'; initialQuery?: string };

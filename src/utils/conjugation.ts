@@ -6,6 +6,7 @@ import type {
   VerbEntry,
   VerbGroup,
 } from '../types/learning';
+import { safeLocalStorageSetItem } from './storage';
 
 export const VERBS_LIST = verbsJson as VerbEntry[];
 export const CONJUGATION_STATS_STORAGE_KEY = 'sena_conjugation_stats_v1';
@@ -850,7 +851,7 @@ export function generateConjugationQuestions(params: {
     .map(({ verb, form }) => buildConjugationQuestion(verb, form));
 }
 
-function sanitizeConjugationStats(raw: unknown): ConjugationStatsMap {
+export function sanitizeConjugationStats(raw: unknown): ConjugationStatsMap {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
   const result: ConjugationStatsMap = {};
   for (const [key, value] of Object.entries(raw)) {
@@ -894,15 +895,10 @@ export function loadConjugationStats(): ConjugationStatsMap {
 }
 
 export function saveConjugationStats(stats: ConjugationStatsMap): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(
-      CONJUGATION_STATS_STORAGE_KEY,
-      JSON.stringify(stats),
-    );
-  } catch {
-    // Ignore storage quota errors
-  }
+  safeLocalStorageSetItem(
+    CONJUGATION_STATS_STORAGE_KEY,
+    JSON.stringify(stats),
+  );
 }
 
 export function clearConjugationStats(): void {

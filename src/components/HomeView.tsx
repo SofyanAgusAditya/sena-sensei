@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -10,6 +10,7 @@ import {
   HardDriveDownload,
   Headphones,
   RotateCcw,
+  Search,
   Sparkles,
   Timer,
   X,
@@ -37,6 +38,7 @@ import {
   shouldShowBackupReminder,
 } from '../utils/storage';
 import { JapanFlag } from './JapanFlag';
+import { SpeakButton } from './SpeakButton';
 
 interface HomeViewProps {
   progress: UserProgress;
@@ -59,6 +61,62 @@ function getDynamicGreeting(): { greeting: string; sub: string } {
   return { greeting: 'Selamat Malam', sub: 'こんばんは' };
 }
 
+type QuickSearchKind = 'vocab' | 'kanji' | 'bunpo';
+
+interface QuickSearchHit {
+  kind: QuickSearchKind;
+  id: string;
+  score: number;
+  badge: string;
+  title: string;
+  subReading?: string;
+  meaning: string;
+  speechText: string;
+  speechFurigana?: string;
+  targetView: SubView;
+}
+
+function scoreTextMatch(
+  rawQuery: string,
+  lowerQuery: string,
+  primaryFields: string[],
+  secondaryFields: string[],
+): number {
+  for (const field of primaryFields) {
+    if (!field) continue;
+    const lower = field.toLowerCase();
+    if (lower === lowerQuery || field === rawQuery) return 4;
+    if (lower.startsWith(lowerQuery)) return 3;
+    if (lower.includes(lowerQuery)) return 2;
+  }
+  for (const field of secondaryFields) {
+    if (!field) continue;
+    if (field.toLowerCase().includes(lowerQuery)) return 1;
+  }
+  return 0;
+}
+
+const QUICK_KIND_STYLES: Record<
+  QuickSearchKind,
+  { label: string; badgeClass: string }
+> = {
+  vocab: {
+    label: 'Kosakata',
+    badgeClass:
+      'bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300',
+  },
+  kanji: {
+    label: 'Kanji',
+    badgeClass:
+      'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300',
+  },
+  bunpo: {
+    label: 'Bunpou',
+    badgeClass:
+      'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300',
+  },
+};
+
 export function HomeView({
   progress,
   srsMap,
@@ -69,6 +127,7 @@ export function HomeView({
   onOpenBackupSection,
 }: HomeViewProps) {
   const { greeting, sub } = getDynamicGreeting();
+  const [quickQuery, setQuickQuery] = useState('');
   const [backupBannerDismissed, setBackupBannerDismissed] = useState<boolean>(
     () => {
       if (typeof window === 'undefined') return false;
@@ -142,6 +201,143 @@ export function HomeView({
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase() ?? '')
     .join('') || 'PN';
+
+  const trimmedQuickQuery = quickQuery.trim();
+  const quickSearchResult = useMemo(() => {
+    if (!trimmedQuickQuery) {
+      return null;
+    }
+
+    const lowerQuery = trimmedQuickQuery.toLowerCase();
+    const vocabHits: QuickSearchHit[] = [];
+    const kanjiHits: QuickSearchHit[] = [];
+    const bunpoHits: QuickSearchHit[] = [];
+
+    for (const v of dataPool.vocab) {
+      const score = scoreTextMatch(
+        trimmedQuickQuery,
+        lowerQuery,
+        [v.japanese, v.furigana, v.meaning],
+        v.notes ? [v.notes] : [],
+      );
+      if (score > 0) {
+        vocabHits.push({
+          kind: 'vocab',
+          id: v.id,
+          score,
+          badge: `Bab ${v.chapter}`,
+          title: v.japanese,
+          subReading: v.furigana !== v.japanese ? v.furigana : undefined,
+          meaning: v.meaning,
+          speechText: v.japanese,
+          speechFurigana: v.furigana,
+          targetView: { type: 'vocab', initialQuery: v.japanese },
+        });
+      }
+    }
+
+    for (const k of dataPool.kanji) {
+      const firstEx = k.examples[0];
+      const score = scoreTextMatch(
+        trimmedQuickQuery,
+        lowerQuery,
+        [k.character, k.meaning, ...k.onyomi, ...k.kunyomi],
+        k.examples.flatMap((ex) => [ex.word, ex.reading, ex.meaning]),
+      );
+      if (score > 0) {
+        const readings = [
+          ...k.onyomi.slice(0, 2),
+          ...k.kunyomi.slice(0, 2),
+        ].join('・');
+        kanjiHits.push({
+          kind: 'kanji',
+          id: k.id,
+          score,
+          badge: k.chapter ? `${k.level} • Bab ${k.chapter}` : k.level,
+          title: k.character,
+          subReading: readings || undefined,
+          meaning: k.meaning,
+          speechText: firstEx?.word ?? k.character,
+          speechFurigana:
+            firstEx?.reading ??
+            k.kunyomi[0]?.replace(/[()（）]/g, '') ??
+            k.onyomi[0],
+          targetView: { type: 'kanji', initialKanjiId: k.id },
+        });
+      }
+    }
+
+    for (const b of dataPool.bunpo) {
+      const firstEx = b.examples[0];
+      const score = scoreTextMatch(
+        trimmedQuickQuery,
+        lowerQuery,
+        [b.pattern, b.meaning],
+        [
+          b.explanation,
+          ...b.examples.flatMap((ex) => [
+            ex.japanese,
+            ex.furigana,
+            ex.meaning,
+          ]),
+        ],
+      );
+      if (score > 0) {
+        bunpoHits.push({
+          kind: 'bunpo',
+          id: b.id,
+          score,
+          badge: `Bab ${b.chapter}`,
+          title: b.pattern,
+          meaning: b.meaning,
+          speechText: firstEx?.japanese ?? b.pattern,
+          speechFurigana: firstEx?.furigana,
+          targetView: { type: 'bunpo', initialQuery: b.pattern },
+        });
+      }
+    }
+
+    vocabHits.sort((a, b) => b.score - a.score);
+    kanjiHits.sort((a, b) => b.score - a.score);
+    bunpoHits.sort((a, b) => b.score - a.score);
+
+    const preview: QuickSearchHit[] = [];
+    const buckets = [vocabHits, kanjiHits, bunpoHits];
+    const cursors = [0, 0, 0];
+
+    for (let i = 0; i < buckets.length; i++) {
+      const slice = buckets[i].slice(0, 3);
+      preview.push(...slice);
+      cursors[i] = slice.length;
+    }
+
+    while (preview.length < 8) {
+      let addedInRound = false;
+      for (let i = 0; i < buckets.length && preview.length < 8; i++) {
+        if (cursors[i] < buckets[i].length) {
+          preview.push(buckets[i][cursors[i]]);
+          cursors[i] += 1;
+          addedInRound = true;
+        }
+      }
+      if (!addedInRound) break;
+    }
+
+    return {
+      totalCount: vocabHits.length + kanjiHits.length + bunpoHits.length,
+      counts: {
+        vocab: vocabHits.length,
+        kanji: kanjiHits.length,
+        bunpo: bunpoHits.length,
+      },
+      shownCounts: {
+        vocab: cursors[0],
+        kanji: cursors[1],
+        bunpo: cursors[2],
+      },
+      preview,
+    };
+  }, [dataPool, trimmedQuickQuery]);
 
   return (
     <div className="space-y-6">
@@ -260,6 +456,162 @@ export function HomeView({
           </div>
         </section>
       )}
+
+      {/* Quick Search (Kosakata + Kanji + Bunpou) */}
+      <section aria-label="Pencarian cepat materi" className="space-y-2.5">
+        <div className="relative">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={quickQuery}
+            onChange={(e) => setQuickQuery(e.target.value)}
+            placeholder="Cari cepat kosakata, kanji, atau bunpou..."
+            aria-label="Cari cepat kosakata, kanji, atau bunpou"
+            className="w-full pl-10 pr-11 py-2.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#00BFA6]/50 focus:border-[#00BFA6]"
+          />
+          {quickQuery && (
+            <button
+              type="button"
+              onClick={() => setQuickQuery('')}
+              aria-label="Hapus pencarian cepat"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        {quickSearchResult && (
+          <div className="rounded-2xl bg-white dark:bg-slate-800/95 border border-[#E2E8F0] dark:border-slate-700/80 shadow-sm overflow-hidden">
+            <div className="px-3.5 py-2 bg-slate-50/90 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-2 flex-wrap text-[11px]">
+              <span className="font-bold text-slate-700 dark:text-slate-200">
+                {quickSearchResult.totalCount > 0
+                  ? `Ditemukan ${quickSearchResult.totalCount} hasil`
+                  : `Tidak ada hasil untuk "${trimmedQuickQuery}"`}
+              </span>
+              {quickSearchResult.totalCount > 0 && (
+                <div className="flex items-center gap-1.5 flex-wrap text-slate-500 dark:text-slate-400 font-semibold">
+                  <span>Kosakata {quickSearchResult.counts.vocab}</span>
+                  <span>•</span>
+                  <span>Kanji {quickSearchResult.counts.kanji}</span>
+                  <span>•</span>
+                  <span>Bunpou {quickSearchResult.counts.bunpo}</span>
+                </div>
+              )}
+            </div>
+
+            {quickSearchResult.preview.length > 0 ? (
+              <div className="divide-y divide-slate-100 dark:divide-slate-700/70">
+                {quickSearchResult.preview.map((hit) => {
+                  const kindStyle = QUICK_KIND_STYLES[hit.kind];
+                  return (
+                    <div
+                      key={`${hit.kind}-${hit.id}`}
+                      className="px-3 py-2.5 flex items-center gap-2 hover:bg-slate-50/80 dark:hover:bg-slate-900/45 transition-colors"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => onOpenSubView(hit.targetView)}
+                        className="flex-1 min-w-0 text-left py-0.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00BFA6]/60"
+                      >
+                        <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
+                          <span
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${kindStyle.badgeClass}`}
+                          >
+                            {kindStyle.label}
+                          </span>
+                          <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-400">
+                            {hit.badge}
+                          </span>
+                        </div>
+                        <div className="flex items-baseline gap-2 flex-wrap">
+                          <span className="font-jp text-sm font-extrabold text-slate-900 dark:text-slate-100">
+                            {hit.title}
+                          </span>
+                          {hit.subReading && (
+                            <span className="font-jp text-[11px] font-medium text-[#00897B] dark:text-[#00BFA6] truncate">
+                              {hit.subReading}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1 mt-0.5">
+                          {hit.meaning}
+                        </p>
+                      </button>
+
+                      <SpeakButton
+                        text={hit.speechText}
+                        furigana={hit.speechFurigana}
+                        rate={progress.speechRate}
+                        voiceURI={progress.preferredVoiceURI}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="px-3.5 py-3 text-xs text-slate-500 dark:text-slate-400">
+                Coba kata kunci lain dalam huruf Jepang, romaji/furigana, atau arti bahasa Indonesia.
+              </p>
+            )}
+
+            {(quickSearchResult.counts.vocab >
+              quickSearchResult.shownCounts.vocab ||
+              quickSearchResult.counts.kanji >
+                quickSearchResult.shownCounts.kanji ||
+              quickSearchResult.counts.bunpo >
+                quickSearchResult.shownCounts.bunpo) && (
+              <div className="px-3.5 py-2.5 bg-slate-50/70 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-700/70 flex items-center gap-2 flex-wrap">
+                {quickSearchResult.counts.vocab >
+                  quickSearchResult.shownCounts.vocab && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenSubView({
+                        type: 'vocab',
+                        initialQuery: trimmedQuickQuery,
+                      })
+                    }
+                    className="min-h-[36px] px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200/80 dark:border-purple-800/70 text-[11px] font-bold text-purple-700 dark:text-purple-300 active:scale-95 transition-transform"
+                  >
+                    Lihat semua Kosakata ({quickSearchResult.counts.vocab})
+                  </button>
+                )}
+                {quickSearchResult.counts.kanji >
+                  quickSearchResult.shownCounts.kanji && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenSubView({
+                        type: 'kanji',
+                        initialQuery: trimmedQuickQuery,
+                      })
+                    }
+                    className="min-h-[36px] px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/70 text-[11px] font-bold text-rose-700 dark:text-rose-300 active:scale-95 transition-transform"
+                  >
+                    Lihat semua Kanji ({quickSearchResult.counts.kanji})
+                  </button>
+                )}
+                {quickSearchResult.counts.bunpo >
+                  quickSearchResult.shownCounts.bunpo && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenSubView({
+                        type: 'bunpo',
+                        initialQuery: trimmedQuickQuery,
+                      })
+                    }
+                    className="min-h-[36px] px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 active:scale-95 transition-transform"
+                  >
+                    Lihat semua Bunpou ({quickSearchResult.counts.bunpo})
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
 
       {/* Hero Banner */}
       <section className="relative overflow-hidden rounded-[20px] bg-linear-to-br from-[#00BFA6] to-[#00897B] p-5 md:p-6 text-white shadow-md">

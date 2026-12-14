@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Bookmark,
@@ -21,6 +21,7 @@ import { SpeakButton } from './SpeakButton';
 interface VocabViewProps {
   vocabList: VocabItem[];
   progress: UserProgress;
+  initialQuery?: string;
   onBack: () => void;
   onSetShowFurigana: (show: boolean) => void;
   onToggleBookmarkVocab: (vocabId: string) => void;
@@ -33,6 +34,7 @@ type CategoryFilter = 'all' | VocabCategory;
 export function VocabView({
   vocabList,
   progress,
+  initialQuery,
   onBack,
   onSetShowFurigana,
   onToggleBookmarkVocab,
@@ -41,8 +43,14 @@ export function VocabView({
 }: VocabViewProps) {
   const [chapterFilter, setChapterFilter] = useState<'all' | number>('all');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery ?? '');
   const [showAddModal, setShowAddModal] = useState(false);
+
+  useEffect(() => {
+    if (initialQuery !== undefined) {
+      setQuery(initialQuery);
+    }
+  }, [initialQuery]);
 
   // Add form state
   const [formCategory, setFormCategory] = useState<VocabCategory>('main');

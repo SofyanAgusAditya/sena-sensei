@@ -8,6 +8,41 @@ export default defineConfig(({ command }) => {
 
   return {
     base,
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            const normalized = id.replace(/\\/g, '/');
+            if (
+              normalized.includes('/node_modules/react/') ||
+              normalized.includes('/node_modules/react-dom/') ||
+              normalized.includes('/node_modules/scheduler/')
+            ) {
+              return 'vendor-react';
+            }
+            if (normalized.includes('/node_modules/lucide-react/')) {
+              return 'vendor-icons';
+            }
+            if (normalized.endsWith('/src/data/vocab.json')) {
+              return 'data-vocab';
+            }
+            if (normalized.endsWith('/src/data/kanji.json')) {
+              return 'data-kanji';
+            }
+            if (normalized.endsWith('/src/data/bunpo.json')) {
+              return 'data-bunpo';
+            }
+            if (normalized.endsWith('/src/data/sessions.json')) {
+              return 'data-sessions';
+            }
+            if (normalized.endsWith('/src/data/verbs.json')) {
+              return 'data-verbs';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),

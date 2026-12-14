@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BUNPO_LIST, KANJI_LIST, VOCAB_LIST } from '../data/chapters';
 import {
+  clearKanaStats,
+  loadKanaStats,
+  sanitizeKanaStats,
+  saveKanaStats,
+} from '../data/kana';
+import {
   calculateNextSrsState,
   clearSrsState,
   enrollChapterItems,
+  enrollMultipleItems,
   enrollSingleItem,
   isNewSrsCard,
   loadSrsState,
@@ -14,11 +21,14 @@ import {
   sanitizeSrsMap,
   saveSrsState,
   setSrsItemSuspended,
+  type SrsRateOptions,
 } from '../services/srsService';
 import type {
   ActivityCategory,
   BunpoItem,
+  ConjugationStatsMap,
   CustomLearningData,
+  KanaStatsMap,
   KanjiItem,
   LearningDataPool,
   SrsItemType,
@@ -27,6 +37,12 @@ import type {
   UserProgress,
   VocabItem,
 } from '../types/learning';
+import {
+  clearConjugationStats,
+  loadConjugationStats,
+  sanitizeConjugationStats,
+  saveConjugationStats,
+} from '../utils/conjugation';
 import {
   clearCustomData,
   createEmptyCustomData,
@@ -59,6 +75,40 @@ const MIN_GAP_CREDIT_MINUTES = 0.05;
 
 function makeCustomId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+}
+
+function removeItemReferencesFromProgress(
+  prev: UserProgress,
+  itemId: string,
+): UserProgress {
+  const hasBookmark = prev.bookmarkedVocabIds.includes(itemId);
+  const hasReviewed = Object.prototype.hasOwnProperty.call(
+    prev.reviewedItems,
+    itemId,
+  );
+  if (!hasBookmark && !hasReviewed) {
+    return prev;
+  }
+
+  const nextReviewedItems = hasReviewed
+    ? (() => {
+        const copy = { ...prev.reviewedItems };
+        delete copy[itemId];
+        return copy;
+      })()
+    : prev.reviewedItems;
+
+  return {
+    ...prev,
+    ...(hasBookmark
+      ? {
+          bookmarkedVocabIds: prev.bookmarkedVocabIds.filter(
+            (id) => id !== itemId,
+          ),
+        }
+      : {}),
+    reviewedItems: nextReviewedItems,
+  };
 }
 
 function applyActivityToProgress(
@@ -229,7 +279,15 @@ export function useLearningStore() {
   );
 
   const rateSrsCard = useCallback(
-    (itemId: string, itemType: SrsItemType, rating: SrsRating) => {
+    (
+      itemId: string,
+      itemType: SrsItemType,
+      rating: SrsRating,
+      options?: SrsRateOptions,
+    ) => {
+      if (options?.isRequeued) {
+        return;
+      }
       const key = makeSrsKey(itemType, itemId);
       const existing = srsMap[key];
       const wasNewCard = !existing || isNewSrsCard(existing);
@@ -284,6 +342,14 @@ export function useLearningStore() {
   const enrollSrsItem = useCallback(
     (itemId: string, itemType: SrsItemType) => {
       setSrsMap((prev) => enrollSingleItem(prev, itemId, itemType));
+    },
+    [],
+  );
+
+  const enrollSrsItems = useCallback(
+    (itemIds: string[], itemType: SrsItemType) => {
+      if (itemIds.length === 0) return;
+      setSrsMap((prev) => enrollMultipleItems(prev, itemIds, itemType));
     },
     [],
   );
@@ -431,6 +497,7 @@ export function useLearningStore() {
       vocab: prev.vocab.filter((v) => v.id !== id),
     }));
     setSrsMap((prev) => removeSrsItem(prev, id, 'vocab'));
+    setProgress((prev) => removeItemReferencesFromProgress(prev, id));
   }, []);
 
   const addCustomKanji = useCallback(
@@ -456,6 +523,7 @@ export function useLearningStore() {
       kanji: prev.kanji.filter((k) => k.id !== id),
     }));
     setSrsMap((prev) => removeSrsItem(prev, id, 'kanji'));
+    setProgress((prev) => removeItemReferencesFromProgress(prev, id));
   }, []);
 
   const addCustomBunpo = useCallback(
@@ -481,6 +549,7 @@ export function useLearningStore() {
       bunpo: prev.bunpo.filter((b) => b.id !== id),
     }));
     setSrsMap((prev) => removeSrsItem(prev, id, 'bunpo'));
+    setProgress((prev) => removeItemReferencesFromProgress(prev, id));
   }, []);
 
   const setDarkMode = useCallback((darkMode: boolean) => {
@@ -558,6 +627,8 @@ export function useLearningStore() {
         lastBackupDate: getLocalDateString(),
         srs: srsMap,
         customData,
+        kanaStats: loadKanaStats(),
+        conjugationStats: loadConjugationStats(),
       },
       null,
       2,
@@ -568,22 +639,54 @@ export function useLearningStore() {
     (rawJson: string): { ok: true } | { ok: false; error: string } => {
       const parsed = validateAndParseBackup(rawJson);
       if (!parsed.ok) return parsed;
-      setProgress(parsed.data);
 
-      try {
-        const rawObj = JSON.parse(rawJson) as Record<string, unknown>;
-        if ('srs' in rawObj && rawObj.srs && typeof rawObj.srs === 'object') {
-          setSrsMap(sanitizeSrsMap(rawObj.srs));
-        }
-        if (
-          'customData' in rawObj &&
-          rawObj.customData &&
-          typeof rawObj.customData === 'object'
-        ) {
-          setCustomData(sanitizeCustomData(rawObj.customData));
-        }
-      } catch {
-        // Ignore optional sections if absent in legacy backups
+      const rawObj = parsed.raw;
+      const nextSrs: SrsStoreMap =
+        'srs' in rawObj &&
+        rawObj.srs &&
+        typeof rawObj.srs === 'object' &&
+        !Array.isArray(rawObj.srs)
+          ? sanitizeSrsMap(rawObj.srs)
+          : {};
+
+      const nextCustomData: CustomLearningData =
+        'customData' in rawObj &&
+        rawObj.customData &&
+        typeof rawObj.customData === 'object' &&
+        !Array.isArray(rawObj.customData)
+          ? sanitizeCustomData(rawObj.customData)
+          : createEmptyCustomData();
+
+      const nextKanaStats: KanaStatsMap =
+        'kanaStats' in rawObj &&
+        rawObj.kanaStats &&
+        typeof rawObj.kanaStats === 'object' &&
+        !Array.isArray(rawObj.kanaStats)
+          ? sanitizeKanaStats(rawObj.kanaStats)
+          : {};
+
+      const nextConjugationStats: ConjugationStatsMap =
+        'conjugationStats' in rawObj &&
+        rawObj.conjugationStats &&
+        typeof rawObj.conjugationStats === 'object' &&
+        !Array.isArray(rawObj.conjugationStats)
+          ? sanitizeConjugationStats(rawObj.conjugationStats)
+          : {};
+
+      setProgress(parsed.data);
+      setSrsMap(nextSrs);
+      setCustomData(nextCustomData);
+
+      if (Object.keys(nextKanaStats).length > 0) {
+        saveKanaStats(nextKanaStats);
+      } else {
+        clearKanaStats();
+      }
+
+      if (Object.keys(nextConjugationStats).length > 0) {
+        saveConjugationStats(nextConjugationStats);
+      } else {
+        clearConjugationStats();
       }
 
       return { ok: true };
@@ -598,6 +701,8 @@ export function useLearningStore() {
     setCustomData(createEmptyCustomData());
     clearSrsState();
     clearCustomData();
+    clearKanaStats();
+    clearConjugationStats();
   }, []);
 
   return {
@@ -611,6 +716,7 @@ export function useLearningStore() {
     markDokkaiComplete,
     rateSrsCard,
     enrollSrsItem,
+    enrollSrsItems,
     suspendSrsCard,
     unsuspendSrsCard,
     removeSrsCard,

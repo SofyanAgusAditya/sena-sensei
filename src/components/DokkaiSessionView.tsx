@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpenText, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { SESSIONS_DATA } from '../data/chapters';
 import type { UserProgress } from '../types/learning';
@@ -12,6 +12,7 @@ import { SpeakButton } from './SpeakButton';
 
 interface DokkaiSessionViewProps {
   progress: UserProgress;
+  chapterFilter?: number;
   onBack: () => void;
   onSetShowFurigana: (show: boolean) => void;
   onMarkDokkaiComplete: (id: string) => void;
@@ -19,23 +20,37 @@ interface DokkaiSessionViewProps {
 
 export function DokkaiSessionView({
   progress,
+  chapterFilter,
   onBack,
   onSetShowFurigana,
   onMarkDokkaiComplete,
 }: DokkaiSessionViewProps) {
-  const [selectedChapter, setSelectedChapter] = useState<number | 'all'>('all');
-  const [showTranslation, setShowTranslation] = useState(false);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [shuffledOptionsMap] = useState(() =>
-    buildShuffledOptionsMap(SESSIONS_DATA.dokkai),
-  );
-
   const availableChapters = useMemo(
     () =>
       Array.from(new Set(SESSIONS_DATA.dokkai.map((d) => d.chapter))).sort(
         (a, b) => a - b,
       ),
     [],
+  );
+
+  const [selectedChapter, setSelectedChapter] = useState<number | 'all'>(() =>
+    chapterFilter !== undefined && availableChapters.includes(chapterFilter)
+      ? chapterFilter
+      : 'all',
+  );
+
+  useEffect(() => {
+    setSelectedChapter(
+      chapterFilter !== undefined && availableChapters.includes(chapterFilter)
+        ? chapterFilter
+        : 'all',
+    );
+  }, [availableChapters, chapterFilter]);
+
+  const [showTranslation, setShowTranslation] = useState(false);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [shuffledOptionsMap] = useState(() =>
+    buildShuffledOptionsMap(SESSIONS_DATA.dokkai),
   );
 
   const items =

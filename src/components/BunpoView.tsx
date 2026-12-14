@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
@@ -20,6 +20,7 @@ import { SpeakButton } from './SpeakButton';
 interface BunpoViewProps {
   bunpoList: BunpoItem[];
   progress: UserProgress;
+  initialQuery?: string;
   onBack: () => void;
   onSetShowFurigana: (show: boolean) => void;
   onOpenChapter: (chapter: number) => void;
@@ -30,6 +31,7 @@ interface BunpoViewProps {
 export function BunpoView({
   bunpoList,
   progress,
+  initialQuery,
   onBack,
   onSetShowFurigana,
   onOpenChapter,
@@ -38,8 +40,14 @@ export function BunpoView({
 }: BunpoViewProps) {
   const [minnaFilter, setMinnaFilter] = useState<'all' | MinnaLevel>('all');
   const [chapterFilter, setChapterFilter] = useState<'all' | number>('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery ?? '');
   const [showAddModal, setShowAddModal] = useState(false);
+
+  useEffect(() => {
+    if (initialQuery !== undefined) {
+      setQuery(initialQuery);
+    }
+  }, [initialQuery]);
 
   // Add Bunpo modal state
   const [formMinnaLevel, setFormMinnaLevel] = useState<MinnaLevel>(1);

@@ -20,6 +20,7 @@ import {
   makeSrsKey,
   previewIntervalLabel,
   resolveFlashcardItem,
+  type SrsRateOptions,
 } from '../services/srsService';
 import type {
   LearningDataPool,
@@ -45,6 +46,7 @@ interface ReviewViewProps {
     itemId: string,
     itemType: SrsItemType,
     rating: SrsRating,
+    options?: SrsRateOptions,
   ) => void;
   onSuspendSrsCard: (itemId: string, itemType: SrsItemType) => void;
   onRemoveSrsCard: (itemId: string, itemType: SrsItemType) => void;
@@ -86,22 +88,54 @@ export function ReviewView({
   const isLeechMode = mode === 'leech';
   const isQuickSession = !isLeechMode && Boolean(sessionLimit && sessionLimit > 0);
 
+  const validSrsMap = useMemo<SrsStoreMap>(() => {
+    const vocabIds = new Set(dataPool.vocab.map((v) => v.id));
+    const kanjiIds = new Set(dataPool.kanji.map((k) => k.id));
+    const bunpoIds = new Set(dataPool.bunpo.map((b) => b.id));
+    const filtered: SrsStoreMap = {};
+
+    for (const [key, item] of Object.entries(srsMap)) {
+      const exists =
+        item.itemType === 'vocab'
+          ? vocabIds.has(item.itemId)
+          : item.itemType === 'kanji'
+            ? kanjiIds.has(item.itemId)
+            : bunpoIds.has(item.itemId);
+      if (exists) {
+        filtered[key] = item;
+      }
+    }
+    return filtered;
+  }, [dataPool, srsMap]);
+
+  const filterValidQueueEntries = (entries: QueueEntry[]): QueueEntry[] =>
+    entries.filter((entry) =>
+      Boolean(
+        resolveFlashcardItem(entry.itemId, entry.itemType, dataPool, false),
+      ),
+    );
+
   const buildInitialQueue = (): QueueEntry[] => {
     if (isLeechMode) {
-      return buildLeechReviewQueue(srsMap);
+      return filterValidQueueEntries(buildLeechReviewQueue(validSrsMap));
     }
 
-    const baseQueue = buildReviewSessionQueue(srsMap, {
-      dailyNewCardLimit: progress.dailyNewCardLimit,
-      maxReviewPerSession: progress.maxReviewPerSession,
-      newCardsIntroducedToday: getNewCardsIntroducedToday(progress),
-    });
+    const baseQueue = filterValidQueueEntries(
+      buildReviewSessionQueue(validSrsMap, {
+        dailyNewCardLimit: progress.dailyNewCardLimit,
+        maxReviewPerSession: progress.maxReviewPerSession,
+        newCardsIntroducedToday: getNewCardsIntroducedToday(progress),
+      }),
+    );
 
     if (sessionLimit && sessionLimit > 0) {
       if (baseQueue.length > 0) {
         return baseQueue.slice(0, sessionLimit);
       }
-      return getStarterPracticeItems(dataPool).slice(0, sessionLimit);
+      return filterValidQueueEntries(getStarterPracticeItems(dataPool)).slice(
+        0,
+        sessionLimit,
+      );
     }
 
     return baseQueue;
@@ -156,6 +190,14 @@ export function ReviewView({
     };
   }, []);
 
+  useEffect(() => {
+    if (!flipped) {
+      gestureRef.current = null;
+      setIsDragging(false);
+      setDragX(0);
+    }
+  }, [flipped]);
+
   const showTransientNotice = (msg: string) => {
     if (noticeTimerRef.current !== null) {
       window.clearTimeout(noticeTimerRef.current);
@@ -169,13 +211,13 @@ export function ReviewView({
 
   const remainingSummary = useMemo(
     () =>
-      getTodaySrsSummary(srsMap, {
+      getTodaySrsSummary(validSrsMap, {
         dailyNewCardLimit: progress.dailyNewCardLimit,
         maxReviewPerSession: progress.maxReviewPerSession,
         newCardsIntroducedToday: getNewCardsIntroducedToday(progress),
       }),
     [
-      srsMap,
+      validSrsMap,
       progress.dailyNewCardLimit,
       progress.maxReviewPerSession,
       progress.newCardsTodayCount,
@@ -184,8 +226,8 @@ export function ReviewView({
   );
 
   const remainingLeechCount = useMemo(
-    () => (isLeechMode ? getLeechSrsItems(srsMap).length : 0),
-    [isLeechMode, srsMap],
+    () => (isLeechMode ? getLeechSrsItems(validSrsMap).length : 0),
+    [isLeechMode, validSrsMap],
   );
 
   const currentEntry = queue[index];
@@ -232,13 +274,15 @@ export function ReviewView({
   const handleContinueNextSession = () => {
     clearTimers();
     resetGestureState();
-    const nextQueue = isLeechMode
-      ? buildLeechReviewQueue(srsMap)
-      : buildReviewSessionQueue(srsMap, {
-          dailyNewCardLimit: progress.dailyNewCardLimit,
-          maxReviewPerSession: progress.maxReviewPerSession,
-          newCardsIntroducedToday: getNewCardsIntroducedToday(progress),
-        });
+    const nextQueue = filterValidQueueEntries(
+      isLeechMode
+        ? buildLeechReviewQueue(validSrsMap)
+        : buildReviewSessionQueue(validSrsMap, {
+            dailyNewCardLimit: progress.dailyNewCardLimit,
+            maxReviewPerSession: progress.maxReviewPerSession,
+            newCardsIntroducedToday: getNewCardsIntroducedToday(progress),
+          }),
+    );
     setQueue(
       !isLeechMode && sessionLimit && sessionLimit > 0
         ? nextQueue.slice(0, sessionLimit)
@@ -255,7 +299,7 @@ export function ReviewView({
   const handleStartStarterPractice = () => {
     clearTimers();
     resetGestureState();
-    const starter = getStarterPracticeItems(dataPool);
+    const starter = filterValidQueueEntries(getStarterPracticeItems(dataPool));
     setQueue(
       sessionLimit && sessionLimit > 0
         ? starter.slice(0, sessionLimit)
@@ -302,6 +346,25 @@ export function ReviewView({
       progress.hapticEnabled,
     );
 
+    if (currentEntry.requeued) {
+      if (rating === 'again') {
+        setQueue((prev) => [
+          ...prev,
+          {
+            itemId: currentEntry.itemId,
+            itemType: currentEntry.itemType,
+            requeued: true,
+          },
+        ]);
+      }
+
+      setFlipped(false);
+      setShowPreFlipHelp(false);
+      setConfirmAction(null);
+      setIndex((i) => i + 1);
+      return;
+    }
+
     onRateSrsCard(currentEntry.itemId, currentEntry.itemType, rating);
     setReviewedCount((c) => c + 1);
     setEarnedXp((x) => x + RATING_XP[rating]);
@@ -346,7 +409,7 @@ export function ReviewView({
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (exitDirection !== null) return;
+    if (!flipped || exitDirection !== null) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const target = e.target as HTMLElement | null;
     if (target?.closest('button, a, input, select, textarea')) return;
@@ -360,6 +423,14 @@ export function ReviewView({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!flipped) {
+      if (gestureRef.current) {
+        gestureRef.current = null;
+        setIsDragging(false);
+        setDragX(0);
+      }
+      return;
+    }
     const gesture = gestureRef.current;
     if (!gesture || gesture.pointerId !== e.pointerId) return;
 
@@ -391,6 +462,14 @@ export function ReviewView({
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!flipped) {
+      if (gestureRef.current) {
+        gestureRef.current = null;
+        setIsDragging(false);
+        setDragX(0);
+      }
+      return;
+    }
     const gesture = gestureRef.current;
     if (!gesture || gesture.pointerId !== e.pointerId) return;
 
@@ -684,6 +763,72 @@ export function ReviewView({
                   Selesai
                 </button>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Fallback when a queued card cannot be resolved (e.g. deleted custom item) */}
+        {!isQueueEmptyInitially && !isFinished && (!currentCard || !currentEntry) && (
+          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700 rounded-[22px] p-6 text-center space-y-4 shadow-sm">
+            <SenaMascot pose="bingung" size="md" className="mx-auto" />
+            <div className="space-y-1.5">
+              <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
+                Materi kartu tidak lagi tersedia
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Kartu ini kemungkinan berasal dari materi kustom yang telah dihapus. Kamu bisa melewatinya untuk melanjutkan sesi.
+              </p>
+            </div>
+            <div className="space-y-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  resetGestureState();
+                  setFlipped(false);
+                  setShowPreFlipHelp(false);
+                  setConfirmAction(null);
+                  setIndex((i) => i + 1);
+                }}
+                className="min-h-[44px] w-full py-3 px-4 rounded-xl bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white text-xs font-extrabold shadow-xs active:scale-[0.98] transition-transform"
+              >
+                Lanjut ke Kartu Berikutnya
+              </button>
+              {currentEntry && currentSrsState ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const { itemId, itemType } = currentEntry;
+                    onRemoveSrsCard(itemId, itemType);
+                    setQueue((prev) =>
+                      prev.filter(
+                        (entry, idx) =>
+                          idx <= index ||
+                          !(
+                            entry.itemId === itemId &&
+                            entry.itemType === itemType
+                          ),
+                      ),
+                    );
+                    showTransientNotice('Kartu dihapus dari jadwal SRS.');
+                    resetGestureState();
+                    setFlipped(false);
+                    setShowPreFlipHelp(false);
+                    setConfirmAction(null);
+                    setIndex((i) => i + 1);
+                  }}
+                  className="min-h-[44px] w-full py-2.5 px-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-bold"
+                >
+                  Hapus dari SRS &amp; Lanjut
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="min-h-[44px] w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold"
+                >
+                  Kembali
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -1022,7 +1167,7 @@ export function ReviewView({
               <div className="relative z-20 text-center text-[11px] font-medium text-slate-400">
                 {flipped
                   ? 'Ketuk untuk balik • Geser kiri (Lupa) / kanan (Ingat)'
-                  : 'Ketuk untuk balik • Geser kiri (Lupa) / kanan (Ingat)'}
+                  : 'Ketuk kartu untuk melihat jawaban'}
               </div>
             </div>
 
@@ -1044,7 +1189,9 @@ export function ReviewView({
                 >
                   <span className="text-xs font-extrabold">Lupa</span>
                   <span className="text-[10px] opacity-85 mt-0.5">
-                    {previewIntervalLabel(currentSrsState, 'again')}
+                    {previewIntervalLabel(currentSrsState, 'again', {
+                      isRequeued: Boolean(currentEntry.requeued),
+                    })}
                   </span>
                 </button>
 
@@ -1055,7 +1202,9 @@ export function ReviewView({
                 >
                   <span className="text-xs font-extrabold">Sulit</span>
                   <span className="text-[10px] opacity-85 mt-0.5">
-                    {previewIntervalLabel(currentSrsState, 'hard')}
+                    {previewIntervalLabel(currentSrsState, 'hard', {
+                      isRequeued: Boolean(currentEntry.requeued),
+                    })}
                   </span>
                 </button>
 
@@ -1066,7 +1215,9 @@ export function ReviewView({
                 >
                   <span className="text-xs font-extrabold">Ingat</span>
                   <span className="text-[10px] opacity-85 mt-0.5">
-                    {previewIntervalLabel(currentSrsState, 'good')}
+                    {previewIntervalLabel(currentSrsState, 'good', {
+                      isRequeued: Boolean(currentEntry.requeued),
+                    })}
                   </span>
                 </button>
 
@@ -1077,7 +1228,9 @@ export function ReviewView({
                 >
                   <span className="text-xs font-extrabold">Mudah</span>
                   <span className="text-[10px] opacity-85 mt-0.5">
-                    {previewIntervalLabel(currentSrsState, 'easy')}
+                    {previewIntervalLabel(currentSrsState, 'easy', {
+                      isRequeued: Boolean(currentEntry.requeued),
+                    })}
                   </span>
                 </button>
               </div>
