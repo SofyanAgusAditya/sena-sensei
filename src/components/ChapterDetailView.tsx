@@ -414,7 +414,9 @@ export function ChapterDetailView({
                               Onyomi:
                             </span>{' '}
                             <span className="font-jp">
-                              {kanji.onyomi.join('・')}
+                              {kanji.onyomi.length > 0
+                                ? kanji.onyomi.join('・')
+                                : '—'}
                             </span>
                           </p>
                           <p>
@@ -422,7 +424,9 @@ export function ChapterDetailView({
                               Kunyomi:
                             </span>{' '}
                             <span className="font-jp">
-                              {kanji.kunyomi.join('・')}
+                              {kanji.kunyomi.length > 0
+                                ? kanji.kunyomi.join('・')
+                                : '—'}
                             </span>
                           </p>
                         </div>

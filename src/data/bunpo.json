@@ -33,9 +33,9 @@
         "meaning": "Saudara Santos bukan mahasiswa."
       },
       {
-        "japanese": "私は先生じゃありません。会社員です。",
-        "furigana": "わたしはせんせいじゃありません。かいしゃいんです。",
-        "meaning": "Saya bukan guru. Saya karyawan perusahaan."
+        "japanese": "私は医者じゃありません。会社員です。",
+        "furigana": "わたしはいしゃじゃありません。かいしゃいんです。",
+        "meaning": "Saya bukan dokter. Saya karyawan perusahaan."
       }
     ]
   },
@@ -1968,14 +1968,14 @@
     "explanation": "Kalimat berakhiran です / ます disebut Ragam Sopan (dipakai kepada guru, atasan, orang baru dikenal). Kalimat dengan bentuk kamus, ない形, た形, だ disebut Ragam Biasa / 普通形 (dipakai kepada teman akrab, keluarga, adik kelas, serta di dalam struktur tata bahasa seperti と思います).",
     "examples": [
       {
-        "japanese": "あした東京へ行きます。（丁寧）→ あした東京へ行く。（普通）",
+        "japanese": "あした東京へ行きます。→ あした東京へ行く。",
         "furigana": "あしたとうきょうへいきます。→ あしたとうきょうへいく。",
-        "meaning": "Besok pergi ke Tokyo. (Sopan → Biasa)"
+        "meaning": "Besok pergi ke Tokyo. (Sopan → Biasa) [丁寧; 普通]"
       },
       {
-        "japanese": "ビザが要りません。（丁寧）→ ビザが要らない。（普通）",
+        "japanese": "ビザが要りません。→ ビザが要らない。",
         "furigana": "ビザがいりません。→ ビザがいらない。",
-        "meaning": "Tidak memerlukan visa. (Sopan → Biasa)"
+        "meaning": "Tidak memerlukan visa. (Sopan → Biasa) [丁寧; 普通]"
       }
     ]
   },
@@ -2008,9 +2008,9 @@
     "explanation": "KS-い cukup melepas です (高い / 高くない / 高かった / 高くなかった). Untuk KS-な dan Kata Benda, です berubah menjadi だ pada positif-kini, じゃない pada negatif-kini, だった pada positif-lampau, dan じゃなかった pada negatif-lampau.",
     "examples": [
       {
-        "japanese": "日本の物価は高い？ ― うん、高いよ。（KS-い）",
+        "japanese": "日本の物価は高い？ ― うん、高いよ。",
         "furigana": "にほんのぶっかはたかい？ ― うん、たかいよ。",
-        "meaning": "Apakah harga barang di Jepang mahal? — Ya, mahal lho."
+        "meaning": "Apakah harga barang di Jepang mahal? — Ya, mahal lho. [KS-い]"
       },
       {
         "japanese": "きょうは暇だ。／ きのうは休みだった。／ 試験は簡単じゃなかった。",
@@ -2288,14 +2288,14 @@
     "explanation": "Walaupun sama-sama diterjemahkan 'saat/ketika', V（kamus）とき berarti kejadian utama terjadi sebelum aksi V selesai ('sebelum/dalam perjalanan melakukan V'), sedangkan V（た形）とき berarti aksi V sudah selesai dilakukan terlebih dahulu.",
     "examples": [
       {
-        "japanese": "国へ帰るとき、お土産を買いました。（sebelum berangkat pulang）",
+        "japanese": "国へ帰るとき、お土産を買いました。",
         "furigana": "くにへかえるとき、おみやげをかいました。",
-        "meaning": "Saat hendak pulang ke negara asal, saya membeli oleh-oleh."
+        "meaning": "Saat hendak pulang ke negara asal, saya membeli oleh-oleh. [sebelum berangkat pulang]"
       },
       {
-        "japanese": "日本へ来たとき、カメラを買いました。（sesudah tiba di Jepang）",
+        "japanese": "日本へ来たとき、カメラを買いました。",
         "furigana": "にほんへきたとき、カメラをかいました。",
-        "meaning": "Ketika sudah datang ke Jepang, saya membeli kamera."
+        "meaning": "Ketika sudah datang ke Jepang, saya membeli kamera. [sesudah tiba di Jepang]"
       }
     ]
   },
@@ -2668,14 +2668,14 @@
     "explanation": "Cara membentuk kata kerja potensial (semuanya berkonjugasi seperti Golongan II): Gol. I ubah vokal 'i' sebelum ます menjadi 'e' (かきます→かけます, よみます→よめます); Gol. II ganti ます menjadi られます (たべます→たべられます); Gol. III: します→できます, きます→こられます.",
     "examples": [
       {
-        "japanese": "書きます → 書けます ／ 泳ぎます → 泳げます（Gol. I）",
+        "japanese": "書きます → 書けます ／ 泳ぎます → 泳げます",
         "furigana": "かきます → かけます ／ およぎます → およげます",
-        "meaning": "Bisa menulis / Bisa berenang"
+        "meaning": "Bisa menulis / Bisa berenang [Gol. I]"
       },
       {
-        "japanese": "食べます → 食べられます ／ 来ます → 来られます（Gol. II & III）",
+        "japanese": "食べます → 食べられます ／ 来ます → 来られます",
         "furigana": "たべます → たべられます ／ きます → こられます",
-        "meaning": "Bisa makan / Bisa datang"
+        "meaning": "Bisa makan / Bisa datang [Gol. II & III]"
       }
     ]
   },
@@ -2888,14 +2888,14 @@
     "explanation": "Kata kerja intransitif (自動詞) menyatakan kejadian/kondisi alamiah benda memakai が (ドアが開きます, 木が倒れます, コップが割れます). Kata kerja transitif (他動詞) menyatakan tindakan pelaku terhadap objek memakai を (ドアを開けます, 木を倒します, コップを割ります).",
     "examples": [
       {
-        "japanese": "風が吹いて、ドアが開きました。（自動詞）",
+        "japanese": "風が吹いて、ドアが開きました。",
         "furigana": "かぜがふいて、ドアがあきました。",
-        "meaning": "Angin bertiup lalu pintunya terbuka sendiri."
+        "meaning": "Angin bertiup lalu pintunya terbuka sendiri. [自動詞]"
       },
       {
-        "japanese": "暑いので、私がドアを開けました。（他動詞）",
+        "japanese": "暑いので、私がドアを開けました。",
         "furigana": "あついので、わたしがドアをあけました。",
-        "meaning": "Karena panas, saya membuka pintu."
+        "meaning": "Karena panas, saya membuka pintu. [他動詞]"
       }
     ]
   },
@@ -3008,14 +3008,14 @@
     "explanation": "Keduanya menggambarkan kondisi benda saat ini. V（intransitif）ています hanya melaporkan fakta kondisi yang tampak begitu saja (窓が開いています = jendela terbuka). V（transitif）てあります menyiratkan ada tujuan/niat seseorang yang sengaja membuatnya demikian (窓が開けてあります = jendela sengaja dibuka agar angin masuk).",
     "examples": [
       {
-        "japanese": "会議室の電気がついています。（Fakta lampunya menyala）",
+        "japanese": "会議室の電気がついています。",
         "furigana": "かいぎしつのでんきがついています。",
-        "meaning": "Lampu ruang rapat menyala."
+        "meaning": "Lampu ruang rapat menyala. [Fakta lampunya menyala]"
       },
       {
-        "japanese": "会議の準備がしてあります。（Sudah sengaja disiapkan untuk rapat）",
+        "japanese": "会議の準備がしてあります。",
         "furigana": "かいぎのじゅんびがしてあります。",
-        "meaning": "Persiapan rapat sudah selesai ditata."
+        "meaning": "Persiapan rapat sudah selesai ditata. [Sudah sengaja disiapkan untuk rapat]"
       }
     ]
   },
@@ -3508,9 +3508,9 @@
     "explanation": "〜ば menyoroti syarat mutlak yang menghasilkan akibat tertentu ('asalkan A, maka B'), sehingga biasanya kalimat belakang TIDAK boleh menyatakan ajakan/permintaan/keinginan bila kata kerja di depannya kata kerja aksi sadar (kecuali kata kerja keadaan seperti あれば, できれば atau kata sifat).",
     "examples": [
       {
-        "japanese": "時間があれば、屋上でコーヒーを飲みませんか。（あり＝keadaan, boleh ajakan）",
+        "japanese": "時間があれば、屋上でコーヒーを飲みませんか。",
         "furigana": "じかんがあれば、おくじょうでコーヒーをのみませんか。",
-        "meaning": "Kalau ada waktu, maukah minum kopi di atap gedung?"
+        "meaning": "Kalau ada waktu, maukah minum kopi di atap gedung? [あり＝keadaan, boleh ajakan]"
       },
       {
         "japanese": "練習を続ければ、きっと日本語が上手になりますよ。",
@@ -3668,14 +3668,14 @@
     "explanation": "Gol. I: ubah bunyi 'i' sebelum ます menjadi bunyi 'a' + れます (かきます→かかれます, しかります→しかられます, ふみます→ふまれます; jika sebelum ます berupa vokal 'i' langsung seperti い→わ, mis. さそいます→さそわれます); Gol. II: ganti ます menjadi られます (ほめます→ほめられます); Gol. III: します→されます, きます→こられます.",
     "examples": [
       {
-        "japanese": "しかります → しかられます ／ 誘います → 誘われます（Gol. I）",
+        "japanese": "しかります → しかられます ／ 誘います → 誘われます",
         "furigana": "しかります → しかられます ／ さそいます → さそわれます",
-        "meaning": "Dimarahi / Diajak"
+        "meaning": "Dimarahi / Diajak [Gol. I]"
       },
       {
-        "japanese": "ほめます → ほめられます ／ 招待します → 招待されます（Gol. II & III）",
+        "japanese": "ほめます → ほめられます ／ 招待します → 招待されます",
         "furigana": "ほめます → ほめられます ／ しょうたいします → しょうたいされます",
-        "meaning": "Dipuji / Diundang secara resmi"
+        "meaning": "Dipuji / Diundang secara resmi [Gol. II & III]"
       }
     ]
   },
@@ -3848,14 +3848,14 @@
     "explanation": "Keduanya mengubah kata kerja menjadi kata benda. Pakai の bersama kata sifat perasaan/kemampuan (楽しい, 好き, 上手) atau kata kerja indra/lupa (忘れる, 見る, 聞く). Pakai こと bersama pola tetap ことができます, 趣味は〜ことです, 〜ことがあります, serta sebelum です secara umum.",
     "examples": [
       {
-        "japanese": "書類をきちんと整理するのは大切です。（dengan kata sifat langsung）",
+        "japanese": "書類をきちんと整理するのは大切です。",
         "furigana": "しょるいをきちんとせいりするのはたいせつです。",
-        "meaning": "Merapikan berkas dengan tertib itu penting."
+        "meaning": "Merapikan berkas dengan tertib itu penting. [dengan kata sifat langsung]"
       },
       {
-        "japanese": "私の趣味は古い本を集めることです。（setelah 〜は ... です）",
+        "japanese": "私の趣味は古い本を集めることです。",
         "furigana": "わたしのしゅみはふるいほんをあつめることです。",
-        "meaning": "Hobi saya adalah mengumpulkan buku-buku lama."
+        "meaning": "Hobi saya adalah mengumpulkan buku-buku lama. [setelah 〜は ... です]"
       }
     ]
   },
@@ -3928,14 +3928,14 @@
     "explanation": "ので menonjolkan fakta secara objektif sehingga terkesan lebih halus dan tidak memaksa; cocok dipakai ketika mengajukan izin atau memohon sesuatu kepada atasan/lawan bicara. Sementara から lebih menonjolkan opini pribadi atau dipakai dalam percakapan santai.",
     "examples": [
       {
-        "japanese": "日曜日なので、銀行は休みです。（Fakta objektif）",
+        "japanese": "日曜日なので、銀行は休みです。",
         "furigana": "にちようびなので、ぎんこうはやすみです。",
-        "meaning": "Karena hari Minggu, bank tutup."
+        "meaning": "Karena hari Minggu, bank tutup. [Fakta objektif]"
       },
       {
-        "japanese": "ちょっと用事があるので、お先に失礼します。（Alasan sopan）",
+        "japanese": "ちょっと用事があるので、お先に失礼します。",
         "furigana": "ちょっとようじがあるので、おさきにしつれいします。",
-        "meaning": "Karena ada sedikit urusan, permisi saya pulang duluan."
+        "meaning": "Karena ada sedikit urusan, permisi saya pulang duluan. [Alasan sopan]"
       }
     ]
   },
@@ -4188,14 +4188,14 @@
     "explanation": "Gunakan ために setelah kata kerja aksi terkendali ('untuk pergi ke Jepang', 'untuk lulus ujian') atau Kata Benda ('demi keluarga'). Gunakan ように setelah kata kerja potensial ('agar bisa berbicara'), kata kerja non-kehendak ('agar sampai tepat waktu'), atau bentuk negatif ('agar tidak lupa').",
     "examples": [
       {
-        "japanese": "日本へ留学するために、日本語を勉強しています。（Aksi terencana）",
+        "japanese": "日本へ留学するために、日本語を勉強しています。",
         "furigana": "にほんへりゅうがくするために、にほんごをべんきょうしています。",
-        "meaning": "Saya belajar bahasa Jepang untuk kuliah ke Jepang."
+        "meaning": "Saya belajar bahasa Jepang untuk kuliah ke Jepang. [Aksi terencana]"
       },
       {
-        "japanese": "日本語が話せるように、毎日練習しています。（Kemampuan potensial）",
+        "japanese": "日本語が話せるように、毎日練習しています。",
         "furigana": "にほんごがはなせるように、まいにちれんしゅうしています。",
-        "meaning": "Supaya bisa berbicara bahasa Jepang, saya berlatih setiap hari."
+        "meaning": "Supaya bisa berbicara bahasa Jepang, saya berlatih setiap hari. [Kemampuan potensial]"
       }
     ]
   },
@@ -4248,14 +4248,14 @@
     "explanation": "Partikel も setelah jumlah menunjukkan pembicara merasa jumlah itu SANGAT BANYAK melebihi perkiraan. Sebaliknya, は setelah jumlah menyatakan perkiraan batas minimal yang diperlukan ('setidaknya / minimal...').",
     "examples": [
       {
-        "japanese": "ピラミッドを作るのに、二十年もかかったそうです。（Terasa sangat lama）",
+        "japanese": "ピラミッドを作るのに、二十年もかかったそうです。",
         "furigana": "ピラミッドをつくるのに、にじゅうねんもかかったそうです。",
-        "meaning": "Kabarnya untuk membangun piramida memakan waktu sampai dua puluh tahun."
+        "meaning": "Kabarnya untuk membangun piramida memakan waktu sampai dua puluh tahun. [Terasa sangat lama]"
       },
       {
-        "japanese": "新しい車を買うには、少なくとも百万円は必要です。（Minimal dibutuhkan）",
+        "japanese": "新しい車を買うには、少なくとも百万円は必要です。",
         "furigana": "あたらしいくるまをかうには、すくなくともひゃくまんえんはひつようです。",
-        "meaning": "Untuk membeli mobil baru, setidaknya diperlukan satu juta yen."
+        "meaning": "Untuk membeli mobil baru, setidaknya diperlukan satu juta yen. [Minimal dibutuhkan]"
       }
     ]
   },
@@ -4528,14 +4528,14 @@
     "explanation": "のに menekankan fakta nyata yang kontradiktif disertai rasa heran/kecewa. ても menyatakan syarat pengandaian yang belum tentu terjadi ('meskipun nanti...'). Sedangkan が/けれども sekadar menghubungkan dua pernyataan berbeda secara netral atau sopan.",
     "examples": [
       {
-        "japanese": "高いカメラを買ったのに、あまり使い方がわかりません。（Fakta menyesalkan）",
+        "japanese": "高いカメラを買ったのに、あまり使い方がわかりません。",
         "furigana": "たかいカメラをかったのに、あまりつかいかたがわかりません。",
-        "meaning": "Padahal sudah membeli kamera mahal, saya tidak begitu tahu cara memakainya."
+        "meaning": "Padahal sudah membeli kamera mahal, saya tidak begitu tahu cara memakainya. [Fakta menyesalkan]"
       },
       {
-        "japanese": "いくら練習しても、まだうまく弾けません。（Pengandaian / hasil tidak berubah）",
+        "japanese": "いくら練習しても、まだうまく弾けません。",
         "furigana": "いくられんしゅうしても、まだうまくひけません。",
-        "meaning": "Seberapa keras pun berlatih, saya masih belum bisa memainkannya dengan baik."
+        "meaning": "Seberapa keras pun berlatih, saya masih belum bisa memainkannya dengan baik. [Pengandaian / hasil tidak berubah]"
       }
     ]
   },
@@ -4553,9 +4553,9 @@
         "meaning": "Padahal sudah berjanji, dia tidak datang tepat waktu."
       },
       {
-        "japanese": "まだ熱がありますが、あした出かけなければなりません。（Pakai が bila berisi keharusan/keputusan）",
+        "japanese": "まだ熱がありますが、あした出かけなければなりません。",
         "furigana": "まだねつがありますが、あしたでかけなければなりません。",
-        "meaning": "Saya masih demam, tetapi besok harus pergi keluar."
+        "meaning": "Saya masih demam, tetapi besok harus pergi keluar. [Pakai が bila berisi keharusan/keputusan]"
       }
     ]
   },
@@ -4728,14 +4728,14 @@
     "explanation": "1) Vます/KS-そう (Bab 43): kesan sekejap mata atau hampir terjadi (おいしいそう / 降りそう). 2) Bentuk Biasa + そう (Bab 47): kabar dari sumber luar (おいしいそうだ). 3) Bentuk Biasa + よう: simpulan nalar pembicara berdasarkan fakta bukti yang ia lihat/dengar (雨のようだ).",
     "examples": [
       {
-        "japanese": "今にも雨が降りそうです。（Kesan mata melihat awan mendung — Bab 43）",
+        "japanese": "今にも雨が降りそうです。",
         "furigana": "いまにもあめがふりそうです。",
-        "meaning": "Kelihatannya sebentar lagi akan hujan."
+        "meaning": "Kelihatannya sebentar lagi akan hujan. [Kesan mata melihat awan mendung — Bab 43]"
       },
       {
-        "japanese": "ニュースによると、今夜雨が降るそうです。（Kabar berita — Bab 47）",
+        "japanese": "ニュースによると、今夜雨が降るそうです。",
         "furigana": "ニュースによると、こんやあめがふるそうです。",
-        "meaning": "Menurut berita, kabarnya nanti malam akan hujan."
+        "meaning": "Menurut berita, kabarnya nanti malam akan hujan. [Kabar berita — Bab 47]"
       }
     ]
   },
@@ -4768,14 +4768,14 @@
     "explanation": "Semua kata kerja kausatif berkonjugasi seperti Golongan II: Gol. I ubah bunyi 'i' menjadi 'a' + せます (かきます→かかせます, いそぎます→いそがせます, いきます→いかせます; い biasa→わ, mis. かいます→かわせます); Gol. II ganti ます dengan させます (たべます→たべさせます); Gol. III: します→させます, きます→こさせます.",
     "examples": [
       {
-        "japanese": "書きます → 書かせます ／ 買います → 買わせます（Gol. I）",
+        "japanese": "書きます → 書かせます ／ 買います → 買わせます",
         "furigana": "かきます → かかせます ／ かいます → かわせます",
-        "meaning": "Menyuruh/mengizinkan menulis / membeli"
+        "meaning": "Menyuruh/mengizinkan menulis / membeli [Gol. I]"
       },
       {
-        "japanese": "食べます → 食べさせます ／ します → させます ／ 来ます → 来させます（Gol. II & III）",
+        "japanese": "食べます → 食べさせます ／ します → させます ／ 来ます → 来させます",
         "furigana": "たべます → たべさせます ／ します → させます ／ きます → こさせます",
-        "meaning": "Menyuruh/mengizinkan makan / melakukan / datang"
+        "meaning": "Menyuruh/mengizinkan makan / melakukan / datang [Gol. II & III]"
       }
     ]
   },
@@ -4828,14 +4828,14 @@
     "explanation": "Dalam praktiknya, kausatif tidak selalu berarti memaksa, tetapi juga mengizinkan atau membiarkan keinginan anak/bawahan terpenuhi (tergantung konteks). Karena nadanya menunjukkan relasi kuasa dari atas ke bawah, JANGAN memakai kausatif untuk menyuruh atasan atau orang lebih tua (gunakan 〜ていただきます).",
     "examples": [
       {
-        "japanese": "うちでは子どもに好きな習い事をさせています。（Mengizinkan）",
+        "japanese": "うちでは子どもに好きな習い事をさせています。",
         "furigana": "うちではこどもにすきなならいごとをさせています。",
         "meaning": "Di rumah kami mengizinkan anak mengikuti les yang dia sukai."
       },
       {
-        "japanese": "忙しいので、新しい社員に仕事を頼んでやってもらいました。（Ke atasan/setara hindari 使役 langsung）",
+        "japanese": "忙しいので、新しい社員に仕事を頼んでやってもらいました。",
         "furigana": "いそがしいので、あたらしいしゃいんにしごとをたのんでやってもらいました。",
-        "meaning": "Karena sibuk, saya meminta karyawan baru mengerjakan tugasnya."
+        "meaning": "Karena sibuk, saya meminta karyawan baru mengerjakan tugasnya. [Ke atasan/setara hindari 使役 langsung]"
       }
     ]
   },
@@ -5048,14 +5048,14 @@
     "explanation": "Agar tidak tertukar saat berbicara sopan di Jepang: 1) Subjek = TAMU / ATASAN / GURU → pakai 尊敬語 (いらっしゃいます, 召し上がります, お〜になります). 2) Subjek = SAYA / KELUARGA / TIM SAYA (terhadap tamu/atasan) → pakai 謙譲語 (まいります, おります, 拝見します, お〜します). 3) Penghalus netral benda/pernyataan → pakai 丁寧語 (ございます, 〜でございます).",
     "examples": [
       {
-        "japanese": "社長はもういらっしゃいますか。（Tamu/atasan = 尊敬語）― いいえ、まだ来ておりません。（Tim saya = 謙譲語）",
+        "japanese": "社長はもういらっしゃいますか。― いいえ、まだ来ておりません。",
         "furigana": "しゃちょうはもういらっしゃいますか。― いいえ、まだきておりません。",
-        "meaning": "Apakah Bapak Presiden Direktur sudah hadir? — Belum, beliau belum datang."
+        "meaning": "Apakah Bapak Presiden Direktur sudah hadir? — Belum, beliau belum datang. [Tamu/atasan = 尊敬語; Tim saya = 謙譲語]"
       },
       {
-        "japanese": "ご不明な点がございましたら、いつでもご連絡ください。（丁寧語＋謙譲/尊敬）",
+        "japanese": "ご不明な点がございましたら、いつでもご連絡ください。",
         "furigana": "ごふめいなてんがございましたら、いつでもごれんらくください。",
-        "meaning": "Apabila ada hal yang kurang jelas, silakan hubungi kami kapan saja."
+        "meaning": "Apabila ada hal yang kurang jelas, silakan hubungi kami kapan saja. [丁寧語＋謙譲/尊敬]"
       }
     ]
   }

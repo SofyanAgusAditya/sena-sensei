@@ -418,6 +418,7 @@ export function isTypingAnswerCorrect(
   userInput: string,
   targetJapanese: string,
   targetFurigana?: string,
+  extraAcceptedAnswers?: string[],
 ): boolean {
   const convertedUser = convertRomajiToKana(userInput, 'hiragana', {
     flushFinalN: true,
@@ -457,6 +458,11 @@ export function isTypingAnswerCorrect(
   addCandidate(stripParentheticals(targetJapanese));
   if (targetFurigana) {
     addCandidate(stripParentheticals(targetFurigana));
+  }
+  if (extraAcceptedAnswers) {
+    for (const extra of extraAcceptedAnswers) {
+      addCandidate(extra);
+    }
   }
 
   // If targetJapanese has an explicit parenthetical synonym like 父（お父さん）,

@@ -28,6 +28,8 @@ interface BunpoViewProps {
   onDeleteCustomBunpo: (id: string) => void;
 }
 
+const PAGE_SIZE = 40;
+
 export function BunpoView({
   bunpoList,
   progress,
@@ -41,13 +43,19 @@ export function BunpoView({
   const [minnaFilter, setMinnaFilter] = useState<'all' | MinnaLevel>('all');
   const [chapterFilter, setChapterFilter] = useState<'all' | number>('all');
   const [query, setQuery] = useState(initialQuery ?? '');
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [showAddModal, setShowAddModal] = useState(false);
 
   useEffect(() => {
     if (initialQuery !== undefined) {
       setQuery(initialQuery);
+      setVisibleLimit(PAGE_SIZE);
     }
   }, [initialQuery]);
+
+  useEffect(() => {
+    setVisibleLimit(PAGE_SIZE);
+  }, [minnaFilter, chapterFilter, query]);
 
   // Add Bunpo modal state
   const [formMinnaLevel, setFormMinnaLevel] = useState<MinnaLevel>(1);
@@ -89,6 +97,11 @@ export function BunpoView({
       );
     });
   }, [bunpoList, chapterFilter, minnaFilter, query]);
+
+  const displayedBunpo = useMemo(
+    () => filteredBunpo.slice(0, visibleLimit),
+    [filteredBunpo, visibleLimit],
+  );
 
   const handleMinnaChange = (lvl: 'all' | MinnaLevel) => {
     setMinnaFilter(lvl);
@@ -194,6 +207,8 @@ export function BunpoView({
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="bunpo-search"
+              name="bunpoSearch"
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -266,7 +281,7 @@ export function BunpoView({
         </div>
 
         <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-          Menampilkan {filteredBunpo.length} pola bunpou
+          Menampilkan {displayedBunpo.length} dari {filteredBunpo.length} pola bunpou
         </p>
 
         {filteredBunpo.length === 0 ? (
@@ -282,8 +297,9 @@ export function BunpoView({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
-            {filteredBunpo.map((b) => (
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
+              {displayedBunpo.map((b) => (
               <article
                 key={b.id}
                 className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-4 space-y-3 shadow-2xs"
@@ -369,6 +385,18 @@ export function BunpoView({
                 )}
               </article>
             ))}
+            </div>
+
+            {displayedBunpo.length < filteredBunpo.length && (
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((v) => v + PAGE_SIZE)}
+                className="min-h-[44px] w-full md:w-auto md:px-8 md:mx-auto md:block py-3 rounded-2xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs font-extrabold text-[#00897B] dark:text-[#00BFA6] shadow-2xs active:scale-[0.99] transition-transform"
+              >
+                Tampilkan Lebih Banyak (
+                {filteredBunpo.length - displayedBunpo.length} lagi)
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -405,10 +433,15 @@ export function BunpoView({
             <form onSubmit={handleSubmit} className="space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="bunpo-form-level"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Buku
                   </label>
                   <select
+                    id="bunpo-form-level"
+                    name="minnaLevel"
                     value={formMinnaLevel}
                     onChange={(e) => {
                       const lvl = Number(e.target.value) as MinnaLevel;
@@ -423,10 +456,15 @@ export function BunpoView({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="bunpo-form-chapter"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Bab
                   </label>
                   <input
+                    id="bunpo-form-chapter"
+                    name="chapter"
                     type="number"
                     min={formMinnaLevel === 1 ? 1 : 26}
                     max={formMinnaLevel === 1 ? 25 : 50}
@@ -448,10 +486,15 @@ export function BunpoView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="bunpo-form-pattern"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Rumus / Pola Kalimat *
                 </label>
                 <input
+                  id="bunpo-form-pattern"
+                  name="pattern"
                   type="text"
                   value={formPattern}
                   onChange={(e) => setFormPattern(e.target.value)}
@@ -462,10 +505,15 @@ export function BunpoView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="bunpo-form-meaning"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Arti / Fungsi Pola *
                 </label>
                 <input
+                  id="bunpo-form-meaning"
+                  name="meaning"
                   type="text"
                   value={formMeaning}
                   onChange={(e) => setFormMeaning(e.target.value)}
@@ -476,10 +524,15 @@ export function BunpoView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="bunpo-form-explanation"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Penjelasan Bahasa Indonesia *
                 </label>
                 <textarea
+                  id="bunpo-form-explanation"
+                  name="explanation"
                   rows={3}
                   value={formExplanation}
                   onChange={(e) => setFormExplanation(e.target.value)}
@@ -494,6 +547,9 @@ export function BunpoView({
                   Contoh Kalimat (Opsional)
                 </p>
                 <input
+                  id="bunpo-form-ex-jp"
+                  name="exampleJapanese"
+                  aria-label="Contoh kalimat Jepang"
                   type="text"
                   value={formExJp}
                   onChange={(e) => setFormExJp(e.target.value)}
@@ -501,6 +557,9 @@ export function BunpoView({
                   className="font-jp w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
                 />
                 <input
+                  id="bunpo-form-ex-furi"
+                  name="exampleFurigana"
+                  aria-label="Furigana contoh kalimat"
                   type="text"
                   value={formExFuri}
                   onChange={(e) => setFormExFuri(e.target.value)}
@@ -508,6 +567,9 @@ export function BunpoView({
                   className="font-jp w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
                 />
                 <input
+                  id="bunpo-form-ex-meaning"
+                  name="exampleMeaning"
+                  aria-label="Arti contoh kalimat"
                   type="text"
                   value={formExMeaning}
                   onChange={(e) => setFormExMeaning(e.target.value)}

@@ -197,7 +197,9 @@ export function DokkaiSessionView({
                         <p className="font-jp text-sm font-bold text-slate-900 dark:text-slate-100 leading-relaxed">
                           {s.japanese}
                         </p>
-                        {progress.showFurigana && (
+                        {progress.showFurigana &&
+                          s.furigana &&
+                          s.furigana !== s.japanese && (
                           <p className="font-jp text-[11px] text-[#00897B] dark:text-[#00BFA6]">
                             {s.furigana}
                           </p>

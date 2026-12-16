@@ -30,6 +30,7 @@ interface VocabViewProps {
 }
 
 type CategoryFilter = 'all' | VocabCategory;
+const PAGE_SIZE = 60;
 
 export function VocabView({
   vocabList,
@@ -44,13 +45,19 @@ export function VocabView({
   const [chapterFilter, setChapterFilter] = useState<'all' | number>('all');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [query, setQuery] = useState(initialQuery ?? '');
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [showAddModal, setShowAddModal] = useState(false);
 
   useEffect(() => {
     if (initialQuery !== undefined) {
       setQuery(initialQuery);
+      setVisibleLimit(PAGE_SIZE);
     }
   }, [initialQuery]);
+
+  useEffect(() => {
+    setVisibleLimit(PAGE_SIZE);
+  }, [chapterFilter, categoryFilter, query]);
 
   // Add form state
   const [formCategory, setFormCategory] = useState<VocabCategory>('main');
@@ -86,6 +93,11 @@ export function VocabView({
       );
     });
   }, [categoryFilter, chapterFilter, query, vocabList]);
+
+  const displayedVocab = useMemo(
+    () => filteredVocab.slice(0, visibleLimit),
+    [filteredVocab, visibleLimit],
+  );
 
   const handleOpenAdd = () => {
     setFormError(null);
@@ -180,6 +192,8 @@ export function VocabView({
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="vocab-search"
+              name="vocabSearch"
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -198,7 +212,7 @@ export function VocabView({
             )}
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5 md:w-80 shrink-0">
+          <div className="grid grid-cols-3 gap-1.5 md:flex md:items-center md:w-auto shrink-0">
             {(
               [
                 { id: 'all', label: 'Semua' },
@@ -210,7 +224,7 @@ export function VocabView({
                 key={cat.id}
                 type="button"
                 onClick={() => setCategoryFilter(cat.id)}
-                className={`py-2 px-2 rounded-xl text-[11px] font-bold border transition-all ${
+                className={`py-2 px-2 md:px-3.5 rounded-xl text-[11px] font-bold border whitespace-nowrap transition-all ${
                   categoryFilter === cat.id
                     ? 'bg-linear-to-r from-[#00BFA6] to-[#00897B] text-white border-transparent shadow-xs'
                     : 'bg-white dark:bg-slate-800 border-[#E2E8F0] dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -253,7 +267,7 @@ export function VocabView({
 
         {/* Results */}
         <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-          Menampilkan {filteredVocab.length} kosakata
+          Menampilkan {displayedVocab.length} dari {filteredVocab.length} kosakata
         </p>
 
         {filteredVocab.length === 0 ? (
@@ -269,8 +283,9 @@ export function VocabView({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {filteredVocab.map((v) => {
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {displayedVocab.map((v) => {
               const isBookmarked = progress.bookmarkedVocabIds.includes(v.id);
               const showFuri =
                 progress.showFurigana && v.furigana !== v.japanese;
@@ -359,6 +374,18 @@ export function VocabView({
                 </div>
               );
             })}
+            </div>
+
+            {displayedVocab.length < filteredVocab.length && (
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((v) => v + PAGE_SIZE)}
+                className="min-h-[44px] w-full md:w-auto md:px-8 md:mx-auto md:block py-3 rounded-2xl bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs font-extrabold text-[#00897B] dark:text-[#00BFA6] shadow-2xs active:scale-[0.99] transition-transform"
+              >
+                Tampilkan Lebih Banyak (
+                {filteredVocab.length - displayedVocab.length} lagi)
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -395,10 +422,15 @@ export function VocabView({
             <form onSubmit={handleSubmit} className="space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="vocab-form-category"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Kategori
                   </label>
                   <select
+                    id="vocab-form-category"
+                    name="category"
                     value={formCategory}
                     onChange={(e) =>
                       setFormCategory(e.target.value as VocabCategory)
@@ -411,11 +443,17 @@ export function VocabView({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="vocab-form-level"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Buku &amp; Bab
                   </label>
                   <div className="flex gap-1.5">
                     <select
+                      id="vocab-form-level"
+                      name="minnaLevel"
+                      aria-label="Buku Minna"
                       value={formMinnaLevel}
                       onChange={(e) =>
                         handleMinnaLevelChange(
@@ -428,6 +466,9 @@ export function VocabView({
                       <option value={2}>Minna 2</option>
                     </select>
                     <input
+                      id="vocab-form-chapter"
+                      name="chapter"
+                      aria-label="Nomor Bab"
                       type="number"
                       min={formMinnaLevel === 1 ? 1 : 26}
                       max={formMinnaLevel === 1 ? 25 : 50}
@@ -450,10 +491,15 @@ export function VocabView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="vocab-form-japanese"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Bahasa Jepang (Kanji/Kana) *
                 </label>
                 <input
+                  id="vocab-form-japanese"
+                  name="japanese"
                   type="text"
                   value={formJapanese}
                   onChange={(e) => setFormJapanese(e.target.value)}
@@ -464,10 +510,15 @@ export function VocabView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="vocab-form-furigana"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Furigana (Cara Baca)
                 </label>
                 <input
+                  id="vocab-form-furigana"
+                  name="furigana"
                   type="text"
                   value={formFurigana}
                   onChange={(e) => setFormFurigana(e.target.value)}
@@ -477,10 +528,15 @@ export function VocabView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="vocab-form-meaning"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Arti Bahasa Indonesia *
                 </label>
                 <input
+                  id="vocab-form-meaning"
+                  name="meaning"
                   type="text"
                   value={formMeaning}
                   onChange={(e) => setFormMeaning(e.target.value)}
@@ -491,10 +547,15 @@ export function VocabView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="vocab-form-notes"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Catatan Tambahan (Opsional)
                 </label>
                 <textarea
+                  id="vocab-form-notes"
+                  name="notes"
                   rows={2}
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}

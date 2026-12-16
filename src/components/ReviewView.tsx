@@ -841,17 +841,11 @@ export function ReviewView({
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerCancel}
-              onClick={() => {
+              onClick={(e) => {
                 if (suppressClickRef.current || exitDirection !== null) return;
+                const target = e.target as HTMLElement | null;
+                if (target?.closest('button, a, input, select, textarea')) return;
                 setFlipped((f) => !f);
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setFlipped((f) => !f);
-                }
               }}
               style={{
                 transform: `translate3d(${effectiveDx}px, 0, 0) rotate(${swipeRotation}deg)`,
@@ -932,23 +926,34 @@ export function ReviewView({
 
               {/* Card Body */}
               <div className="relative z-20 text-center space-y-2.5 my-4">
-                <p
-                  className={`font-jp font-extrabold text-slate-900 dark:text-slate-100 leading-snug ${
-                    currentCard.front.length > 12
-                      ? 'text-xl'
-                      : currentCard.front.length > 5
-                        ? 'text-2xl'
-                        : 'text-4xl'
-                  }`}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (suppressClickRef.current || exitDirection !== null) return;
+                    setFlipped((f) => !f);
+                  }}
+                  aria-label={flipped ? 'Balik kartu' : 'Lihat jawaban'}
+                  className="w-full text-center space-y-2 rounded-xl py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00BFA6]"
                 >
-                  {currentCard.front}
-                </p>
-
-                {progress.showFurigana && currentCard.furigana && (
-                  <p className="font-jp text-sm font-semibold text-[#00897B] dark:text-[#00BFA6]">
-                    {currentCard.furigana}
+                  <p
+                    className={`font-jp font-extrabold text-slate-900 dark:text-slate-100 leading-snug ${
+                      currentCard.front.length > 12
+                        ? 'text-xl'
+                        : currentCard.front.length > 5
+                          ? 'text-2xl'
+                          : 'text-4xl'
+                    }`}
+                  >
+                    {currentCard.front}
                   </p>
-                )}
+
+                  {progress.showFurigana && currentCard.furigana && (
+                    <p className="font-jp text-sm font-semibold text-[#00897B] dark:text-[#00BFA6]">
+                      {currentCard.furigana}
+                    </p>
+                  )}
+                </button>
 
                 {flipped ? (
                   <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-700/80 text-left">
@@ -956,16 +961,38 @@ export function ReviewView({
                       <p className="text-base font-extrabold text-slate-900 dark:text-slate-100">
                         {currentCard.meaning}
                       </p>
-                      {currentCard.detail &&
-                        !(
+                      {(() => {
+                        if (!currentCard.detail) return null;
+                        if (
                           isCurrentLeech &&
                           currentCard.itemType === 'kanji' &&
                           currentCard.mnemonic
-                        ) && (
+                        ) {
+                          return null;
+                        }
+                        let detailText = currentCard.detail;
+                        if (
+                          currentCard.itemType === 'kanji' &&
+                          progress.showFurigana &&
+                          currentCard.furigana
+                        ) {
+                          if (detailText === currentCard.furigana) {
+                            detailText = '';
+                          } else if (
+                            detailText.startsWith(`${currentCard.furigana}\n`)
+                          ) {
+                            detailText = detailText.slice(
+                              currentCard.furigana.length + 1,
+                            );
+                          }
+                        }
+                        if (!detailText) return null;
+                        return (
                           <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed whitespace-pre-line">
-                            {currentCard.detail}
+                            {detailText}
                           </p>
-                        )}
+                        );
+                      })()}
                     </div>
 
                     {currentCard.example && (
@@ -1167,7 +1194,7 @@ export function ReviewView({
               <div className="relative z-20 text-center text-[11px] font-medium text-slate-400">
                 {flipped
                   ? 'Ketuk untuk balik • Geser kiri (Lupa) / kanan (Ingat)'
-                  : 'Ketuk kartu untuk melihat jawaban'}
+                  : 'Atau ketuk tombol di bawah untuk membuka jawaban'}
               </div>
             </div>
 

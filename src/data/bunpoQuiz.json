@@ -1,0 +1,6457 @@
+[
+  {
+    "bunpoId": "b-01-01",
+    "sentenceBefore": "わたしは ",
+    "sentenceAfter": "。",
+    "correct": {
+      "text": "マイクです"
+    },
+    "distractors": [
+      {
+        "text": "マイクですか"
+      },
+      {
+        "text": "マイクじゃ"
+      },
+      {
+        "text": "マイクも"
+      }
+    ],
+    "meaning": "Saya adalah Mike.",
+    "hint": "Kalimat pernyataan sopan positif.",
+    "explanation": "Pola 「N1 は N2 です」 dipakai untuk menyatakan jati diri atau status secara sopan."
+  },
+  {
+    "bunpoId": "b-01-02",
+    "sentenceBefore": "サントスさんは 会社員です。学生",
+    "sentenceAfter": "。",
+    "furiganaBefore": "サントスさんは かいしゃいんです。がくせい",
+    "correct": {
+      "text": "じゃありません"
+    },
+    "distractors": [
+      {
+        "text": "です"
+      },
+      {
+        "text": "ですか"
+      },
+      {
+        "text": "じゃ"
+      }
+    ],
+    "meaning": "Saudara Santos adalah karyawan. Dia bukan mahasiswa.",
+    "hint": "Menyangkal status atau kata benda secara sopan.",
+    "explanation": "「じゃありません」 (atau ではありません) berarti \"bukan ...\", dipakai di akhir kalimat kata benda."
+  },
+  {
+    "bunpoId": "b-01-03",
+    "sentenceBefore": "ミラーさんは 会社員",
+    "sentenceAfter": "。― はい、そうです。",
+    "furiganaBefore": "ミラーさんは かいしゃいん",
+    "correct": {
+      "text": "ですか"
+    },
+    "distractors": [
+      {
+        "text": "です"
+      },
+      {
+        "text": "じゃありません"
+      },
+      {
+        "text": "ですよ"
+      }
+    ],
+    "meaning": "Apakah Saudara Miller karyawan? — Ya, benar.",
+    "hint": "Membentuk kalimat tanya untuk menanyakan informasi.",
+    "explanation": "Tambahkan partikel 「か」 setelah 「です」 untuk membuat kalimat tanya sopan."
+  },
+  {
+    "bunpoId": "b-01-04",
+    "sentenceBefore": "グプタさんは 会社員です。わたし",
+    "sentenceAfter": " 会社員です。",
+    "furiganaBefore": "グプタさんは かいしゃいんです。わたし",
+    "furiganaAfter": " かいしゃいんです。",
+    "correct": {
+      "text": "も"
+    },
+    "distractors": [
+      {
+        "text": "は"
+      },
+      {
+        "text": "の"
+      },
+      {
+        "text": "か"
+      }
+    ],
+    "meaning": "Saudara Gupta karyawan. Saya juga karyawan.",
+    "hint": "Menyatakan kesamaan (\"juga\") dengan kalimat sebelumnya.",
+    "explanation": "Partikel 「も」 menggantikan 「は」 saat subjek memiliki kesamaan dengan pihak sebelumnya."
+  },
+  {
+    "bunpoId": "b-01-05",
+    "sentenceBefore": "ミラーさんは IMC",
+    "sentenceAfter": " 社員です。",
+    "furiganaAfter": " しゃいんです。",
+    "correct": {
+      "text": "の"
+    },
+    "distractors": [
+      {
+        "text": "は"
+      },
+      {
+        "text": "も"
+      },
+      {
+        "text": "を"
+      }
+    ],
+    "meaning": "Saudara Miller adalah karyawan IMC.",
+    "hint": "Menghubungkan instansi/afiliasi dengan status orang.",
+    "explanation": "「N1 の N2」 menyatakan kepemilikan, afiliasi, atau asal instansi."
+  },
+  {
+    "bunpoId": "b-02-01",
+    "sentenceBefore": "",
+    "sentenceAfter": "は わたしの 辞書です。",
+    "furiganaAfter": "は わたしの じしょです。",
+    "correct": {
+      "text": "これ"
+    },
+    "distractors": [
+      {
+        "text": "この"
+      },
+      {
+        "text": "ここ"
+      },
+      {
+        "text": "だれ"
+      }
+    ],
+    "meaning": "Ini adalah kamus saya.",
+    "hint": "Kata tunjuk benda yang berdiri sendiri tanpa kata benda.",
+    "explanation": "「これ / それ / あれ」 adalah kata ganti tunjuk benda, sedangkan 「この / その / あの」 wajib diikuti kata benda."
+  },
+  {
+    "bunpoId": "b-02-02",
+    "sentenceBefore": "",
+    "sentenceAfter": " ノートは 山田さんのです。",
+    "furiganaAfter": " ノートは やまださんのです。",
+    "correct": {
+      "text": "その"
+    },
+    "distractors": [
+      {
+        "text": "それ"
+      },
+      {
+        "text": "そこ"
+      },
+      {
+        "text": "だれ"
+      }
+    ],
+    "meaning": "Buku catatan itu milik Saudara Yamada.",
+    "hint": "Kata tunjuk yang langsung menempel pada kata benda.",
+    "explanation": "「この / その / あの」 harus langsung diikuti kata benda seperti 「その ノート」."
+  },
+  {
+    "bunpoId": "b-02-03",
+    "sentenceBefore": "それは 手帳ですか。― はい、",
+    "sentenceAfter": "。",
+    "furiganaBefore": "それは てちょうですか。― はい、",
+    "correct": {
+      "text": "そうです"
+    },
+    "distractors": [
+      {
+        "text": "ちがいます"
+      },
+      {
+        "text": "そうじゃありません"
+      },
+      {
+        "text": "これです"
+      }
+    ],
+    "meaning": "Apakah itu buku agenda? — Ya, benar.",
+    "hint": "Mengiyakan pertanyaan ya/tidak tentang kata benda.",
+    "explanation": "Gunakan 「はい、そうです」 untuk membenarkan pertanyaan kata benda, dan 「いいえ、そうじゃありません」 untuk menyangkal."
+  },
+  {
+    "bunpoId": "b-02-04",
+    "sentenceBefore": "それは ボールペンですか、",
+    "sentenceAfter": "。",
+    "correct": {
+      "text": "鉛筆ですか",
+      "furigana": "えんぴつですか"
+    },
+    "distractors": [
+      {
+        "text": "鉛筆です",
+        "furigana": "えんぴつです"
+      },
+      {
+        "text": "鉛筆も",
+        "furigana": "えんぴつも"
+      },
+      {
+        "text": "鉛筆じゃありません",
+        "furigana": "えんぴつじゃありません"
+      }
+    ],
+    "meaning": "Apakah itu pulpen, atau pensil?",
+    "hint": "Pertanyaan pilihan dua kemungkinan (A atau B).",
+    "explanation": "Pola 「S1 か、S2 か」 menaruh 「か」 di akhir kedua pilihan untuk bertanya \"A atau B?\"."
+  },
+  {
+    "bunpoId": "b-02-05",
+    "sentenceBefore": "これは ",
+    "sentenceAfter": " 本です。",
+    "furiganaAfter": " ほんです。",
+    "correct": {
+      "text": "日本語の",
+      "furigana": "にほんごの"
+    },
+    "distractors": [
+      {
+        "text": "日本語は",
+        "furigana": "にほんごは"
+      },
+      {
+        "text": "日本語も",
+        "furigana": "にほんごも"
+      },
+      {
+        "text": "日本語を",
+        "furigana": "にほんごを"
+      }
+    ],
+    "meaning": "Ini adalah buku bahasa Jepang.",
+    "hint": "Menjelaskan topik atau isi dari suatu benda.",
+    "explanation": "Partikel 「の」 dalam 「N1 の N2」 menerangkan topik, isi, atau pemilik dari kata benda N2."
+  },
+  {
+    "bunpoId": "b-03-01",
+    "sentenceBefore": "",
+    "sentenceAfter": "は 大学の 食堂です。",
+    "furiganaAfter": "は だいがくの しょくどうです。",
+    "correct": {
+      "text": "ここ"
+    },
+    "distractors": [
+      {
+        "text": "これ"
+      },
+      {
+        "text": "この"
+      },
+      {
+        "text": "どれ"
+      }
+    ],
+    "meaning": "Di sini adalah kantin universitas.",
+    "hint": "Kata tunjuk tempat yang berdiri sendiri.",
+    "explanation": "「ここ / そこ / あそこ」 digunakan untuk menunjuk lokasi atau ruangan secara langsung."
+  },
+  {
+    "bunpoId": "b-03-02",
+    "sentenceBefore": "お手洗いは ",
+    "sentenceAfter": "です。",
+    "furiganaBefore": "おてあらいは ",
+    "correct": {
+      "text": "あそこ"
+    },
+    "distractors": [
+      {
+        "text": "あれ"
+      },
+      {
+        "text": "あの"
+      },
+      {
+        "text": "だれ"
+      }
+    ],
+    "meaning": "Toilet ada di sebelah sana.",
+    "hint": "Menjelaskan letak tempat berada.",
+    "explanation": "Pola 「N は [Tempat] です」 menyatakan posisi atau lokasi keberadaan N."
+  },
+  {
+    "bunpoId": "b-03-03",
+    "sentenceBefore": "お国は ",
+    "sentenceAfter": "ですか。― インドネシアです。",
+    "furiganaBefore": "おくには ",
+    "correct": {
+      "text": "どちら"
+    },
+    "distractors": [
+      {
+        "text": "だれ"
+      },
+      {
+        "text": "いくら"
+      },
+      {
+        "text": "なん"
+      }
+    ],
+    "meaning": "Dari negara mana asalnya? — Indonesia.",
+    "hint": "Kata tanya sopan untuk asal negara atau instansi.",
+    "explanation": "「どちら」 adalah bentuk lebih sopan dari 「どこ」 untuk menanyakan negara, perusahaan, atau arah."
+  },
+  {
+    "bunpoId": "b-03-04",
+    "sentenceBefore": "これは ",
+    "sentenceAfter": " の くつです。",
+    "correct": {
+      "text": "イタリア"
+    },
+    "distractors": [
+      {
+        "text": "いくら"
+      },
+      {
+        "text": "どこ"
+      },
+      {
+        "text": "だれ"
+      }
+    ],
+    "meaning": "Ini adalah sepatu buatan Italia.",
+    "hint": "Menyebutkan negara atau merek pembuat benda.",
+    "explanation": "「[Negara / Perusahaan] の N」 menjelaskan negara asal atau merek pembuat barang."
+  },
+  {
+    "bunpoId": "b-03-05",
+    "sentenceBefore": "この かばんは ",
+    "sentenceAfter": "ですか。― 五千円です。",
+    "furiganaAfter": "ですか。― ごせんえんです。",
+    "correct": {
+      "text": "いくら"
+    },
+    "distractors": [
+      {
+        "text": "いつ"
+      },
+      {
+        "text": "どこ"
+      },
+      {
+        "text": "どちら"
+      }
+    ],
+    "meaning": "Tas ini berapa harganya? — 5.000 yen.",
+    "hint": "Menanyakan harga suatu barang.",
+    "explanation": "Gunakan 「いくらですか」 untuk menanyakan harga barang."
+  },
+  {
+    "bunpoId": "b-04-01",
+    "sentenceBefore": "東京は いま ",
+    "sentenceAfter": "ですか。― 午後 七時半です。",
+    "furiganaBefore": "とうきょうは いま ",
+    "furiganaAfter": "ですか。― ごご しちじはんです。",
+    "correct": {
+      "text": "何時",
+      "furigana": "なんじ"
+    },
+    "distractors": [
+      {
+        "text": "何分",
+        "furigana": "なんぷん"
+      },
+      {
+        "text": "いくら"
+      },
+      {
+        "text": "いつ"
+      }
+    ],
+    "meaning": "Di Tokyo sekarang jam berapa? — Jam 7:30 malam.",
+    "hint": "Menanyakan jam sekarang.",
+    "explanation": "Gunakan 「何時 (なんじ) ですか」 untuk menanyakan pukul berapa sekarang."
+  },
+  {
+    "bunpoId": "b-04-02",
+    "sentenceBefore": "きのう 図書館で ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "きのう としょかんで ",
+    "correct": {
+      "text": "勉強しませんでした",
+      "furigana": "べんきょうしませんでした"
+    },
+    "distractors": [
+      {
+        "text": "勉強します",
+        "furigana": "べんきょうします"
+      },
+      {
+        "text": "勉強しません",
+        "furigana": "べんきょうしません"
+      },
+      {
+        "text": "勉強しましょう",
+        "furigana": "べんきょうしましょう"
+      }
+    ],
+    "meaning": "Kemarin saya tidak belajar di perpustakaan.",
+    "hint": "Keterangan waktu \"kemarin\" menunjukkan bentuk lampau.",
+    "explanation": "Untuk kejadian lampau negatif, ubah akhiran kata kerja menjadi 「〜ませんでした」."
+  },
+  {
+    "bunpoId": "b-04-03",
+    "sentenceBefore": "毎朝 六時半",
+    "sentenceAfter": " 起きます。",
+    "furiganaBefore": "まいあさ ろくじはん",
+    "furiganaAfter": " おきます。",
+    "correct": {
+      "text": "に"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "へ"
+      },
+      {
+        "text": "が"
+      }
+    ],
+    "meaning": "Setiap pagi saya bangun pada pukul 6:30.",
+    "hint": "Penanda titik waktu spesifik yang berangka.",
+    "explanation": "Partikel 「に」 dipakai setelah keterangan waktu berangka seperti jam, tanggal, atau hari."
+  },
+  {
+    "bunpoId": "b-04-04",
+    "sentenceBefore": "銀行は 九時",
+    "sentenceAfter": " 三時までです。",
+    "furiganaBefore": "ぎんこうは くじ",
+    "furiganaAfter": " さんじまでです。",
+    "correct": {
+      "text": "から"
+    },
+    "distractors": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Bank buka dari jam 9 sampai jam 3.",
+    "hint": "Menandai titik awal rentang waktu.",
+    "explanation": "「〜から 〜まで」 dipakai berpasangan untuk menyatakan rentang \"dari ... sampai ...\"."
+  },
+  {
+    "bunpoId": "b-04-05",
+    "sentenceBefore": "銀行の 休みは 土曜日",
+    "sentenceAfter": " 日曜日です。",
+    "furiganaBefore": "ぎんこうの やすみは どようび",
+    "furiganaAfter": " にちようびです。",
+    "correct": {
+      "text": "と"
+    },
+    "distractors": [
+      {
+        "text": "も"
+      },
+      {
+        "text": "か"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Hari libur bank adalah hari Sabtu dan Minggu.",
+    "hint": "Menghubungkan dua kata benda (\"dan\").",
+    "explanation": "Partikel 「と」 menggabungkan dua kata benda secara setara dan lengkap."
+  },
+  {
+    "bunpoId": "b-04-06",
+    "sentenceBefore": "毎日 十時まで 働きます。― 大変です",
+    "sentenceAfter": "。",
+    "furiganaBefore": "まいにち じゅうじまで はたらきます。― たいへんです",
+    "correct": {
+      "text": "ね"
+    },
+    "distractors": [
+      {
+        "text": "か"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "meaning": "Setiap hari bekerja sampai jam 10. — Berat ya.",
+    "hint": "Menunjukkan simpati kepada lawan bicara.",
+    "explanation": "Partikel akhir 「ね」 dipakai untuk menyatakan empati atau meminta persetujuan ringan."
+  },
+  {
+    "bunpoId": "b-05-01",
+    "sentenceBefore": "来月、国",
+    "sentenceAfter": " 帰ります。",
+    "furiganaBefore": "らいげつ、くに",
+    "furiganaAfter": " かえります。",
+    "correct": {
+      "text": "へ"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "meaning": "Bulan depan saya pulang ke negara asal.",
+    "hint": "Menandai arah tujuan gerakan pulang.",
+    "explanation": "Kata kerja gerak (行きます/来ます/帰ります) memakai partikel 「へ」 setelah tempat tujuan."
+  },
+  {
+    "bunpoId": "b-05-02",
+    "sentenceBefore": "日曜日は ",
+    "sentenceAfter": " 行きませんでした。",
+    "furiganaBefore": "にちようびは ",
+    "furiganaAfter": " いきませんでした。",
+    "correct": {
+      "text": "どこへも"
+    },
+    "distractors": [
+      {
+        "text": "どこかへ"
+      },
+      {
+        "text": "どこへ"
+      },
+      {
+        "text": "なにも"
+      }
+    ],
+    "meaning": "Hari Minggu saya tidak pergi ke mana pun.",
+    "hint": "Menyangkal tempat tujuan secara mutlak.",
+    "explanation": "「どこ［へ］も ＋ bentuk negatif」 berarti \"tidak pergi ke mana pun\"."
+  },
+  {
+    "bunpoId": "b-05-03",
+    "sentenceBefore": "電車",
+    "sentenceAfter": " 学校へ 行きます。",
+    "furiganaBefore": "でんしゃ",
+    "furiganaAfter": " がっこうへ いきます。",
+    "correct": {
+      "text": "で"
+    },
+    "distractors": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Saya pergi ke sekolah naik kereta.",
+    "hint": "Menunjukkan alat transportasi yang digunakan.",
+    "explanation": "Partikel 「で」 menandai sarana atau alat transportasi untuk melakukan perpindahan."
+  },
+  {
+    "bunpoId": "b-05-04",
+    "sentenceBefore": "週末、友達",
+    "sentenceAfter": " 京都へ 行きます。",
+    "furiganaBefore": "しゅうまつ、ともだち",
+    "furiganaAfter": " きょうとへ いきます。",
+    "correct": {
+      "text": "と"
+    },
+    "distractors": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "を"
+      }
+    ],
+    "meaning": "Akhir pekan saya pergi ke Kyoto bersama teman.",
+    "hint": "Menyatakan melakukan kegiatan bersama orang lain.",
+    "explanation": "Partikel 「と」 setelah kata benda orang berarti \"bersama ...\"."
+  },
+  {
+    "bunpoId": "b-05-05",
+    "sentenceBefore": "",
+    "sentenceAfter": " 日本へ 来ましたか。― 去年の 三月です。",
+    "furiganaAfter": " にほんへ きましたか。― きょねんの さんがつです。",
+    "correct": {
+      "text": "いつ"
+    },
+    "distractors": [
+      {
+        "text": "どこ"
+      },
+      {
+        "text": "だれ"
+      },
+      {
+        "text": "いくら"
+      }
+    ],
+    "meaning": "Kapan Anda datang ke Jepang? — Bulan Maret tahun lalu.",
+    "hint": "Menanyakan waktu terjadinya suatu kegiatan.",
+    "explanation": "Kata tanya 「いつ」 dipakai untuk menanyakan \"kapan\" tanpa partikel 「に」."
+  },
+  {
+    "bunpoId": "b-06-01",
+    "sentenceBefore": "毎朝 パン",
+    "sentenceAfter": " 食べます。",
+    "furiganaBefore": "まいあさ パン",
+    "furiganaAfter": " たべます。",
+    "correct": {
+      "text": "を"
+    },
+    "distractors": [
+      {
+        "text": "で"
+      },
+      {
+        "text": "に"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Setiap pagi saya makan roti.",
+    "hint": "Menandai objek langsung dari kata kerja transitif.",
+    "explanation": "Partikel 「を」 menandai benda yang menjadi objek langsung suatu tindakan."
+  },
+  {
+    "bunpoId": "b-06-02",
+    "sentenceBefore": "きのうの 晩、日本語の ",
+    "sentenceAfter": "を しました。",
+    "furiganaBefore": "きのうの ばん、にほんごの ",
+    "correct": {
+      "text": "宿題",
+      "furigana": "しゅくだい"
+    },
+    "distractors": [
+      {
+        "text": "飲みます",
+        "furigana": "のみます"
+      },
+      {
+        "text": "書きます",
+        "furigana": "かきます"
+      },
+      {
+        "text": "読みます",
+        "furigana": "よみます"
+      }
+    ],
+    "meaning": "Tadi malam saya mengerjakan PR bahasa Jepang.",
+    "hint": "Kata benda kegiatan sebelum 「を します」.",
+    "explanation": "Pola 「[Kata Benda] を します」 berarti melakukan atau mengerjakan kegiatan tersebut."
+  },
+  {
+    "bunpoId": "b-06-03",
+    "sentenceBefore": "きのう 疲れたので、",
+    "sentenceAfter": " しませんでした。",
+    "furiganaBefore": "きのう つかれたので、",
+    "correct": {
+      "text": "何も",
+      "furigana": "なにも"
+    },
+    "distractors": [
+      {
+        "text": "何か",
+        "furigana": "なにか"
+      },
+      {
+        "text": "どこか"
+      },
+      {
+        "text": "いつも"
+      }
+    ],
+    "meaning": "Kemarin karena capek, saya tidak melakukan apa pun.",
+    "hint": "Bentuk negatif mutlak (\"tidak ... apa pun\").",
+    "explanation": "「何も (なにも) ＋ bentuk negatif」 dipakai untuk menyatakan tidak melakukan apa pun."
+  },
+  {
+    "bunpoId": "b-06-04",
+    "sentenceBefore": "図書館",
+    "sentenceAfter": " 本を 読みます。",
+    "furiganaBefore": "としょかん",
+    "furiganaAfter": " ほんを よみます。",
+    "correct": {
+      "text": "で"
+    },
+    "distractors": [
+      {
+        "text": "へ"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "meaning": "Saya membaca buku di perpustakaan.",
+    "hint": "Menunjukkan lokasi tempat aktivitas berlangsung.",
+    "explanation": "Partikel 「で」 menandai tempat di mana sebuah aksi atau kegiatan dilakukan."
+  },
+  {
+    "bunpoId": "b-06-05",
+    "sentenceBefore": "いっしょに お茶を ",
+    "sentenceAfter": "。― ええ、いいですね。",
+    "furiganaBefore": "いっしょに おちゃを ",
+    "correct": {
+      "text": "飲みませんか",
+      "furigana": "のみませんか"
+    },
+    "distractors": [
+      {
+        "text": "飲みました",
+        "furigana": "のみました"
+      },
+      {
+        "text": "飲みません",
+        "furigana": "のみません"
+      },
+      {
+        "text": "飲んでいます",
+        "furigana": "のんでいます"
+      }
+    ],
+    "meaning": "Maukah minum teh bersama? — Ya, ide bagus.",
+    "hint": "Mengajak lawan bicara secara sopan.",
+    "explanation": "Akhiran 「Vませんか」 adalah bentuk ajakan sopan (\"Maukah kita...?\")."
+  },
+  {
+    "bunpoId": "b-07-01",
+    "sentenceBefore": "日本人は はし",
+    "sentenceAfter": " ごはんを 食べます。",
+    "furiganaBefore": "にほんじんは はし",
+    "furiganaAfter": " ごはんを たべます。",
+    "correct": {
+      "text": "で"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "に"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Orang Jepang makan nasi menggunakan sumpit.",
+    "hint": "Menunjukkan alat yang digunakan.",
+    "explanation": "Partikel 「で」 dipakai untuk menyatakan alat, cara, atau bahasa yang digunakan."
+  },
+  {
+    "bunpoId": "b-07-02",
+    "sentenceBefore": "「ありがとう」は 英語で ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "「ありがとう」は えいごで ",
+    "correct": {
+      "text": "何ですか",
+      "furigana": "なんですか"
+    },
+    "distractors": [
+      {
+        "text": "どうですか"
+      },
+      {
+        "text": "どこですか"
+      },
+      {
+        "text": "だれですか"
+      }
+    ],
+    "meaning": "\"Arigatou\" dalam bahasa Inggris apa?",
+    "hint": "Menanyakan padanan kata dalam bahasa lain.",
+    "explanation": "Pola 「「Kata」は [Bahasa] で 何ですか」 menanyakan terjemahan kata tersebut."
+  },
+  {
+    "bunpoId": "b-07-03",
+    "sentenceBefore": "友達が 本を 忘れたので、",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ともだちが ほんを わすれたので、",
+    "correct": {
+      "text": "貸しました",
+      "furigana": "かしました"
+    },
+    "distractors": [
+      {
+        "text": "借りました",
+        "furigana": "かりました"
+      },
+      {
+        "text": "習いました",
+        "furigana": "ならいました"
+      },
+      {
+        "text": "もらいました"
+      }
+    ],
+    "meaning": "Karena teman lupa membawa buku, saya meminjamkannya.",
+    "hint": "Arah keluar: saya memberi/meminjamkan ke orang lain.",
+    "explanation": "Gunakan 「あげます / 貸します / 教えます」 jika pembicara menjadi pihak pemberi."
+  },
+  {
+    "bunpoId": "b-07-04",
+    "sentenceBefore": "佐藤さんは 先生です。日本語を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "さとうさんは せんせいです。にほんごを ",
+    "correct": {
+      "text": "習いました",
+      "furigana": "ならいました"
+    },
+    "distractors": [
+      {
+        "text": "教えました",
+        "furigana": "おしえました"
+      },
+      {
+        "text": "あげました"
+      },
+      {
+        "text": "貸しました",
+        "furigana": "かしました"
+      }
+    ],
+    "meaning": "Saudari Sato adalah guru. Saya belajar bahasa Jepang darinya.",
+    "hint": "Arah masuk: belajar/menerima dari orang lain.",
+    "explanation": "Gunakan 「[Orang] に もらいます / 借ります / 習います」 jika kita pihak penerima."
+  },
+  {
+    "bunpoId": "b-07-05",
+    "sentenceBefore": "もう レポートを 書きましたか。― いいえ、",
+    "sentenceAfter": "。",
+    "furiganaBefore": "もう レポートを かきましたか。― いいえ、",
+    "correct": {
+      "text": "まだです"
+    },
+    "distractors": [
+      {
+        "text": "もうです"
+      },
+      {
+        "text": "そうです"
+      },
+      {
+        "text": "ありません"
+      }
+    ],
+    "meaning": "Apakah sudah menulis laporan? — Belum.",
+    "hint": "Jawaban sopan untuk menyatakan \"belum selesai\".",
+    "explanation": "Pertanyaan 「もう Vましたか」 dijawab negatif dengan 「いいえ、まだです」."
+  },
+  {
+    "bunpoId": "b-08-01",
+    "sentenceBefore": "ワット先生は ",
+    "sentenceAfter": "。とても 忙しいです。",
+    "furiganaBefore": "ワットせんせいは ",
+    "furiganaAfter": "。とても いそがしいです。",
+    "correct": {
+      "text": "暇じゃありません",
+      "furigana": "ひまじゃありません"
+    },
+    "distractors": [
+      {
+        "text": "暇でした",
+        "furigana": "ひまでした"
+      },
+      {
+        "text": "暇です",
+        "furigana": "ひまです"
+      },
+      {
+        "text": "暇くないです",
+        "furigana": "ひまくないです"
+      }
+    ],
+    "meaning": "Guru Watt tidak senggang. Beliau sangat sibuk.",
+    "hint": "Bentuk negatif sopan kata sifat-な (暇).",
+    "explanation": "Kata sifat-な disangkal dengan 「〜じゃありません」 (bukan 「〜くないです」)."
+  },
+  {
+    "bunpoId": "b-08-02",
+    "sentenceBefore": "この 辞書は あまり ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "この じしょは あまり ",
+    "correct": {
+      "text": "よくないです"
+    },
+    "distractors": [
+      {
+        "text": "いいくないです"
+      },
+      {
+        "text": "いいじゃありません"
+      },
+      {
+        "text": "よくじゃありません"
+      }
+    ],
+    "meaning": "Kamus ini tidak begitu bagus.",
+    "hint": "Bentuk negatif kata sifat-い khusus 「いい」.",
+    "explanation": "Kata sifat-い 「いい」 selalu berubah melalui bentuk 「よい」 → negatifnya 「よくないです」."
+  },
+  {
+    "bunpoId": "b-08-03",
+    "sentenceBefore": "富士山は ",
+    "sentenceAfter": " 山です。",
+    "furiganaBefore": "ふじさんは ",
+    "furiganaAfter": " やまです。",
+    "correct": {
+      "text": "有名な",
+      "furigana": "ゆうめいな"
+    },
+    "distractors": [
+      {
+        "text": "有名",
+        "furigana": "ゆうめい"
+      },
+      {
+        "text": "有名い",
+        "furigana": "ゆうめいい"
+      },
+      {
+        "text": "有名の",
+        "furigana": "ゆうめいの"
+      }
+    ],
+    "meaning": "Gunung Fuji adalah gunung yang terkenal.",
+    "hint": "Kata sifat-な menerangkan kata benda di belakangnya.",
+    "explanation": "Saat kata sifat-な diletakkan sebelum kata benda, wajib disambung dengan 「な」."
+  },
+  {
+    "bunpoId": "b-08-04",
+    "sentenceBefore": "きょうは ",
+    "sentenceAfter": " 寒くないです。",
+    "furiganaAfter": " さむくないです。",
+    "correct": {
+      "text": "あまり"
+    },
+    "distractors": [
+      {
+        "text": "とても"
+      },
+      {
+        "text": "よく"
+      },
+      {
+        "text": "たくさん"
+      }
+    ],
+    "meaning": "Hari ini tidak begitu dingin.",
+    "hint": "Kata keterangan yang berpasangan dengan bentuk negatif.",
+    "explanation": "「あまり」 selalu berpasangan dengan bentuk negatif dan berarti \"tidak begitu ...\"."
+  },
+  {
+    "bunpoId": "b-08-05",
+    "sentenceBefore": "京都は ",
+    "sentenceAfter": " 町ですか。― 古い 町です。",
+    "furiganaBefore": "きょうとは ",
+    "furiganaAfter": " まちですか。― ふるい まちです。",
+    "correct": {
+      "text": "どんな"
+    },
+    "distractors": [
+      {
+        "text": "どう"
+      },
+      {
+        "text": "どちら"
+      },
+      {
+        "text": "いくら"
+      }
+    ],
+    "meaning": "Kyoto kota yang seperti apa? — Kota yang tua.",
+    "hint": "Menanyakan ciri/sifat yang langsung diikuti kata benda.",
+    "explanation": "「どんな ＋ Kata Benda」 menanyakan jenis atau sifat benda (\"yang seperti apa?\"), berbeda dari 「どうですか」 yang berdiri sendiri."
+  },
+  {
+    "bunpoId": "b-08-06",
+    "sentenceBefore": "日本の 地下鉄は 便利です",
+    "sentenceAfter": "、ちょっと 高いです。",
+    "furiganaBefore": "にほんの ちかてつは べんりです",
+    "furiganaAfter": "、ちょっと たかいです。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "そして"
+      },
+      {
+        "text": "から"
+      },
+      {
+        "text": "と"
+      }
+    ],
+    "meaning": "Kereta bawah tanah Jepang praktis, tetapi agak mahal.",
+    "hint": "Menghubungkan dua pernyataan yang berlawanan.",
+    "explanation": "Partikel penghubung 「が」 setelah 「です/ます」 berarti \"tetapi / namun\"."
+  },
+  {
+    "bunpoId": "b-09-01",
+    "sentenceBefore": "私は 日本語",
+    "sentenceAfter": " 少し わかります。",
+    "furiganaBefore": "わたしは にほんご",
+    "furiganaAfter": " すこし わかります。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Saya sedikit mengerti bahasa Jepang.",
+    "hint": "Objek dari 「わかります」 atau 「あります」.",
+    "explanation": "Kata kerja keadaan seperti 「わかります」 dan 「あります」 menandai objeknya dengan partikel 「が」."
+  },
+  {
+    "bunpoId": "b-09-02",
+    "sentenceBefore": "サントスさんは 絵",
+    "sentenceAfter": " 上手です。",
+    "furiganaBefore": "サントスさんは え",
+    "furiganaAfter": " じょうずです。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Saudara Santos pandai menggambar.",
+    "hint": "Menandai objek kata sifat kesukaan/kemampuan.",
+    "explanation": "Kata sifat seperti 「好き / 嫌い / 上手 / 下手」 menggunakan partikel 「が」."
+  },
+  {
+    "bunpoId": "b-09-03",
+    "sentenceBefore": "",
+    "sentenceAfter": " スポーツが 好きですか。― サッカーです。",
+    "furiganaAfter": " スポーツが すきですか。― サッカーです。",
+    "correct": {
+      "text": "どんな"
+    },
+    "distractors": [
+      {
+        "text": "どう"
+      },
+      {
+        "text": "いくら"
+      },
+      {
+        "text": "いつ"
+      }
+    ],
+    "meaning": "Olahraga yang seperti apa yang Anda suka? — Sepak bola.",
+    "hint": "Menanyakan jenis kesukaan di depan kata benda.",
+    "explanation": "Gunakan 「どんな N が 好きですか」 untuk menanyakan jenis benda/aktivitas yang disukai."
+  },
+  {
+    "bunpoId": "b-09-04",
+    "sentenceBefore": "ひらがなは だいたい わかりますが、漢字は ",
+    "sentenceAfter": " わかりません。",
+    "furiganaBefore": "ひらがなは だいたい わかりますが、かんじは ",
+    "correct": {
+      "text": "全然",
+      "furigana": "ぜんぜん"
+    },
+    "distractors": [
+      {
+        "text": "たくさん"
+      },
+      {
+        "text": "よく"
+      },
+      {
+        "text": "だいたい"
+      }
+    ],
+    "meaning": "Hiragana cukup mengerti, tetapi kanji sama sekali tidak.",
+    "hint": "Menegaskan kalimat negatif (\"sama sekali tidak\").",
+    "explanation": "「全然 (ぜんぜん) ＋ negatif」 berarti \"sama sekali tidak ...\"."
+  },
+  {
+    "bunpoId": "b-09-05",
+    "sentenceBefore": "時間が ありません",
+    "sentenceAfter": "、新聞を 読みません。",
+    "furiganaBefore": "じかんが ありません",
+    "furiganaAfter": "、しんぶんを よみません。",
+    "correct": {
+      "text": "から"
+    },
+    "distractors": [
+      {
+        "text": "が"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "でも"
+      }
+    ],
+    "meaning": "Karena tidak ada waktu, saya tidak membaca koran.",
+    "hint": "Menjelaskan alasan sebelum akibat.",
+    "explanation": "「Alasan + から、Akibat」 menyatakan sebab-akibat (\"karena ..., maka ...\")."
+  },
+  {
+    "bunpoId": "b-10-01",
+    "sentenceBefore": "ロビーに 男の 人が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ロビーに おとこの ひとが ",
+    "correct": {
+      "text": "います"
+    },
+    "distractors": [
+      {
+        "text": "あります"
+      },
+      {
+        "text": "します"
+      },
+      {
+        "text": "なります"
+      }
+    ],
+    "meaning": "Di lobi ada seorang laki-laki.",
+    "hint": "Keberadaan makhluk hidup (orang/hewan).",
+    "explanation": "Gunakan 「います」 untuk makhluk hidup (orang/hewan) dan 「あります」 untuk benda mati."
+  },
+  {
+    "bunpoId": "b-10-02",
+    "sentenceBefore": "机の 上",
+    "sentenceAfter": " 写真が あります。",
+    "furiganaBefore": "つくえの うえ",
+    "furiganaAfter": " しゃしんが あります。",
+    "correct": {
+      "text": "に"
+    },
+    "distractors": [
+      {
+        "text": "で"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Di atas meja ada foto.",
+    "hint": "Menandai tempat keberadaan benda.",
+    "explanation": "Pola 「[Tempat] に N が あります / います」 memakai partikel 「に」 untuk lokasi keberadaan."
+  },
+  {
+    "bunpoId": "b-10-03",
+    "sentenceBefore": "ミラーさんは いま 会議室",
+    "sentenceAfter": " います。",
+    "furiganaBefore": "ミラーさんは いま かいぎしつ",
+    "correct": {
+      "text": "に"
+    },
+    "distractors": [
+      {
+        "text": "で"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Saudara Miller sekarang berada di ruang rapat.",
+    "hint": "Menandai lokasi di mana subjek berada.",
+    "explanation": "Pola 「N は [Tempat] に います / あります」 memakai 「に」 untuk tempat berada."
+  },
+  {
+    "bunpoId": "b-10-04",
+    "sentenceBefore": "銀行は スーパーと 本屋の ",
+    "sentenceAfter": "に あります。",
+    "furiganaBefore": "ぎんこうは スーパーと ほんやの ",
+    "correct": {
+      "text": "間",
+      "furigana": "あいだ"
+    },
+    "distractors": [
+      {
+        "text": "中",
+        "furigana": "なか"
+      },
+      {
+        "text": "上",
+        "furigana": "うえ"
+      },
+      {
+        "text": "下",
+        "furigana": "した"
+      }
+    ],
+    "meaning": "Bank berada di antara supermarket dan toko buku.",
+    "hint": "Menunjuk posisi di antara dua tempat.",
+    "explanation": "「A と B の 間 (あいだ)」 berarti \"di antara A dan B\"."
+  },
+  {
+    "bunpoId": "b-10-05",
+    "sentenceBefore": "箱の 中に 手紙",
+    "sentenceAfter": " 写真などが あります。",
+    "furiganaBefore": "はこの なかに てがみ",
+    "furiganaAfter": " しゃしんなどが あります。",
+    "correct": {
+      "text": "や"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "に"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Di dalam kotak ada surat, foto, dan lain-lain.",
+    "hint": "Menyebutkan contoh benda secara tidak lengkap.",
+    "explanation": "「N1 や N2 ［など］」 berarti \"N1, N2, dan lain-lain\" (hanya contoh sebagian)."
+  },
+  {
+    "bunpoId": "b-11-01",
+    "sentenceBefore": "テーブルの 上に りんごが ",
+    "sentenceAfter": " あります。",
+    "furiganaBefore": "テーブルの うえに りんごが ",
+    "correct": {
+      "text": "四つ",
+      "furigana": "よっつ"
+    },
+    "distractors": [
+      {
+        "text": "四人",
+        "furigana": "よにん"
+      },
+      {
+        "text": "四台",
+        "furigana": "よんだい"
+      },
+      {
+        "text": "四枚",
+        "furigana": "よんまい"
+      }
+    ],
+    "meaning": "Di atas meja ada empat buah apel.",
+    "hint": "Satuan hitung umum untuk buah-buahan kecil.",
+    "explanation": "Gunakan 「〜つ」 (ひとつ, ふたつ, みっつ, よっつ...) untuk menghitung buah atau benda umum."
+  },
+  {
+    "bunpoId": "b-11-02",
+    "sentenceBefore": "会社に 外国人が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "かいしゃに がいこくじんが ",
+    "correct": {
+      "text": "二人 います",
+      "furigana": "ふたり います"
+    },
+    "distractors": [
+      {
+        "text": "ふたつ います"
+      },
+      {
+        "text": "二本 います",
+        "furigana": "にほん います"
+      },
+      {
+        "text": "二台 います",
+        "furigana": "にだい います"
+      }
+    ],
+    "meaning": "Di perusahaan ada dua orang asing.",
+    "hint": "Satuan hitung jumlah orang + kata kerja keberadaan.",
+    "explanation": "Untuk orang gunakan 「一人 (ひとり), 二人 (ふたり), 三人...」 dan diletakkan sebelum kata kerja 「います」."
+  },
+  {
+    "bunpoId": "b-11-03",
+    "sentenceBefore": "東京から 大阪まで ",
+    "sentenceAfter": " かかりますか。",
+    "furiganaBefore": "とうきょうから おおさかまで ",
+    "correct": {
+      "text": "どのくらい"
+    },
+    "distractors": [
+      {
+        "text": "いくつ"
+      },
+      {
+        "text": "いくら"
+      },
+      {
+        "text": "なんじ"
+      }
+    ],
+    "meaning": "Dari Tokyo ke Osaka memakan waktu berapa lama?",
+    "hint": "Menanyakan lama durasi waktu tempuh.",
+    "explanation": "Gunakan 「どのくらい かかりますか」 untuk menanyakan berapa lama waktu yang dibutuhkan."
+  },
+  {
+    "bunpoId": "b-11-04",
+    "sentenceBefore": "一週間",
+    "sentenceAfter": " 二回 テニスを します。",
+    "furiganaBefore": "いっしゅうかん",
+    "furiganaAfter": " にかい テニスを します。",
+    "correct": {
+      "text": "に"
+    },
+    "distractors": [
+      {
+        "text": "で"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Dalam satu minggu saya bermain tenis dua kali.",
+    "hint": "Menandai frekuensi dalam satu periode waktu.",
+    "explanation": "Pola 「[Periode] に [Jumlah] 回 V」 memakai partikel 「に」 untuk menyatakan frekuensi per periode."
+  },
+  {
+    "bunpoId": "b-11-05",
+    "sentenceBefore": "会社の 休みは 日曜日",
+    "sentenceAfter": "です。",
+    "furiganaBefore": "かいしゃの やすみは にちようび",
+    "correct": {
+      "text": "だけ"
+    },
+    "distractors": [
+      {
+        "text": "ごろ"
+      },
+      {
+        "text": "から"
+      },
+      {
+        "text": "まで"
+      }
+    ],
+    "meaning": "Hari libur perusahaan hanya hari Minggu saja.",
+    "hint": "Menyatakan batasan (\"hanya / cuma\").",
+    "explanation": "Tambahkan 「だけ」 setelah kata benda atau jumlah untuk menyatakan \"hanya ~\"."
+  },
+  {
+    "bunpoId": "b-12-01",
+    "sentenceBefore": "きのうは ",
+    "sentenceAfter": "。とても 涼しかったです。",
+    "furiganaAfter": "。とても すずしかったです。",
+    "correct": {
+      "text": "雨でした",
+      "furigana": "あめでした"
+    },
+    "distractors": [
+      {
+        "text": "雨です",
+        "furigana": "あめです"
+      },
+      {
+        "text": "雨かった",
+        "furigana": "あめかった"
+      },
+      {
+        "text": "雨くなかった",
+        "furigana": "あめくなかった"
+      }
+    ],
+    "meaning": "Kemarin hujan. Udaranya sangat sejuk.",
+    "hint": "Bentuk lampau sopan untuk kata benda.",
+    "explanation": "Kata benda dan kata sifat-な diubah ke lampau positif dengan 「でした」."
+  },
+  {
+    "bunpoId": "b-12-02",
+    "sentenceBefore": "きのうの パーティーは とても ",
+    "sentenceAfter": "。",
+    "correct": {
+      "text": "楽しかったです",
+      "furigana": "たのしかったです"
+    },
+    "distractors": [
+      {
+        "text": "楽しいでした",
+        "furigana": "たのしいでした"
+      },
+      {
+        "text": "楽しいです",
+        "furigana": "たのしいです"
+      },
+      {
+        "text": "楽しいかった",
+        "furigana": "たのしいかった"
+      }
+    ],
+    "meaning": "Pesta kemarin sangat menyenangkan.",
+    "hint": "Bentuk lampau sopan kata sifat-い (楽しい).",
+    "explanation": "Kata sifat-い diubah ke lampau dengan melepas 「い」 dan menambahkan 「かったです」 (bukan 楽しいでした)."
+  },
+  {
+    "bunpoId": "b-12-03",
+    "sentenceBefore": "この 車は あの 車",
+    "sentenceAfter": " 大きいです。",
+    "furiganaBefore": "この くるまは あの くるま",
+    "furiganaAfter": " おおきいです。",
+    "correct": {
+      "text": "より"
+    },
+    "distractors": [
+      {
+        "text": "ほど"
+      },
+      {
+        "text": "から"
+      },
+      {
+        "text": "まで"
+      }
+    ],
+    "meaning": "Mobil ini lebih besar daripada mobil itu.",
+    "hint": "Membandingkan dua benda (\"daripada\").",
+    "explanation": "Pola perbandingan 「N1 は N2 より KS です」 meletakkan 「より」 tepat setelah pembanding N2."
+  },
+  {
+    "bunpoId": "b-12-04",
+    "sentenceBefore": "夏と 冬と ",
+    "sentenceAfter": " 好きですか。― 夏の ほうが 好きです。",
+    "furiganaBefore": "なつと ふゆと ",
+    "furiganaAfter": " すきですか。― なつの ほうが すきです。",
+    "correct": {
+      "text": "どちらが"
+    },
+    "distractors": [
+      {
+        "text": "どれが"
+      },
+      {
+        "text": "だれが"
+      },
+      {
+        "text": "いつが"
+      }
+    ],
+    "meaning": "Antara musim panas dan musim dingin, mana yang lebih disukai? — Lebih suka musim panas.",
+    "hint": "Memilih antara dua hal (A atau B).",
+    "explanation": "Untuk membandingkan tepat dua pilihan, gunakan 「どちらが」 (bukan 「どれ」 / 「どれが」)."
+  },
+  {
+    "bunpoId": "b-12-05",
+    "sentenceBefore": "スポーツで 何が ",
+    "sentenceAfter": " おもしろいですか。",
+    "furiganaBefore": "スポーツで なにが ",
+    "correct": {
+      "text": "いちばん"
+    },
+    "distractors": [
+      {
+        "text": "もっと"
+      },
+      {
+        "text": "より"
+      },
+      {
+        "text": "とても"
+      }
+    ],
+    "meaning": "Di antara olahraga, apa yang paling menarik?",
+    "hint": "Menanyakan tingkat superlatif (\"paling\").",
+    "explanation": "Pola 「[Kelompok] で 何/どこ/だれ/いつ が いちばん KS ですか」 menyatakan \"yang paling ~\"."
+  },
+  {
+    "bunpoId": "b-13-01",
+    "sentenceBefore": "私は 新しい カメラ",
+    "sentenceAfter": " 欲しいです。",
+    "furiganaBefore": "わたしは あたらしい カメラ",
+    "furiganaAfter": " ほしいです。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "に"
+      },
+      {
+        "text": "で"
+      }
+    ],
+    "meaning": "Saya ingin memiliki kamera baru.",
+    "hint": "Menandai benda yang diinginkan dengan 「欲しいです」.",
+    "explanation": "Kata sifat 「欲しいです」 menandai benda yang diinginkan dengan partikel 「が」 (bukan 「を」)."
+  },
+  {
+    "bunpoId": "b-13-02",
+    "sentenceBefore": "日本の 料理が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "にほんの りょうりが ",
+    "correct": {
+      "text": "食べたいです",
+      "furigana": "たべたいです"
+    },
+    "distractors": [
+      {
+        "text": "食べますたい",
+        "furigana": "たべますたい"
+      },
+      {
+        "text": "食べるたい",
+        "furigana": "たべるたい"
+      },
+      {
+        "text": "食べてたい",
+        "furigana": "たべてたい"
+      }
+    ],
+    "meaning": "Saya ingin makan masakan Jepang.",
+    "hint": "Menyatakan keinginan melakukan kata kerja.",
+    "explanation": "Buang 「ます」 lalu tambahkan 「たいです」 untuk menyatakan \"ingin melakukan ...\"."
+  },
+  {
+    "bunpoId": "b-13-03",
+    "sentenceBefore": "京都へ お寺を ",
+    "sentenceAfter": " 行きます。",
+    "furiganaBefore": "きょうとへ おてらを ",
+    "furiganaAfter": " いきます。",
+    "correct": {
+      "text": "見に",
+      "furigana": "みに"
+    },
+    "distractors": [
+      {
+        "text": "見て",
+        "furigana": "みて"
+      },
+      {
+        "text": "見る",
+        "furigana": "みる"
+      },
+      {
+        "text": "見ます",
+        "furigana": "みます"
+      }
+    ],
+    "meaning": "Saya pergi ke Kyoto untuk melihat kuil.",
+    "hint": "Menyatakan tujuan dari pergi/datang/pulang.",
+    "explanation": "Gunakan 「[V bentuk-ます] に 行きます」 untuk menyatakan tujuan kepergian (\"pergi untuk ...\")."
+  },
+  {
+    "bunpoId": "b-13-04",
+    "sentenceBefore": "のどが 渇きましたから、",
+    "sentenceAfter": " 飲みたいです。",
+    "furiganaBefore": "のどが かわきましたから、",
+    "furiganaAfter": " のみたいです。",
+    "correct": {
+      "text": "何か",
+      "furigana": "なにか"
+    },
+    "distractors": [
+      {
+        "text": "何も",
+        "furigana": "なにも"
+      },
+      {
+        "text": "どこか"
+      },
+      {
+        "text": "だれか"
+      }
+    ],
+    "meaning": "Karena haus, saya ingin minum sesuatu.",
+    "hint": "Menyatakan \"sesuatu\" dalam kalimat positif.",
+    "explanation": "「何か (なにか)」 dipakai untuk benda yang tidak spesifik (\"sesuatu\"), biasanya tanpa partikel 「を」."
+  },
+  {
+    "bunpoId": "b-13-05",
+    "sentenceBefore": "毎晩 十一時",
+    "sentenceAfter": " 寝ます。",
+    "furiganaBefore": "まいばん じゅういちじ",
+    "furiganaAfter": " ねます。",
+    "correct": {
+      "text": "ごろ"
+    },
+    "distractors": [
+      {
+        "text": "ぐらい"
+      },
+      {
+        "text": "ずつ"
+      },
+      {
+        "text": "だけ"
+      }
+    ],
+    "meaning": "Setiap malam saya tidur sekitar jam 11.",
+    "hint": "Kira-kira untuk titik waktu (jam/bulan).",
+    "explanation": "「ごろ」 dipakai untuk perkiraan titik waktu (jam 11-an), sedangkan 「ぐらい」 untuk perkiraan durasi/jumlah."
+  },
+  {
+    "bunpoId": "b-14-01",
+    "sentenceBefore": "すみません、ここに 名前を ",
+    "sentenceAfter": " ください。",
+    "furiganaBefore": "すみません、ここに なまえを ",
+    "correct": {
+      "text": "書いて",
+      "furigana": "かいて"
+    },
+    "distractors": [
+      {
+        "text": "書って",
+        "furigana": "かって"
+      },
+      {
+        "text": "書んで",
+        "furigana": "かんで"
+      },
+      {
+        "text": "書きて",
+        "furigana": "かきて"
+      }
+    ],
+    "meaning": "Maaf, tolong tulis nama Anda di sini.",
+    "hint": "Perubahan bentuk-て kata kerja akhiran きます (書きます).",
+    "explanation": "Kata kerja Golongan I berakhiran 「きます」 berubah menjadi 「いて」 (書きます → 書いて), kecuali 行きます → 行って."
+  },
+  {
+    "bunpoId": "b-14-02",
+    "sentenceBefore": "もう少し ゆっくり ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "もうすこし ゆっくり ",
+    "correct": {
+      "text": "話してください",
+      "furigana": "はなしてください"
+    },
+    "distractors": [
+      {
+        "text": "話しますください",
+        "furigana": "はなしますください"
+      },
+      {
+        "text": "話すください",
+        "furigana": "はなすください"
+      },
+      {
+        "text": "話してあげます",
+        "furigana": "はなしてあげます"
+      }
+    ],
+    "meaning": "Tolong berbicara sedikit lebih pelan.",
+    "hint": "Meminta lawan bicara melakukan sesuatu dengan sopan.",
+    "explanation": "Pola 「V(bentuk-て) + ください」 dipakai untuk meminta atau mempersilakan dengan sopan."
+  },
+  {
+    "bunpoId": "b-14-03",
+    "sentenceBefore": "いま 外で 雨が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "いま そとで あめが ",
+    "correct": {
+      "text": "降っています",
+      "furigana": "ふっています"
+    },
+    "distractors": [
+      {
+        "text": "降ります",
+        "furigana": "ふります"
+      },
+      {
+        "text": "降りました",
+        "furigana": "ふりました"
+      },
+      {
+        "text": "降ってください",
+        "furigana": "ふってください"
+      }
+    ],
+    "meaning": "Sekarang di luar hujan sedang turun.",
+    "hint": "Menyatakan aksi yang sedang berlangsung saat ini.",
+    "explanation": "Pola 「V(bentuk-て) + います」 menunjukkan aktivitas atau fenomena yang sedang berlangsung."
+  },
+  {
+    "bunpoId": "b-14-04",
+    "sentenceBefore": "重そうですね。荷物を ",
+    "sentenceAfter": "。― すみません。",
+    "furiganaBefore": "おもそうですね。にもつを ",
+    "correct": {
+      "text": "持ちましょうか",
+      "furigana": "もちましょうか"
+    },
+    "distractors": [
+      {
+        "text": "持ちませんか",
+        "furigana": "もちませんか"
+      },
+      {
+        "text": "持ちたいですか",
+        "furigana": "もちたいですか"
+      },
+      {
+        "text": "持ちましたか",
+        "furigana": "もちましたか"
+      }
+    ],
+    "meaning": "Kelihatannya berat ya. Bagaimana kalau saya bawakan barangnya? — Maaf merepotkan.",
+    "hint": "Menawarkan bantuan kepada lawan bicara.",
+    "explanation": "「V(ます)ましょうか」 dipakai untuk menawarkan bantuan (\"Bagaimana kalau saya bantu...?\")."
+  },
+  {
+    "bunpoId": "b-14-05",
+    "sentenceBefore": "あ、バス",
+    "sentenceAfter": " 来ましたよ。",
+    "furiganaAfter": " きましたよ。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "meaning": "Eh, busnya sudah datang tuh!",
+    "hint": "Menandai subjek kejadian yang baru tampak langsung.",
+    "explanation": "Saat melaporkan kejadian atau fenomena alam yang terlihat langsung, subjek ditandai dengan 「が」."
+  },
+  {
+    "bunpoId": "b-14-06",
+    "sentenceBefore": "この コピー機の ",
+    "sentenceAfter": "を 教えてください。",
+    "furiganaBefore": "この コピーきの ",
+    "furiganaAfter": "を おしえてください。",
+    "correct": {
+      "text": "使い方",
+      "furigana": "つかいかた"
+    },
+    "distractors": [
+      {
+        "text": "使う方",
+        "furigana": "つかうかた"
+      },
+      {
+        "text": "使って方",
+        "furigana": "つかってかた"
+      },
+      {
+        "text": "使いほう",
+        "furigana": "つかいほう"
+      }
+    ],
+    "meaning": "Tolong beri tahu cara menggunakan mesin fotokopi ini.",
+    "hint": "Menyatakan \"cara melakukan\" kata kerja.",
+    "explanation": "Gabungkan akar kata kerja (tanpa 「ます」) + 「方 (かた)」 untuk membentuk kata benda \"cara me-V\"."
+  },
+  {
+    "bunpoId": "b-15-01",
+    "sentenceBefore": "ここで 写真を ",
+    "sentenceAfter": "。― ええ、いいですよ。",
+    "furiganaBefore": "ここで しゃしんを ",
+    "correct": {
+      "text": "撮ってもいいですか",
+      "furigana": "とってもいいですか"
+    },
+    "distractors": [
+      {
+        "text": "撮らなくてもいいですか",
+        "furigana": "とらなくてもいいですか"
+      },
+      {
+        "text": "撮ってはいけませんか",
+        "furigana": "とってはいけませんか"
+      },
+      {
+        "text": "撮ったことがありますか",
+        "furigana": "とったことがありますか"
+      }
+    ],
+    "meaning": "Bolehkah saya mengambil foto di sini? — Ya, boleh.",
+    "hint": "Meminta izin untuk melakukan sesuatu.",
+    "explanation": "Pola 「V(bentuk-て) + もいいですか」 dipakai untuk meminta izin (\"Bolehkah saya...?\")."
+  },
+  {
+    "bunpoId": "b-15-02",
+    "sentenceBefore": "ここで たばこを ",
+    "sentenceAfter": "。禁煙です。",
+    "furiganaAfter": "。きんえんです。",
+    "correct": {
+      "text": "吸ってはいけません",
+      "furigana": "すってはいけません"
+    },
+    "distractors": [
+      {
+        "text": "吸ってもいいです",
+        "furigana": "すってもいいです"
+      },
+      {
+        "text": "吸わなくてもいいです",
+        "furigana": "すわなくてもいいです"
+      },
+      {
+        "text": "吸ったほうがいいです",
+        "furigana": "すったほうがいいです"
+      }
+    ],
+    "meaning": "Di sini tidak boleh merokok. Dilarang merokok.",
+    "hint": "Menyatakan larangan tegas (dilarang keras).",
+    "explanation": "「V(bentuk-て) + はいけません」 berarti \"tidak boleh / dilarang melakukan V\"."
+  },
+  {
+    "bunpoId": "b-15-03",
+    "sentenceBefore": "私は もう ",
+    "sentenceAfter": "。子どもが 二人 います。",
+    "furiganaBefore": "わたしは もう ",
+    "furiganaAfter": "。こどもが ふたり います。",
+    "correct": {
+      "text": "結婚しています",
+      "furigana": "けっこんしています"
+    },
+    "distractors": [
+      {
+        "text": "結婚しました",
+        "furigana": "けっこんしました"
+      },
+      {
+        "text": "結婚します",
+        "furigana": "けっこんします"
+      },
+      {
+        "text": "結婚してあります",
+        "furigana": "けっこんしてあります"
+      }
+    ],
+    "meaning": "Saya sudah menikah. Saya punya dua anak.",
+    "hint": "Menyatakan status diri yang masih berlangsung hingga kini.",
+    "explanation": "Untuk status berkelanjutan seperti menikah, tinggal, atau memiliki pekerjaan, pakai 「〜ています」."
+  },
+  {
+    "bunpoId": "b-15-04",
+    "sentenceBefore": "兄は 東京の 銀行で ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "あには とうきょうの ぎんこうで ",
+    "correct": {
+      "text": "働いています",
+      "furigana": "はたらいています"
+    },
+    "distractors": [
+      {
+        "text": "働いてあります",
+        "furigana": "はたらいてあります"
+      },
+      {
+        "text": "働いてみます",
+        "furigana": "はたらいてみます"
+      },
+      {
+        "text": "働いておきます",
+        "furigana": "はたらいておきます"
+      }
+    ],
+    "meaning": "Kakak laki-laki saya bekerja di bank di Tokyo.",
+    "hint": "Menyatakan pekerjaan tetap atau kebiasaan rutin.",
+    "explanation": "Pekerjaan rutin atau tempat kerja tetap dinyatakan dengan 「V(bentuk-て) + います」."
+  },
+  {
+    "bunpoId": "b-15-05",
+    "sentenceBefore": "市役所の 電話番号を 知っていますか。― いいえ、",
+    "sentenceAfter": "。",
+    "furiganaBefore": "しやくしょの でんわばんごうを しっていますか。― いいえ、",
+    "correct": {
+      "text": "知りません",
+      "furigana": "しりません"
+    },
+    "distractors": [
+      {
+        "text": "知っていません",
+        "furigana": "しっていません"
+      },
+      {
+        "text": "知りませんでした",
+        "furigana": "しりませんでした"
+      },
+      {
+        "text": "知りました",
+        "furigana": "しりました"
+      }
+    ],
+    "meaning": "Apakah Anda tahu nomor telepon balai kota? — Tidak, saya tidak tahu.",
+    "hint": "Bentuk negatif standar dari 「知っています」.",
+    "explanation": "Negatif dari 「知っています」 adalah 「知りません」 (bukan 「知っていません」)."
+  },
+  {
+    "bunpoId": "b-16-01",
+    "sentenceBefore": "朝 コーヒーを ",
+    "sentenceAfter": "、会社へ 行きます。",
+    "furiganaBefore": "あさ コーヒーを ",
+    "furiganaAfter": "、かいしゃへ いきます。",
+    "correct": {
+      "text": "飲んで",
+      "furigana": "のんで"
+    },
+    "distractors": [
+      {
+        "text": "飲むで",
+        "furigana": "のむで"
+      },
+      {
+        "text": "飲み",
+        "furigana": "のみ"
+      },
+      {
+        "text": "飲んだ",
+        "furigana": "のんだ"
+      }
+    ],
+    "meaning": "Pagi hari saya minum kopi, lalu pergi ke kantor.",
+    "hint": "Menyambung urutan dua kegiatan secara berurutan.",
+    "explanation": "Bentuk-て menyambungkan dua atau lebih aksi sesuai urutan terjadinya (\"V1, lalu V2\")."
+  },
+  {
+    "bunpoId": "b-16-02",
+    "sentenceBefore": "国へ ",
+    "sentenceAfter": "、父の 会社で 働きます。",
+    "furiganaBefore": "くにへ ",
+    "furiganaAfter": "、ちちの かいしゃで はたらきます。",
+    "correct": {
+      "text": "帰ってから",
+      "furigana": "かえってから"
+    },
+    "distractors": [
+      {
+        "text": "帰るから",
+        "furigana": "かえるから"
+      },
+      {
+        "text": "帰ってからで",
+        "furigana": "かえってからで"
+      },
+      {
+        "text": "帰ったり",
+        "furigana": "かえったり"
+      }
+    ],
+    "meaning": "Setelah pulang ke negara asal, saya bekerja di perusahaan ayah.",
+    "hint": "Menegaskan aksi kedua baru dimulai setelah aksi pertama selesai.",
+    "explanation": "「V1(bentuk-て) + から、V2」 berarti \"Setelah selesai melakukan V1, baru melakukan V2\"."
+  },
+  {
+    "bunpoId": "b-16-03",
+    "sentenceBefore": "大阪は ",
+    "sentenceAfter": "、食べ物が おいしいです。",
+    "furiganaBefore": "おおさかは ",
+    "furiganaAfter": "、たべものが おいしいです。",
+    "correct": {
+      "text": "にぎやかで"
+    },
+    "distractors": [
+      {
+        "text": "にぎやかくて"
+      },
+      {
+        "text": "にぎやかなで"
+      },
+      {
+        "text": "にぎやかく"
+      }
+    ],
+    "meaning": "Osaka ramai, dan makanannya enak.",
+    "hint": "Menghubungkan kata sifat-な (にぎやか) dengan klausa berikutnya.",
+    "explanation": "Untuk menyambung kata sifat-な atau kata benda, gunakan 「で」 (sedangkan kata sifat-い menjadi 「〜くて」)."
+  },
+  {
+    "bunpoId": "b-16-04",
+    "sentenceBefore": "マリアさんは ",
+    "sentenceAfter": " 長くて、きれいです。",
+    "furiganaAfter": " ながくて、きれいです。",
+    "correct": {
+      "text": "髪が",
+      "furigana": "かみが"
+    },
+    "distractors": [
+      {
+        "text": "髪を",
+        "furigana": "かみを"
+      },
+      {
+        "text": "髪で",
+        "furigana": "かみで"
+      },
+      {
+        "text": "髪に",
+        "furigana": "かみに"
+      }
+    ],
+    "meaning": "Saudari Maria rambutnya panjang dan cantik.",
+    "hint": "Menandai bagian tubuh atau ciri khas dari topik 「N1 は」.",
+    "explanation": "Pola deskripsi 「N1 は N2 が KS です」 menandai topik besar dengan 「は」 dan ciri khususnya dengan 「が」."
+  },
+  {
+    "bunpoId": "b-16-05",
+    "sentenceBefore": "田中さんは ",
+    "sentenceAfter": " 人ですか。― あの 背が高い 人です。",
+    "furiganaBefore": "たなかさんは ",
+    "furiganaAfter": " ひとですか。― あの せがたかい ひとです。",
+    "correct": {
+      "text": "どの"
+    },
+    "distractors": [
+      {
+        "text": "どれ"
+      },
+      {
+        "text": "どこ"
+      },
+      {
+        "text": "どう"
+      }
+    ],
+    "meaning": "Saudara Tanaka orang yang mana? — Orang yang tinggi itu.",
+    "hint": "Menunjuk satu dari beberapa pilihan di depan kata benda.",
+    "explanation": "「どの ＋ N」 dipakai jika langsung diikuti kata benda (sedangkan 「どれ」 berdiri sendiri)."
+  },
+  {
+    "bunpoId": "b-17-01",
+    "sentenceBefore": "あぶないですから、機械に ",
+    "sentenceAfter": " ください。",
+    "furiganaBefore": "あぶないですから、きかいに ",
+    "correct": {
+      "text": "触らないで",
+      "furigana": "さわらないで"
+    },
+    "distractors": [
+      {
+        "text": "触りないで",
+        "furigana": "さわりないで"
+      },
+      {
+        "text": "触らないて",
+        "furigana": "さわらないて"
+      },
+      {
+        "text": "触ない",
+        "furigana": "さわない"
+      }
+    ],
+    "meaning": "Karena berbahaya, tolong jangan menyentuh mesin.",
+    "hint": "Perubahan bentuk-ない dari kata kerja akhiran ります (触ります).",
+    "explanation": "Kata kerja Golongan I berakhiran 「ります」 berubah ke deret-a 「ら」 + ない (触ります → 触らない)."
+  },
+  {
+    "bunpoId": "b-17-02",
+    "sentenceBefore": "ここは 撮影禁止です。写真を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ここは さつえいきんしです。しゃしんを ",
+    "correct": {
+      "text": "撮らないでください",
+      "furigana": "とらないでください"
+    },
+    "distractors": [
+      {
+        "text": "撮らなくてもいいです",
+        "furigana": "とらなくてもいいです"
+      },
+      {
+        "text": "撮らなければなりません",
+        "furigana": "とらなければなりません"
+      },
+      {
+        "text": "撮ってください",
+        "furigana": "とってください"
+      }
+    ],
+    "meaning": "Di sini dilarang memotret. Tolong jangan mengambil foto.",
+    "hint": "Permintaan sopan untuk melarang sesuatu.",
+    "explanation": "「V(bentuk-ない) + でください」 berarti \"Tolong jangan melakukan V\"."
+  },
+  {
+    "bunpoId": "b-17-03",
+    "sentenceBefore": "あしたは 締め切りです。レポートを ",
+    "sentenceAfter": "。",
+    "correct": {
+      "text": "出さなければなりません",
+      "furigana": "ださなければなりません"
+    },
+    "distractors": [
+      {
+        "text": "出さなくてもいいです",
+        "furigana": "ださなくてもいいです"
+      },
+      {
+        "text": "出さないでください",
+        "furigana": "ださないでください"
+      },
+      {
+        "text": "出してもいいです",
+        "furigana": "だしてもいいです"
+      }
+    ],
+    "meaning": "Besok tenggat waktunya. Harus menyerahkan laporan.",
+    "hint": "Menyatakan kewajiban (\"harus\").",
+    "explanation": "「V(ない-tanpa い) + なければなりません」 berarti \"harus melakukan V\".",
+    "furiganaBefore": "あしたは しめきりです。レポートを "
+  },
+  {
+    "bunpoId": "b-17-04",
+    "sentenceBefore": "あしたは 日曜日ですから、早く ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "あしたは にちようびですから、はやく ",
+    "correct": {
+      "text": "起きなくてもいいです",
+      "furigana": "おきなくてもいいです"
+    },
+    "distractors": [
+      {
+        "text": "起きなければなりません",
+        "furigana": "おきなければなりません"
+      },
+      {
+        "text": "起きないでください",
+        "furigana": "おきないでください"
+      },
+      {
+        "text": "起きてはいけません",
+        "furigana": "おきてはいけません"
+      }
+    ],
+    "meaning": "Karena besok hari Minggu, tidak usah bangun pagi.",
+    "hint": "Menyatakan ketidakharsan (\"tidak perlu / tidak usah\").",
+    "explanation": "「V(ない-tanpa い) + くてもいいです」 berarti \"tidak harus / tidak apa-apa jika tidak melakukan V\"."
+  },
+  {
+    "bunpoId": "b-17-05",
+    "sentenceBefore": "土曜日",
+    "sentenceAfter": " この 本を 返さなければなりません。",
+    "furiganaBefore": "どようび",
+    "furiganaAfter": " この ほんを かえさなければなりません。",
+    "correct": {
+      "text": "までに"
+    },
+    "distractors": [
+      {
+        "text": "まで"
+      },
+      {
+        "text": "から"
+      },
+      {
+        "text": "に"
+      }
+    ],
+    "meaning": "Paling lambat hari Sabtu harus mengembalikan buku ini.",
+    "hint": "Menandai batas akhir (deadline) suatu tindakan.",
+    "explanation": "「[Waktu] までに」 berarti \"paling lambat sebelum ...\", berbeda dari 「まで」 yang menyatakan durasi terus-menerus."
+  },
+  {
+    "bunpoId": "b-18-01",
+    "sentenceBefore": "家で ごはんを ",
+    "sentenceAfter": " まえに、手を 洗います。",
+    "furiganaBefore": "いえで ごはんを ",
+    "furiganaAfter": " まえに、てを あらいます。",
+    "correct": {
+      "text": "食べる",
+      "furigana": "たべる"
+    },
+    "distractors": [
+      {
+        "text": "食べます",
+        "furigana": "たべます"
+      },
+      {
+        "text": "食べて",
+        "furigana": "たべて"
+      },
+      {
+        "text": "食べた",
+        "furigana": "たべた"
+      }
+    ],
+    "meaning": "Sebelum makan di rumah, saya mencuci tangan.",
+    "hint": "Pola 「まえに」 membutuhkan kata kerja bentuk kamus.",
+    "explanation": "Bentuk kamus (辞書形) untuk kata kerja Golongan II 「食べます」 adalah 「食べる」."
+  },
+  {
+    "bunpoId": "b-18-02",
+    "sentenceBefore": "ミラーさんは 漢字を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ミラーさんは かんじを ",
+    "correct": {
+      "text": "読むことができます",
+      "furigana": "よむことができます"
+    },
+    "distractors": [
+      {
+        "text": "読んでことがあります",
+        "furigana": "よんでことがあります"
+      },
+      {
+        "text": "読みますことができます",
+        "furigana": "よみますことができます"
+      },
+      {
+        "text": "読むことが あります",
+        "furigana": "よむことが あります"
+      }
+    ],
+    "meaning": "Saudara Miller bisa membaca kanji.",
+    "hint": "Menyatakan kemampuan atau kebisaan.",
+    "explanation": "Gunakan 「V(kamus) + ことができます」 untuk menyatakan mampu atau bisa melakukan V."
+  },
+  {
+    "bunpoId": "b-18-03",
+    "sentenceBefore": "わたしの 趣味は 映画を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "わたしの しゅみは えいがを ",
+    "correct": {
+      "text": "見ることです",
+      "furigana": "みることです"
+    },
+    "distractors": [
+      {
+        "text": "見ることになります",
+        "furigana": "みることになります"
+      },
+      {
+        "text": "見たことがあります",
+        "furigana": "みたことがあります"
+      },
+      {
+        "text": "見るつもりです",
+        "furigana": "みるつもりです"
+      }
+    ],
+    "meaning": "Hobi saya adalah menonton film.",
+    "hint": "Membendakan kata kerja untuk menyebutkan hobi.",
+    "explanation": "「V(kamus) + こと」 mengubah kata kerja menjadi kata benda (\"hal melakukan V\")."
+  },
+  {
+    "bunpoId": "b-18-04",
+    "sentenceBefore": "日本へ ",
+    "sentenceAfter": "、大学で 日本語を 勉強しました。",
+    "furiganaBefore": "にほんへ ",
+    "furiganaAfter": "、だいがくで にほんごを べんきょうしました。",
+    "correct": {
+      "text": "来るまえに",
+      "furigana": "くるまえに"
+    },
+    "distractors": [
+      {
+        "text": "来たまえに",
+        "furigana": "きたまえに"
+      },
+      {
+        "text": "来ているまえに",
+        "furigana": "きているまえに"
+      },
+      {
+        "text": "来てから",
+        "furigana": "きてから"
+      }
+    ],
+    "meaning": "Sebelum datang ke Jepang, saya belajar bahasa Jepang di universitas.",
+    "hint": "Menyatakan aksi dilakukan sebelum datang.",
+    "explanation": "「V1(kamus) + まえに、V2」 selalu memakai bentuk kamus untuk V1 meskipun V2 berbentuk lampau."
+  },
+  {
+    "bunpoId": "b-18-05",
+    "sentenceBefore": "日本では ",
+    "sentenceAfter": " 馬に 乗ることが できません。",
+    "furiganaBefore": "にほんでは ",
+    "furiganaAfter": " うまに のることが できません。",
+    "correct": {
+      "text": "なかなか"
+    },
+    "distractors": [
+      {
+        "text": "ぜひ"
+      },
+      {
+        "text": "たくさん"
+      },
+      {
+        "text": "とても"
+      }
+    ],
+    "meaning": "Di Jepang sulit sekali / jarang bisa naik kuda.",
+    "hint": "Keterangan yang berpasangan dengan bentuk negatif (\"jarang / tidak mudah\").",
+    "explanation": "「なかなか ＋ bentuk negatif」 mengungkapkan bahwa suatu hal sulit terjadi atau tidak kunjung terwujud."
+  },
+  {
+    "bunpoId": "b-19-01",
+    "sentenceBefore": "日本へ ",
+    "sentenceAfter": " ことがありますか。",
+    "furiganaBefore": "にほんへ ",
+    "correct": {
+      "text": "行った",
+      "furigana": "いった"
+    },
+    "distractors": [
+      {
+        "text": "行いた",
+        "furigana": "いいた"
+      },
+      {
+        "text": "行んだ",
+        "furigana": "いんだ"
+      },
+      {
+        "text": "行ったて",
+        "furigana": "いったて"
+      }
+    ],
+    "meaning": "Apakah Anda pernah pergi ke Jepang?",
+    "hint": "Pengecualian bentuk-た untuk 「行きます」.",
+    "explanation": "Bentuk-た dari 「行きます」 adalah 「行った」 (pengecualian, bukan 「行いた」)."
+  },
+  {
+    "bunpoId": "b-19-02",
+    "sentenceBefore": "富士山に ",
+    "sentenceAfter": "。― はい、一度 あります。",
+    "furiganaBefore": "ふじさんに ",
+    "furiganaAfter": "。― はい、いちど あります。",
+    "correct": {
+      "text": "登ったことがありますか",
+      "furigana": "のぼったことがありますか"
+    },
+    "distractors": [
+      {
+        "text": "登ることができますか",
+        "furigana": "のぼることができますか"
+      },
+      {
+        "text": "登りますか",
+        "furigana": "のぼりますか"
+      },
+      {
+        "text": "登ったつもりですか",
+        "furigana": "のぼったつもりですか"
+      }
+    ],
+    "meaning": "Apakah Anda pernah mendaki Gunung Fuji? — Ya, satu kali.",
+    "hint": "Menanyakan pengalaman hidup (\"pernah\").",
+    "explanation": "「V(bentuk-た) + ことがあります」 menyatakan pengalaman yang pernah dialami sebelumnya."
+  },
+  {
+    "bunpoId": "b-19-03",
+    "sentenceBefore": "日曜日は 部屋を ",
+    "sentenceAfter": " します。",
+    "furiganaBefore": "にちようびは へやを ",
+    "correct": {
+      "text": "掃除したり、洗濯したり",
+      "furigana": "そうじしたり、せんたくしたり"
+    },
+    "distractors": [
+      {
+        "text": "掃除して、洗濯して",
+        "furigana": "そうじして、せんたくして"
+      },
+      {
+        "text": "掃除した、洗濯した",
+        "furigana": "そうじした、せんたくした"
+      },
+      {
+        "text": "掃除する、洗濯する",
+        "furigana": "そうじする、せんたくする"
+      }
+    ],
+    "meaning": "Hari Minggu saya melakukan hal seperti bersih-bersih kamar dan mencuci.",
+    "hint": "Menyebutkan contoh beberapa kegiatan yang dilakukan.",
+    "explanation": "Gunakan 「V1たり、V2たり します」 untuk menyebutkan beberapa contoh aktivitas secara tidak kaku."
+  },
+  {
+    "bunpoId": "b-19-04",
+    "sentenceBefore": "練習しましたから、日本語が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "れんしゅうしましたから、にほんごが ",
+    "correct": {
+      "text": "上手になりました",
+      "furigana": "じょうずになりました"
+    },
+    "distractors": [
+      {
+        "text": "上手くなりました",
+        "furigana": "うまくなりました"
+      },
+      {
+        "text": "上手ですなりました",
+        "furigana": "じょうずですなりました"
+      },
+      {
+        "text": "上手なりました",
+        "furigana": "じょうずなりました"
+      }
+    ],
+    "meaning": "Karena sudah berlatih, bahasa Jepang saya menjadi mahir.",
+    "hint": "Perubahan kata sifat-な (上手) dengan 「なります」.",
+    "explanation": "Kata sifat-な dan kata benda menyambung ke 「なります」 dengan partikel 「に」 (上手になりました)."
+  },
+  {
+    "bunpoId": "b-19-05",
+    "sentenceBefore": "春が 近いですから、",
+    "sentenceAfter": " 暖かくなりましたね。",
+    "furiganaBefore": "はるが ちかいですから、",
+    "furiganaAfter": " あたたかくなりましたね。",
+    "correct": {
+      "text": "だんだん"
+    },
+    "distractors": [
+      {
+        "text": "もうすぐ"
+      },
+      {
+        "text": "ぜひ"
+      },
+      {
+        "text": "なかなか"
+      }
+    ],
+    "meaning": "Karena musim semi sudah dekat, udaranya berangsur-angsur menjadi hangat ya.",
+    "hint": "Menunjukkan proses perubahan bertahap.",
+    "explanation": "「だんだん」 (\"berangsur-angsur\") menjelaskan perubahan keadaan yang terjadi sedikit demi sedikit."
+  },
+  {
+    "bunpoId": "b-20-01",
+    "sentenceBefore": "あした 駅へ ",
+    "sentenceAfter": "？ ― うん、行くよ。",
+    "furiganaBefore": "あした えきへ ",
+    "furiganaAfter": "？ ― うん、いくよ。",
+    "correct": {
+      "text": "行く",
+      "furigana": "いく"
+    },
+    "distractors": [
+      {
+        "text": "行きます",
+        "furigana": "いきます"
+      },
+      {
+        "text": "行った",
+        "furigana": "いった"
+      },
+      {
+        "text": "行くです",
+        "furigana": "いくです"
+      }
+    ],
+    "meaning": "Besok pergi ke stasiun? — Ya, pergi kok.",
+    "hint": "Ragam santai kepada teman akrab untuk kegiatan besok.",
+    "explanation": "Dalam ragam santai (普通体), kata kerja non-lampau memakai bentuk kamus seperti 「行く」 tanpa 「ます/です」."
+  },
+  {
+    "bunpoId": "b-20-02",
+    "sentenceBefore": "きのう 図書館で ",
+    "sentenceAfter": "。― ううん、しなかったよ。",
+    "furiganaBefore": "きのう としょかんで ",
+    "correct": {
+      "text": "勉強した",
+      "furigana": "べんきょうした"
+    },
+    "distractors": [
+      {
+        "text": "勉強します",
+        "furigana": "べんきょうします"
+      },
+      {
+        "text": "勉強する",
+        "furigana": "べんきょうする"
+      },
+      {
+        "text": "勉強しない",
+        "furigana": "べんきょうしない"
+      }
+    ],
+    "meaning": "Kemarin belajar di perpustakaan? — Enggak, nggak belajar kok.",
+    "hint": "Bertanya tentang kejadian kemarin dalam ragam santai.",
+    "explanation": "Pertanyaan santai bentuk lampau memakai bentuk-た (「勉強した？」) dengan intonasi naik."
+  },
+  {
+    "bunpoId": "b-20-03",
+    "sentenceBefore": "ねえ、きのうの テスト、あまり ",
+    "sentenceAfter": " よ。",
+    "correct": {
+      "text": "簡単じゃなかった",
+      "furigana": "かんたんじゃなかった"
+    },
+    "distractors": [
+      {
+        "text": "簡単くなかった",
+        "furigana": "かんたんくなかった"
+      },
+      {
+        "text": "簡単じゃありませんでした",
+        "furigana": "かんたんじゃありませんでした"
+      },
+      {
+        "text": "簡単だった",
+        "furigana": "かんたんだった"
+      }
+    ],
+    "meaning": "Hei, tes kemarin tidak begitu mudah lho.",
+    "hint": "Bentuk lampau negatif kata sifat-な dalam ragam biasa.",
+    "explanation": "Kata sifat-な 「簡単」 dalam ragam biasa lampau negatif menjadi 「簡単じゃなかった」.",
+    "furiganaBefore": "ねえ、きのうの テスト、あまり "
+  },
+  {
+    "bunpoId": "b-20-04",
+    "sentenceBefore": "夏休み、国へ ",
+    "sentenceAfter": "？ ― うん、帰るよ。",
+    "furiganaBefore": "なつやすみ、くにへ ",
+    "furiganaAfter": "？ ― うん、かえるよ。",
+    "correct": {
+      "text": "帰るの",
+      "furigana": "かえるの"
+    },
+    "distractors": [
+      {
+        "text": "帰るだ",
+        "furigana": "かえるだ"
+      },
+      {
+        "text": "帰るよ",
+        "furigana": "かえるよ"
+      },
+      {
+        "text": "帰るか",
+        "furigana": "かえるか"
+      }
+    ],
+    "meaning": "Libur musim panas pulang ke negara asal? — Ya, pulang kok.",
+    "hint": "Kalimat tanya lembut/akrab kepada teman.",
+    "explanation": "Dalam ragam santai, akhiran 「〜の？」 sering digunakan untuk bertanya secara akrab."
+  },
+  {
+    "bunpoId": "b-20-05",
+    "sentenceBefore": "この 漫画、おもしろい",
+    "sentenceAfter": "、ちょっと 高いね。",
+    "furiganaBefore": "この まんが、おもしろい",
+    "furiganaAfter": "、ちょっと たかいね。",
+    "correct": {
+      "text": "けど"
+    },
+    "distractors": [
+      {
+        "text": "から"
+      },
+      {
+        "text": "ので"
+      },
+      {
+        "text": "しか"
+      }
+    ],
+    "meaning": "Komik ini menarik sih, tapi agak mahal ya.",
+    "hint": "Konjungsi santai untuk \"tetapi\".",
+    "explanation": "「けど」 adalah padanan santai dari 「が」 (\"tetapi\") dalam percakapan akrab."
+  },
+  {
+    "bunpoId": "b-21-01",
+    "sentenceBefore": "あした 雨が ",
+    "sentenceAfter": " と思います。",
+    "furiganaBefore": "あした あめが ",
+    "furiganaAfter": " とおもいます。",
+    "correct": {
+      "text": "降る",
+      "furigana": "ふる"
+    },
+    "distractors": [
+      {
+        "text": "降って",
+        "furigana": "ふって"
+      },
+      {
+        "text": "降った",
+        "furigana": "ふった"
+      },
+      {
+        "text": "降ります",
+        "furigana": "ふります"
+      }
+    ],
+    "meaning": "Saya rasa besok akan turun hujan.",
+    "hint": "Pendapat tentang kejadian yang akan datang sebelum 「と思います」.",
+    "explanation": "Sebelum 「と思います」 wajib menggunakan bentuk biasa (karena besok -> bentuk kamus 「降る」)."
+  },
+  {
+    "bunpoId": "b-21-02",
+    "sentenceBefore": "日本の 交通",
+    "sentenceAfter": " どう 思いますか。",
+    "furiganaBefore": "にほんの こうつう",
+    "furiganaAfter": " どう おもいますか。",
+    "correct": {
+      "text": "について"
+    },
+    "distractors": [
+      {
+        "text": "にとって"
+      },
+      {
+        "text": "によって"
+      },
+      {
+        "text": "にそって"
+      }
+    ],
+    "meaning": "Bagaimana pendapat Anda mengenai transportasi di Jepang?",
+    "hint": "Menanyakan pendapat tentang suatu topik.",
+    "explanation": "「N について どう 思いますか」 dipakai untuk menanyakan pendapat mengenai topik N."
+  },
+  {
+    "bunpoId": "b-21-03",
+    "sentenceBefore": "サントスさんは 来週 パリへ ",
+    "sentenceAfter": " 言っていました。",
+    "furiganaBefore": "サントスさんは らいしゅう パリへ ",
+    "furiganaAfter": " いっていました。",
+    "correct": {
+      "text": "行くと",
+      "furigana": "いくと"
+    },
+    "distractors": [
+      {
+        "text": "行きます",
+        "furigana": "いきます"
+      },
+      {
+        "text": "行ってと",
+        "furigana": "いってと"
+      },
+      {
+        "text": "行くを",
+        "furigana": "いくを"
+      }
+    ],
+    "meaning": "Saudara Santos bilang minggu depan dia akan pergi ke Paris.",
+    "hint": "Kutipan tidak langsung dengan 「と言いました / 言っていました」.",
+    "explanation": "Sebelum 「と 言います / 言っていました」 gunakan bentuk biasa diikuti partikel 「と」."
+  },
+  {
+    "bunpoId": "b-21-04",
+    "sentenceBefore": "この 料理は おいしい",
+    "sentenceAfter": "？ ― ええ、おいしいですね。",
+    "furiganaBefore": "この りょうりは おいしい",
+    "correct": {
+      "text": "でしょう"
+    },
+    "distractors": [
+      {
+        "text": "でした"
+      },
+      {
+        "text": "ですか"
+      },
+      {
+        "text": "ですよ"
+      }
+    ],
+    "meaning": "Masakan ini enak kan? — Ya, memang enak ya.",
+    "hint": "Meminta persetujuan dari lawan bicara.",
+    "explanation": "Akhiran 「〜でしょう？」 dengan intonasi naik meminta persetujuan lawan bicara (\"...kan?\")."
+  },
+  {
+    "bunpoId": "b-21-05",
+    "sentenceBefore": "しばらくですね。これから お茶",
+    "sentenceAfter": " 飲みませんか。",
+    "furiganaBefore": "しばらくですね。これから おちゃ",
+    "furiganaAfter": " のみませんか。",
+    "correct": {
+      "text": "でも"
+    },
+    "distractors": [
+      {
+        "text": "しか"
+      },
+      {
+        "text": "だけ"
+      },
+      {
+        "text": "まで"
+      }
+    ],
+    "meaning": "Sudah lama tidak bertemu ya. Bagaimana kalau minum teh atau semacamnya?",
+    "hint": "Ajakan santai yang tidak memaksa (\"... atau apa kek\").",
+    "explanation": "Partikel 「でも」 setelah kata benda dalam ajakan memberi kesan ringan dan tidak memaksa."
+  },
+  {
+    "bunpoId": "b-22-01",
+    "sentenceBefore": "これは 私が 京都で ",
+    "sentenceAfter": " 写真です。",
+    "furiganaBefore": "これは わたしが きょうとで ",
+    "furiganaAfter": " しゃしんです。",
+    "correct": {
+      "text": "撮った",
+      "furigana": "とった"
+    },
+    "distractors": [
+      {
+        "text": "撮ります",
+        "furigana": "とります"
+      },
+      {
+        "text": "撮って",
+        "furigana": "とって"
+      },
+      {
+        "text": "撮り",
+        "furigana": "とり"
+      }
+    ],
+    "meaning": "Ini adalah foto yang saya ambil di Kyoto.",
+    "hint": "Anak kalimat penjelas kata benda wajib bentuk biasa.",
+    "explanation": "Kata kerja yang menerangkan kata benda di belakangnya harus berbentuk biasa (bukan bentuk-ます atau bentuk-て)."
+  },
+  {
+    "bunpoId": "b-22-02",
+    "sentenceBefore": "母",
+    "sentenceAfter": " 作った ケーキは おいしかったです。",
+    "furiganaBefore": "はは",
+    "furiganaAfter": " つくった ケーキは おいしかったです。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "は"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      }
+    ],
+    "meaning": "Kue yang dibuat ibu sangat enak.",
+    "hint": "Subjek di dalam anak kalimat penjelas benda.",
+    "explanation": "Subjek di dalam anak kalimat penjelas kata benda ditandai partikel 「が」 (bukan 「は」)."
+  },
+  {
+    "bunpoId": "b-22-03",
+    "sentenceBefore": "静かで、家賃が ",
+    "sentenceAfter": " 部屋を 探しています。",
+    "furiganaBefore": "しずかで、やちんが ",
+    "furiganaAfter": " へやを さがしています。",
+    "correct": {
+      "text": "安い",
+      "furigana": "やすい"
+    },
+    "distractors": [
+      {
+        "text": "安いだ",
+        "furigana": "やすいだ"
+      },
+      {
+        "text": "安いの",
+        "furigana": "やすいの"
+      },
+      {
+        "text": "安いな",
+        "furigana": "やすいな"
+      }
+    ],
+    "meaning": "Saya sedang mencari kamar yang tenang dan sewanya murah.",
+    "hint": "Kata sifat-い yang langsung menerangkan kata benda.",
+    "explanation": "Kata sifat-い langsung disambung ke kata benda tanpa 「だ」 atau 「な」."
+  },
+  {
+    "bunpoId": "b-22-04",
+    "sentenceBefore": "今朝は 忙しくて、朝ごはんを ",
+    "sentenceAfter": " 時間が ありませんでした。",
+    "furiganaBefore": "けさは いそがしくて、あさごはんを ",
+    "furiganaAfter": " じかんが ありませんでした。",
+    "correct": {
+      "text": "食べる",
+      "furigana": "たべる"
+    },
+    "distractors": [
+      {
+        "text": "食べて",
+        "furigana": "たべて"
+      },
+      {
+        "text": "食べます",
+        "furigana": "たべます"
+      },
+      {
+        "text": "食べた",
+        "furigana": "たべた"
+      }
+    ],
+    "meaning": "Tadi pagi sibuk, jadi tidak ada waktu untuk makan sarapan.",
+    "hint": "Bentuk kata kerja sebelum 「時間 / 約束 / 用事」.",
+    "explanation": "Sebelum kata benda seperti 「時間 / 約束 / 用事」 selalu pakai bentuk kamus (「食べる 時間」)."
+  },
+  {
+    "bunpoId": "b-22-05",
+    "sentenceBefore": "兄は 白い 帽子を ",
+    "sentenceAfter": " います。",
+    "furiganaBefore": "あには しろい ぼうしを ",
+    "correct": {
+      "text": "かぶって"
+    },
+    "distractors": [
+      {
+        "text": "きて"
+      },
+      {
+        "text": "はいて"
+      },
+      {
+        "text": "かけて"
+      }
+    ],
+    "meaning": "Kakak laki-laki saya memakai topi putih.",
+    "hint": "Kata kerja \"memakai\" khusus untuk topi/kepala.",
+    "explanation": "Topi/kepala memakai 「かぶります」 (baju atas 「着ます」, celana/sepatu 「はきます」, kacamata 「かけます」)."
+  },
+  {
+    "bunpoId": "b-23-01",
+    "sentenceBefore": "",
+    "sentenceAfter": " とき、よく 音楽を 聞きます。",
+    "furiganaAfter": " とき、よく おんがくを ききます。",
+    "correct": {
+      "text": "暇な",
+      "furigana": "ひまな"
+    },
+    "distractors": [
+      {
+        "text": "暇だ",
+        "furigana": "ひまだ"
+      },
+      {
+        "text": "暇の",
+        "furigana": "ひまの"
+      },
+      {
+        "text": "暇",
+        "furigana": "ひま"
+      }
+    ],
+    "meaning": "Ketika senggang, saya sering mendengarkan musik.",
+    "hint": "Sambungan kata sifat-な (暇) di depan 「とき」.",
+    "explanation": "Kata sifat-な sebelum 「とき」 wajib memakai 「な」 (「暇なとき」), sedangkan kata benda memakai 「の」."
+  },
+  {
+    "bunpoId": "b-23-02",
+    "sentenceBefore": "国へ ",
+    "sentenceAfter": "、空港で お土産を 買いました。",
+    "furiganaBefore": "くにへ ",
+    "furiganaAfter": "、くうこうで おみやげを かいました。",
+    "correct": {
+      "text": "帰るとき",
+      "furigana": "かえるとき"
+    },
+    "distractors": [
+      {
+        "text": "帰ったとき",
+        "furigana": "かえったとき"
+      },
+      {
+        "text": "帰りますとき",
+        "furigana": "かえりますとき"
+      },
+      {
+        "text": "帰ってとき",
+        "furigana": "かえってとき"
+      }
+    ],
+    "meaning": "Saat hendak pulang ke negara asal, saya membeli oleh-oleh di bandara.",
+    "hint": "Membeli oleh-oleh di bandara terjadi SEBELUM berangkat pulang.",
+    "explanation": "「V(kamus) + とき」 berarti aksi utama terjadi sebelum tindakan V selesai dilakukan."
+  },
+  {
+    "bunpoId": "b-23-03",
+    "sentenceBefore": "この ボタンを ",
+    "sentenceAfter": "、お釣りが 出ます。",
+    "furiganaAfter": "、おつりが でます。",
+    "correct": {
+      "text": "押すと",
+      "furigana": "おすと"
+    },
+    "distractors": [
+      {
+        "text": "押したら",
+        "furigana": "おしたら"
+      },
+      {
+        "text": "押しますと",
+        "furigana": "おしますと"
+      },
+      {
+        "text": "押してと",
+        "furigana": "おしてと"
+      }
+    ],
+    "meaning": "Kalau menekan tombol ini, uang kembalian pasti keluar.",
+    "hint": "Hasil otomatis/mekanis saat kondisi terjadi.",
+    "explanation": "「V(kamus) + と、〜」 dipakai untuk hasil pasti yang otomatis terjadi setiap kali tombol ditekan."
+  },
+  {
+    "bunpoId": "b-23-04",
+    "sentenceBefore": "テレビの ",
+    "sentenceAfter": " 小さいですね。大きくしましょうか。",
+    "furiganaAfter": " ちいさいですね。おおきくしましょうか。",
+    "correct": {
+      "text": "音が",
+      "furigana": "おとが"
+    },
+    "distractors": [
+      {
+        "text": "音を",
+        "furigana": "おとを"
+      },
+      {
+        "text": "音で",
+        "furigana": "おとで"
+      },
+      {
+        "text": "音に",
+        "furigana": "おとに"
+      }
+    ],
+    "meaning": "Suara TV-nya kecil ya. Mau dibesarkan?",
+    "hint": "Subjek keadaan suara/kondisi yang dirasakan langsung.",
+    "explanation": "Untuk keadaan sifat langsung seperti suara, cahaya, atau ukuran, gunakan partikel 「が」."
+  },
+  {
+    "bunpoId": "b-23-05",
+    "sentenceBefore": "あの 橋",
+    "sentenceAfter": " 渡って、右へ 曲がってください。",
+    "furiganaBefore": "あの はし",
+    "furiganaAfter": " わたって、みぎへ まがってください。",
+    "correct": {
+      "text": "を"
+    },
+    "distractors": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Seberangilah jembatan itu, lalu belok ke kanan.",
+    "hint": "Melintasi/melewati tempat atau jalur dengan kata kerja gerak.",
+    "explanation": "Untuk kata kerja gerak yang melewati jalur (渡ります, 歩きます, 曲がります), gunakan partikel 「を」."
+  },
+  {
+    "bunpoId": "b-24-01",
+    "sentenceBefore": "佐藤さんは 私に きれいな 花束を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "さとうさんは わたしに きれいな はなたばを ",
+    "correct": {
+      "text": "くれました"
+    },
+    "distractors": [
+      {
+        "text": "あげました"
+      },
+      {
+        "text": "やりました"
+      },
+      {
+        "text": "もらいました"
+      }
+    ],
+    "meaning": "Saudari Sato memberi saya buket bunga yang indah.",
+    "hint": "Orang lain memberi kepada pembicara (\"私に\").",
+    "explanation": "Jika pemberi adalah orang lain dan penerimanya adalah saya/pihak saya, wajib memakai 「くれます」."
+  },
+  {
+    "bunpoId": "b-24-02",
+    "sentenceBefore": "私は 友達に 本を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "わたしは ともだちに ほんを ",
+    "correct": {
+      "text": "貸してあげました",
+      "furigana": "かしてあげました"
+    },
+    "distractors": [
+      {
+        "text": "貸してくれました",
+        "furigana": "かしてくれました"
+      },
+      {
+        "text": "貸してもらいました",
+        "furigana": "かしてもらいました"
+      },
+      {
+        "text": "借りました",
+        "furigana": "かりました"
+      }
+    ],
+    "meaning": "Saya meminjamkan buku untuk membantu teman.",
+    "hint": "Saya melakukan kebaikan untuk orang lain.",
+    "explanation": "「V(bentuk-て) + あげます」 berarti pembicara melakukan sesuatu untuk orang lain."
+  },
+  {
+    "bunpoId": "b-24-03",
+    "sentenceBefore": "私は 山田さんに 日本料理を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "わたしは やまださんに にほんりょうりを ",
+    "correct": {
+      "text": "教えてもらいました",
+      "furigana": "おしえてもらいました"
+    },
+    "distractors": [
+      {
+        "text": "教えてあげました",
+        "furigana": "おしえてあげました"
+      },
+      {
+        "text": "教えてくれました",
+        "furigana": "おしえてくれました"
+      },
+      {
+        "text": "教えました",
+        "furigana": "おしえました"
+      }
+    ],
+    "meaning": "Saya diajari masakan Jepang oleh Saudara Yamada.",
+    "hint": "Subjek 「私は」 menerima bantuan dari 「山田さんに」.",
+    "explanation": "「[Saya] は [Orang] に V(て) もらいます」 berarti mendapat bantuan V dari orang tersebut."
+  },
+  {
+    "bunpoId": "b-24-04",
+    "sentenceBefore": "先生は 丁寧に 漢字を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "せんせいは ていねいに かんじを ",
+    "correct": {
+      "text": "説明してくださいました",
+      "furigana": "せつめいしてくださいました"
+    },
+    "distractors": [
+      {
+        "text": "説明してあげました",
+        "furigana": "せつめいしてあげました"
+      },
+      {
+        "text": "説明してもらいました",
+        "furigana": "せつめいしてもらいました"
+      },
+      {
+        "text": "説明してやりました",
+        "furigana": "せつめいしてやりました"
+      }
+    ],
+    "meaning": "Guru dengan teliti menjelaskan kanji kepada kami.",
+    "hint": "Subjek pemberi kebaikan adalah Guru (pihak atasan) kepada kita.",
+    "explanation": "Jika orang lain berbaik hati melakukan sesuatu untuk kita, pakai 「てくれます」 (hormat: 「てくださいます」)."
+  },
+  {
+    "bunpoId": "b-24-05",
+    "sentenceBefore": "だれ",
+    "sentenceAfter": " 引っ越しを 手伝ってくれましたか。― 高橋さんです。",
+    "furiganaAfter": " ひっこしを てつだってくれましたか。― たかはしさんです。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "は"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "に"
+      }
+    ],
+    "meaning": "Siapa yang membantu Anda pindahan? — Saudara Takahashi.",
+    "hint": "Partikel setelah kata tanya subjek 「だれ」.",
+    "explanation": "Kata tanya yang menjadi subjek kalimat selalu ditandai partikel 「が」 (「だれが 〜」)."
+  },
+  {
+    "bunpoId": "b-25-01",
+    "sentenceBefore": "あした 雨が ",
+    "sentenceAfter": "、山へ 行きません。",
+    "furiganaBefore": "あした あめが ",
+    "furiganaAfter": "、やまへ いきません。",
+    "correct": {
+      "text": "降ったら",
+      "furigana": "ふったら"
+    },
+    "distractors": [
+      {
+        "text": "降るたら",
+        "furigana": "ふるたら"
+      },
+      {
+        "text": "降てたら",
+        "furigana": "ふてたら"
+      },
+      {
+        "text": "降ったて",
+        "furigana": "ふったて"
+      }
+    ],
+    "meaning": "Kalau besok turun hujan, saya tidak pergi ke gunung.",
+    "hint": "Bentuk syarat 「〜たら」 untuk kata kerja 「降ります」.",
+    "explanation": "Bentuk-た dari 「降ります」 adalah 「降った」, ditambah 「ら」 menjadi 「降ったら」 (\"jika hujan turun\")."
+  },
+  {
+    "bunpoId": "b-25-02",
+    "sentenceBefore": "駅に ",
+    "sentenceAfter": "、すぐ 電話を かけてください。",
+    "furiganaBefore": "えきに ",
+    "furiganaAfter": "、すぐ でんわを かけてください。",
+    "correct": {
+      "text": "着いたら",
+      "furigana": "ついたら"
+    },
+    "distractors": [
+      {
+        "text": "着くと",
+        "furigana": "つくと"
+      },
+      {
+        "text": "着いてからで",
+        "furigana": "ついてからで"
+      },
+      {
+        "text": "着くなら",
+        "furigana": "つくなら"
+      }
+    ],
+    "meaning": "Begitu tiba di stasiun, tolong segera menelepon.",
+    "hint": "Urutan aksi setelah tiba, diikuti kalimat permintaan.",
+    "explanation": "「V1(たら)、V2」 juga menyatakan urutan \"setelah V1 terpenuhi, langsung V2\" dan boleh diikuti permintaan."
+  },
+  {
+    "bunpoId": "b-25-03",
+    "sentenceBefore": "雨が ",
+    "sentenceAfter": "、サッカーの 試合を します。",
+    "furiganaBefore": "あめが ",
+    "furiganaAfter": "、サッカーの しあいを します。",
+    "correct": {
+      "text": "降っても",
+      "furigana": "ふっても"
+    },
+    "distractors": [
+      {
+        "text": "降ったら",
+        "furigana": "ふったら"
+      },
+      {
+        "text": "降れば",
+        "furigana": "ふれば"
+      },
+      {
+        "text": "降ると",
+        "furigana": "ふると"
+      }
+    ],
+    "meaning": "Meskipun turun hujan, pertandingan sepak bola tetap dilaksanakan.",
+    "hint": "Menyatakan kondisi yang bertentangan (\"walaupun / meskipun\").",
+    "explanation": "Pola 「V(bentuk-て) + も」 berarti \"walaupun / meskipun melakukan V, tetap ...\"."
+  },
+  {
+    "bunpoId": "b-25-04",
+    "sentenceBefore": "",
+    "sentenceAfter": " 考えても、この 漢字が わかりません。",
+    "furiganaAfter": " かんがえても、この かんじが わかりません。",
+    "correct": {
+      "text": "いくら"
+    },
+    "distractors": [
+      {
+        "text": "もし"
+      },
+      {
+        "text": "とても"
+      },
+      {
+        "text": "かならず"
+      }
+    ],
+    "meaning": "Seberapa keras pun berpikir, saya tetap tidak mengerti kanji ini.",
+    "hint": "Kata penguat yang selalu berpasangan dengan 「〜ても」.",
+    "explanation": "「いくら 〜ても」 berarti \"seberapa banyak/lama pun melakukan ..., tetap ...\"."
+  },
+  {
+    "bunpoId": "b-25-05",
+    "sentenceBefore": "父",
+    "sentenceAfter": " 反対しても、私は 日本へ 行きます。",
+    "furiganaBefore": "ちち",
+    "furiganaAfter": " はんたいしても、わたしは にほんへ いきます。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "は"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      }
+    ],
+    "meaning": "Meskipun ayah menentang, saya tetap pergi ke Jepang.",
+    "hint": "Subjek di dalam anak kalimat syarat 「〜ても / 〜たら」.",
+    "explanation": "Subjek pada anak kalimat pengandaian 「〜たら / 〜ても」 ditandai dengan partikel 「が」."
+  },
+  {
+    "bunpoId": "b-26-01",
+    "sentenceBefore": "どうして 遅れたんですか。― 電車が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "どうして おくれたんですか。― でんしゃが ",
+    "correct": {
+      "text": "止まったんです",
+      "furigana": "とまったんです"
+    },
+    "distractors": [
+      {
+        "text": "止まりますんです",
+        "furigana": "とまりますんです"
+      },
+      {
+        "text": "止まったです",
+        "furigana": "とまったです"
+      },
+      {
+        "text": "止まってんです",
+        "furigana": "とまってんです"
+      }
+    ],
+    "meaning": "Kenapa terlambat? — Karena keretanya berhenti.",
+    "hint": "Menjawab pertanyaan alasan 「どうして 〜んですか」.",
+    "explanation": "Untuk menjawab alasan pertanyaan dengan 「〜んですか」, gunakan 「[Bentuk Biasa] んです」."
+  },
+  {
+    "bunpoId": "b-26-02",
+    "sentenceBefore": "顔色が 悪いですね。どう ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "かおいろが わるいですね。どう ",
+    "correct": {
+      "text": "したんですか"
+    },
+    "distractors": [
+      {
+        "text": "しますか"
+      },
+      {
+        "text": "していますか"
+      },
+      {
+        "text": "したですか"
+      }
+    ],
+    "meaning": "Wajahmu tampak pucat ya. Ada masalah apa?",
+    "hint": "Menanyakan keadaan/alasan situasi yang terlihat.",
+    "explanation": "Ungkapan 「どうしたんですか」 memakai 「〜んですか」 untuk menanyakan latar belakang keadaan lawan bicara."
+  },
+  {
+    "bunpoId": "b-26-03",
+    "sentenceBefore": "お湯が ",
+    "sentenceAfter": "、ガス会社に 連絡しましょうか。",
+    "furiganaBefore": "おゆが ",
+    "furiganaAfter": "、ガスがいしゃに れんらくしましょうか。",
+    "correct": {
+      "text": "出ないんですが",
+      "furigana": "でないんですが"
+    },
+    "distractors": [
+      {
+        "text": "出ませんんですが",
+        "furigana": "でませんんですが"
+      },
+      {
+        "text": "出ないんですから",
+        "furigana": "でないんですから"
+      },
+      {
+        "text": "出なかったと",
+        "furigana": "でなかったと"
+      }
+    ],
+    "meaning": "Begini, air panasnya tidak keluar—mau saya hubungi perusahaan gas?",
+    "hint": "Menjelaskan situasi sebagai pengantar saran/bantuan.",
+    "explanation": "「[Bentuk Biasa] んですが、〜」 mengantarkan latar belakang sebelum menawarkan saran atau meminta tolong."
+  },
+  {
+    "bunpoId": "b-26-04",
+    "sentenceBefore": "日本語で 手紙を 書いたんですが、ちょっと ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "にほんごで てがみを かいたんですが、ちょっと ",
+    "correct": {
+      "text": "見ていただけませんか",
+      "furigana": "みていただけませんか"
+    },
+    "distractors": [
+      {
+        "text": "見てもいいですか",
+        "furigana": "みてもいいですか"
+      },
+      {
+        "text": "見てはいけませんか",
+        "furigana": "みてはいけませんか"
+      },
+      {
+        "text": "見なければなりませんか",
+        "furigana": "みなければなりませんか"
+      }
+    ],
+    "meaning": "Saya menulis surat bahasa Jepang, bisakah Anda tolong memeriksanya sebentar?",
+    "hint": "Meminta tolong dengan sangat sopan.",
+    "explanation": "「V(bentuk-て) + いただけませんか」 adalah ungkapan sopan untuk meminta pertolongan (\"Bisakah Anda membantu...?\")."
+  },
+  {
+    "bunpoId": "b-26-05",
+    "sentenceBefore": "日本語の 本を 買いたいんですが、どこで ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "にほんごの ほんを かいたいんですが、どこで ",
+    "correct": {
+      "text": "買ったらいいですか",
+      "furigana": "かったらいいですか"
+    },
+    "distractors": [
+      {
+        "text": "買いますいいですか",
+        "furigana": "かいますいいですか"
+      },
+      {
+        "text": "買っていいですか",
+        "furigana": "かっていいですか"
+      },
+      {
+        "text": "買うほうがいいですか",
+        "furigana": "かうほうがいいですか"
+      }
+    ],
+    "meaning": "Saya ingin membeli buku bahasa Jepang, sebaiknya beli di mana ya?",
+    "hint": "Meminta saran atau petunjuk dengan kata tanya.",
+    "explanation": "Pola 「[Kata Tanya] + V(たら) いいですか」 dipakai untuk meminta petunjuk (\"sebaiknya ...?\")."
+  },
+  {
+    "bunpoId": "b-27-01",
+    "sentenceBefore": "私は 日本語の 本が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "わたしは にほんごの ほんが ",
+    "correct": {
+      "text": "読めます",
+      "furigana": "よめます"
+    },
+    "distractors": [
+      {
+        "text": "読みられます",
+        "furigana": "よみられます"
+      },
+      {
+        "text": "読まれます",
+        "furigana": "よまれます"
+      },
+      {
+        "text": "読むられます",
+        "furigana": "よむられます"
+      }
+    ],
+    "meaning": "Saya bisa membaca buku bahasa Jepang.",
+    "hint": "Bentuk potensial Golongan I untuk 「読みます」.",
+    "explanation": "Golongan I mengubah bunyi vokal -i menjadi deret -e + ます (読みます → 読めます)."
+  },
+  {
+    "bunpoId": "b-27-02",
+    "sentenceBefore": "この カードで 図書館の パソコン",
+    "sentenceAfter": " 使えますか。",
+    "furiganaBefore": "この カードで としょかんの パソコン",
+    "furiganaAfter": " つかえますか。",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Apakah dengan kartu ini bisa memakai komputer perpustakaan?",
+    "hint": "Partikel objek untuk kata kerja potensial (使えます).",
+    "explanation": "Pada kata kerja potensial, objek kemampuan biasanya ditandai dengan partikel 「が」."
+  },
+  {
+    "bunpoId": "b-27-03",
+    "sentenceBefore": "部屋の 窓から きれいな 富士山が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "へやの まどから きれいな ふじさんが ",
+    "correct": {
+      "text": "見えます",
+      "furigana": "みえます"
+    },
+    "distractors": [
+      {
+        "text": "見られます",
+        "furigana": "みられます"
+      },
+      {
+        "text": "見ます",
+        "furigana": "みます"
+      },
+      {
+        "text": "見せます",
+        "furigana": "みせます"
+      }
+    ],
+    "meaning": "Dari jendela kamar tampak Gunung Fuji yang indah.",
+    "hint": "Tertangkap mata secara alami tanpa perlu usaha khusus.",
+    "explanation": "「見えます」 berarti terlihat secara alami ke mata kita (berbeda dari 「見られます」 yang berarti berkesempatan menonton)."
+  },
+  {
+    "bunpoId": "b-27-04",
+    "sentenceBefore": "来月、駅の 前に 大きい スーパーが ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "らいげつ、えきの まえに おおきい スーパーが ",
+    "correct": {
+      "text": "できます"
+    },
+    "distractors": [
+      {
+        "text": "わかります"
+      },
+      {
+        "text": "見えます",
+        "furigana": "みえます"
+      },
+      {
+        "text": "聞けます",
+        "furigana": "きけます"
+      }
+    ],
+    "meaning": "Bulan depan di depan stasiun akan selesai dibangun supermarket besar.",
+    "hint": "Kata kerja yang bermakna selesai dibangun / terbentuk / tersedia.",
+    "explanation": "「[Tempat] に N が できます」 berarti N baru selesai dibangun, terbuat, atau tersedia."
+  },
+  {
+    "bunpoId": "b-27-05",
+    "sentenceBefore": "私は ひらがな",
+    "sentenceAfter": " 書けません。漢字は 無理です。",
+    "furiganaBefore": "わたしは ひらがな",
+    "furiganaAfter": " かけません。かんじは むりです。",
+    "correct": {
+      "text": "しか"
+    },
+    "distractors": [
+      {
+        "text": "だけ"
+      },
+      {
+        "text": "ばかり"
+      },
+      {
+        "text": "ほど"
+      }
+    ],
+    "meaning": "Saya hanya bisa menulis hiragana. Kanji tidak bisa.",
+    "hint": "Selalu diikuti kata kerja bentuk negatif dengan arti \"hanya ... saja\".",
+    "explanation": "「N しか ＋ bentuk negatif」 berarti \"hanya N\" dengan nuansa terbatas/kurang."
+  },
+  {
+    "bunpoId": "b-28-01",
+    "sentenceBefore": "音楽を ",
+    "sentenceAfter": "、部屋を 掃除します。",
+    "furiganaBefore": "おんがくを ",
+    "furiganaAfter": "、へやを そうじします。",
+    "correct": {
+      "text": "聞きながら",
+      "furigana": "ききながら"
+    },
+    "distractors": [
+      {
+        "text": "聞いてながら",
+        "furigana": "きいてながら"
+      },
+      {
+        "text": "聞くながら",
+        "furigana": "きくながら"
+      },
+      {
+        "text": "聞きますながら",
+        "furigana": "ききますながら"
+      }
+    ],
+    "meaning": "Saya membersihkan kamar sambil mendengarkan musik.",
+    "hint": "Melakukan dua kegiatan secara bersamaan.",
+    "explanation": "Pola 「V1(akar ます) + ながら、V2」 berarti melakukan V2 sambil V1 secara bersamaan."
+  },
+  {
+    "bunpoId": "b-28-02",
+    "sentenceBefore": "健康の ために、毎朝 公園を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "けんこうの ために、まいあさ こうえんを ",
+    "correct": {
+      "text": "ジョギングしています"
+    },
+    "distractors": [
+      {
+        "text": "ジョギングしました"
+      },
+      {
+        "text": "ジョギングしましょう"
+      },
+      {
+        "text": "ジョギングしてください"
+      }
+    ],
+    "meaning": "Demi kesehatan, setiap pagi saya rutin joging di taman.",
+    "hint": "Kebiasaan rutin yang terus dilakukan saat ini.",
+    "explanation": "Kebiasaan atau rutinitas berulang pada masa sekarang dinyatakan dengan 「V(bentuk-て) + います」."
+  },
+  {
+    "bunpoId": "b-28-03",
+    "sentenceBefore": "この 店は 味も ",
+    "sentenceAfter": "、値段も 安いです。",
+    "furiganaBefore": "この みせは あじも ",
+    "furiganaAfter": "、ねだんも やすいです。",
+    "correct": {
+      "text": "いいし"
+    },
+    "distractors": [
+      {
+        "text": "よくてし"
+      },
+      {
+        "text": "いいから"
+      },
+      {
+        "text": "よかったし"
+      }
+    ],
+    "meaning": "Toko ini rasanya enak, harganya juga murah.",
+    "hint": "Menyebutkan beberapa keunggulan/alasan sekaligus.",
+    "explanation": "「[Bentuk Biasa] し、[Bentuk Biasa] し」 menghubungkan beberapa alasan atau ciri sejajar."
+  },
+  {
+    "bunpoId": "b-28-04",
+    "sentenceBefore": "先生は 親切だし、授業も おもしろいです。",
+    "sentenceAfter": "、この 学校を 選びました。",
+    "furiganaBefore": "せんせいは しんせつだし、じゅぎょうも おもしろいです。",
+    "furiganaAfter": "、この がっこうを えらびました。",
+    "correct": {
+      "text": "それで"
+    },
+    "distractors": [
+      {
+        "text": "それに"
+      },
+      {
+        "text": "ところが"
+      },
+      {
+        "text": "しかし"
+      }
+    ],
+    "meaning": "Gurunya ramah dan kelasnya menarik. Karena itu saya memilih sekolah ini.",
+    "hint": "Kata sambung yang menyatakan akibat/kesimpulan.",
+    "explanation": "「それで」 berarti \"oleh karena itu / maka\", menghubungkan alasan sebelumnya dengan keputusan."
+  },
+  {
+    "bunpoId": "b-28-05",
+    "sentenceBefore": "どうして ここで 買いますか。― 安いし、駅に ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "どうして ここで かいますか。― やすいし、えきに ",
+    "correct": {
+      "text": "近いからです",
+      "furigana": "ちかいからです"
+    },
+    "distractors": [
+      {
+        "text": "近いんです",
+        "furigana": "ちかいんです"
+      },
+      {
+        "text": "近いですから",
+        "furigana": "ちかいですから"
+      },
+      {
+        "text": "近くてから",
+        "furigana": "ちかくてから"
+      }
+    ],
+    "meaning": "Mengapa belanja di sini? — Karena murah dan dekat dengan stasiun.",
+    "hint": "Menutup daftar alasan setelah pola 「〜し、〜し」.",
+    "explanation": "Ketika menjawab 「どうして」, rangkaian 「〜し、〜し」 ditutup dengan 「〜からです」."
+  },
+  {
+    "bunpoId": "b-29-01",
+    "sentenceBefore": "あ、あそこの 窓が ",
+    "sentenceAfter": " よ。",
+    "furiganaBefore": "あ、あそこの まどが ",
+    "correct": {
+      "text": "割れています",
+      "furigana": "われています"
+    },
+    "distractors": [
+      {
+        "text": "割ってあります",
+        "furigana": "わってあります"
+      },
+      {
+        "text": "割っています",
+        "furigana": "わっています"
+      },
+      {
+        "text": "割れました",
+        "furigana": "われました"
+      }
+    ],
+    "meaning": "Eh, jendela di sebelah sana pecah tuh!",
+    "hint": "Keadaan benda rusak/pecah tanpa pelaku (intransitif).",
+    "explanation": "Gunakan kata kerja intransitif bentuk 「ています」 (「割れています」) untuk menggambarkan kondisi hasil perubahan."
+  },
+  {
+    "bunpoId": "b-29-02",
+    "sentenceBefore": "風が 吹いて、ドアが ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "かぜが ふいて、ドアが ",
+    "correct": {
+      "text": "開きました",
+      "furigana": "あきました"
+    },
+    "distractors": [
+      {
+        "text": "開けました",
+        "furigana": "あけました"
+      },
+      {
+        "text": "開けいます",
+        "furigana": "あけいます"
+      },
+      {
+        "text": "開けられました",
+        "furigana": "あけられました"
+      }
+    ],
+    "meaning": "Angin bertiup, lalu pintunya terbuka sendiri.",
+    "hint": "Subjek benda 「ドアが」 tanpa pelaku (kata kerja intransitif).",
+    "explanation": "Dengan partikel 「が」 (tanpa objek 「を」), gunakan kata kerja intransitif 「開きます」 (terbuka), bukan 「開けます」 (membuka)."
+  },
+  {
+    "bunpoId": "b-29-03",
+    "sentenceBefore": "この 本は おもしろくて、もう 全部 ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "この ほんは おもしろくて、もう ぜんぶ ",
+    "correct": {
+      "text": "読んでしまいました",
+      "furigana": "よんでしまいました"
+    },
+    "distractors": [
+      {
+        "text": "読んでおきました",
+        "furigana": "よんでおきました"
+      },
+      {
+        "text": "読んでみました",
+        "furigana": "よんでみました"
+      },
+      {
+        "text": "読んであります",
+        "furigana": "よんであります"
+      }
+    ],
+    "meaning": "Buku ini menarik, jadi sudah selesai saya baca semuanya.",
+    "hint": "Menyatakan kegiatan sudah tuntas seluruhnya.",
+    "explanation": "「V(bentuk-て) + しまいます / しまいました」 dapat berarti menyelesaikan aksi sampai tuntas seluruhnya."
+  },
+  {
+    "bunpoId": "b-29-04",
+    "sentenceBefore": "電車の 中に かさを ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "でんしゃの なかに かさを ",
+    "correct": {
+      "text": "忘れてしまいました",
+      "furigana": "わすれてしまいました"
+    },
+    "distractors": [
+      {
+        "text": "忘れておきました",
+        "furigana": "わすれておきました"
+      },
+      {
+        "text": "忘れてありました",
+        "furigana": "わすれてありました"
+      },
+      {
+        "text": "忘れてみました",
+        "furigana": "わすれてみました"
+      }
+    ],
+    "meaning": "Saya tidak sengaja ketinggalan payung di dalam kereta.",
+    "hint": "Mengungkapkan rasa penyesalan / kejadian tidak sengaja.",
+    "explanation": "「V(bentuk-て) + しまいました」 sering dipakai untuk hal tidak sengaja atau penyesalan."
+  },
+  {
+    "bunpoId": "b-29-05",
+    "sentenceBefore": "さっき ",
+    "sentenceAfter": " 財布を 落としてしまいました。",
+    "furiganaAfter": " さいふを おとしてしまいました。",
+    "correct": {
+      "text": "どこかで"
+    },
+    "distractors": [
+      {
+        "text": "どこかへ"
+      },
+      {
+        "text": "なにかで"
+      },
+      {
+        "text": "どこへも"
+      }
+    ],
+    "meaning": "Tadi saya menjatuhkan dompet di suatu tempat.",
+    "hint": "Menyatakan lokasi tidak pasti tempat terjadinya kejadian (\"di suatu tempat\").",
+    "explanation": "「どこかで」 dipakai dengan kata kerja aksi seperti menjatuhkan/kehilangan (\"di suatu tempat\")."
+  },
+  {
+    "bunpoId": "b-30-01",
+    "sentenceBefore": "壁に 予定表が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "かべに よていひょうが ",
+    "correct": {
+      "text": "はってあります"
+    },
+    "distractors": [
+      {
+        "text": "はっています"
+      },
+      {
+        "text": "はっておきます"
+      },
+      {
+        "text": "はられていません"
+      }
+    ],
+    "meaning": "Di dinding tertempel jadwal kegiatan (sengaja ditempel).",
+    "hint": "Hasil tindakan disengaja yang masih terlihat di tempatnya.",
+    "explanation": "「[Tempat] に N が V(transitif-て) + あります」 menyatakan benda berada dalam keadaan sengaja diletakkan/dipasang."
+  },
+  {
+    "bunpoId": "b-30-02",
+    "sentenceBefore": "はさみは 机の 引き出しに ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "はさみは つくえの ひきだしに ",
+    "correct": {
+      "text": "しまってあります"
+    },
+    "distractors": [
+      {
+        "text": "しまっています"
+      },
+      {
+        "text": "しまっておきます"
+      },
+      {
+        "text": "しまってしまいました"
+      }
+    ],
+    "meaning": "Guntingnya tersimpan di laci meja.",
+    "hint": "Menjawab letak benda yang memang sengaja disimpan di suatu tempat.",
+    "explanation": "Pola 「N は [Tempat] に V(transitif-て) + あります」 menjelaskan di mana suatu benda sengaja disimpan."
+  },
+  {
+    "bunpoId": "b-30-03",
+    "sentenceBefore": "あしたの 会議の 準備が もう ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "あしたの かいぎの じゅんびが もう ",
+    "correct": {
+      "text": "してあります"
+    },
+    "distractors": [
+      {
+        "text": "しています"
+      },
+      {
+        "text": "していきます"
+      },
+      {
+        "text": "なります"
+      }
+    ],
+    "meaning": "Persiapan rapat besok sudah selesai dilakukan.",
+    "hint": "Keadaan hasil persiapan yang sengaja dikerjakan pelaku.",
+    "explanation": "Berbeda dari 「ています」 (keadaan alami), 「てあります」 dipakai untuk hasil aksi disengaja seperti persiapan rapat."
+  },
+  {
+    "bunpoId": "b-30-04",
+    "sentenceBefore": "旅行の 前に、ホテルを ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "りょこうの まえに、ホテルを ",
+    "correct": {
+      "text": "予約しておきます",
+      "furigana": "よやくしておきます"
+    },
+    "distractors": [
+      {
+        "text": "予約してあります",
+        "furigana": "よやくしてあります"
+      },
+      {
+        "text": "予約してしまいます",
+        "furigana": "よやくしてしまいます"
+      },
+      {
+        "text": "予約してみます",
+        "furigana": "よやくしてみます"
+      }
+    ],
+    "meaning": "Sebelum berwisata, saya memesan hotel terlebih dahulu.",
+    "hint": "Tindakan persiapan sebelum acara/kegiatan.",
+    "explanation": "「V(bentuk-て) + おきます」 menyatakan melakukan sesuatu terlebih dahulu sebagai persiapan."
+  },
+  {
+    "bunpoId": "b-30-05",
+    "sentenceBefore": "あしたも 使いますから、いすは ",
+    "sentenceAfter": " ください。",
+    "furiganaBefore": "あしたも つかいますから、いすは ",
+    "correct": {
+      "text": "そのままにしておいて"
+    },
+    "distractors": [
+      {
+        "text": "しまってしまって"
+      },
+      {
+        "text": "もどしておいて"
+      },
+      {
+        "text": "なおしておいて"
+      }
+    ],
+    "meaning": "Karena besok juga dipakai, tolong biarkan kursinya tetap begitu saja.",
+    "hint": "Membiarkan benda tetap dalam kondisi sekarang untuk keperluan nanti.",
+    "explanation": "「そのままにしておきます」 berarti membiarkan sesuatu tetap seperti semula tanpa diubah."
+  },
+  {
+    "bunpoId": "b-31-01",
+    "sentenceBefore": "つかれたね。ちょっと ",
+    "sentenceAfter": " か。",
+    "correct": {
+      "text": "休もう",
+      "furigana": "やすもう"
+    },
+    "distractors": [
+      {
+        "text": "休む",
+        "furigana": "やすむ"
+      },
+      {
+        "text": "休んだ",
+        "furigana": "やすんだ"
+      },
+      {
+        "text": "休め",
+        "furigana": "やすめ"
+      }
+    ],
+    "meaning": "Capek ya. Ayo kita istirahat sebentar?",
+    "hint": "Ajakan santai bentuk maksud (意向形) untuk 「休みます」.",
+    "explanation": "Golongan I mengubah bunyi -i sebelum ます menjadi deret -o + う (休みます → 休もう)."
+  },
+  {
+    "bunpoId": "b-31-02",
+    "sentenceBefore": "夏休みは 北海道へ ",
+    "sentenceAfter": " と 思っています。",
+    "furiganaBefore": "なつやすみは ほっかいどうへ ",
+    "furiganaAfter": " と おもっています。",
+    "correct": {
+      "text": "行こう",
+      "furigana": "いこう"
+    },
+    "distractors": [
+      {
+        "text": "行く",
+        "furigana": "いく"
+      },
+      {
+        "text": "行った",
+        "furigana": "いった"
+      },
+      {
+        "text": "行きます",
+        "furigana": "いきます"
+      }
+    ],
+    "meaning": "Libur musim panas nanti saya berencana pergi ke Hokkaido.",
+    "hint": "Niat atau rencana pribadi dengan 「と思っています」.",
+    "explanation": "「V(bentuk maksud / 意向形) + と 思っています」 mengungkapkan rencana yang sudah dipikirkan pembicara."
+  },
+  {
+    "bunpoId": "b-31-03",
+    "sentenceBefore": "来年、大学院に ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "らいねん、だいがくいんに ",
+    "correct": {
+      "text": "進学するつもりです",
+      "furigana": "しんがくするつもりです"
+    },
+    "distractors": [
+      {
+        "text": "進学したつもりです",
+        "furigana": "しんがくしたつもりです"
+      },
+      {
+        "text": "進学してつもりです",
+        "furigana": "しんがくしてつもりです"
+      },
+      {
+        "text": "進学しますつもりです",
+        "furigana": "しんがくしますつもりです"
+      }
+    ],
+    "meaning": "Tahun depan saya berencana melanjutkan ke sekolah pascasarjana.",
+    "hint": "Niat kuat untuk masa depan dengan kata kerja bentuk kamus.",
+    "explanation": "「V(kamus / ない) + つもりです」 menyatakan niat yang sudah mantap untuk dilakukan."
+  },
+  {
+    "bunpoId": "b-31-04",
+    "sentenceBefore": "来週の 月曜日から 大阪へ ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "らいしゅうの げつようびから おおさかへ ",
+    "correct": {
+      "text": "出張する予定です",
+      "furigana": "しゅっちょうするよていです"
+    },
+    "distractors": [
+      {
+        "text": "出張した予定です",
+        "furigana": "しゅっちょうしたよていです"
+      },
+      {
+        "text": "出張して予定です",
+        "furigana": "しゅっちょうしてよていです"
+      },
+      {
+        "text": "出張します予定です",
+        "furigana": "しゅっちょうしますよていです"
+      }
+    ],
+    "meaning": "Mulai Senin depan saya dijadwalkan dinas ke Osaka.",
+    "hint": "Jadwal resmi yang sudah ditetapkan memakai bentuk kamus.",
+    "explanation": "Sebelum 「予定です」 gunakan kata kerja bentuk kamus (atau 「N の 予定です」)."
+  },
+  {
+    "bunpoId": "b-31-05",
+    "sentenceBefore": "もう 計画を 決めましたか。― いいえ、まだ ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "もう けいかくを きめましたか。― いいえ、まだ ",
+    "correct": {
+      "text": "決めていません",
+      "furigana": "きめていません"
+    },
+    "distractors": [
+      {
+        "text": "決めません",
+        "furigana": "きめません"
+      },
+      {
+        "text": "決めませんでした",
+        "furigana": "きめませんでした"
+      },
+      {
+        "text": "決めていました",
+        "furigana": "きめていました"
+      }
+    ],
+    "meaning": "Apakah sudah menentukan rencana? — Belum, saya belum menentukannya.",
+    "hint": "Menyatakan tindakan belum selesai hingga sekarang.",
+    "explanation": "Jawaban negatif \"belum selesai sampai sekarang\" memakai 「まだ V(て) + いません」."
+  },
+  {
+    "bunpoId": "b-32-01",
+    "sentenceBefore": "あした 試験が あります。きょうは はやく ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "あした しけんが あります。きょうは はやく ",
+    "correct": {
+      "text": "寝たほうがいいです",
+      "furigana": "ねたほうがいいです"
+    },
+    "distractors": [
+      {
+        "text": "寝ないほうがいいです",
+        "furigana": "ねないほうがいいです"
+      },
+      {
+        "text": "寝るでしょう",
+        "furigana": "ねるでしょう"
+      },
+      {
+        "text": "寝るかもしれません",
+        "furigana": "ねるかもしれません"
+      }
+    ],
+    "meaning": "Besok ada ujian. Hari ini sebaiknya tidur lebih cepat.",
+    "hint": "Memberi saran positif ('sebaiknya melakukan...').",
+    "explanation": "Pola 「V(bentuk-た) + ほうがいいです」 dipakai untuk memberi saran positif ('sebaiknya...')."
+  },
+  {
+    "bunpoId": "b-32-02",
+    "sentenceBefore": "今夜は 風が 強いですから、あしたは 涼しく ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "こんやは かぜが つよいですから、あしたは すずしく ",
+    "correct": {
+      "text": "なるでしょう"
+    },
+    "distractors": [
+      {
+        "text": "なったほうがいいです"
+      },
+      {
+        "text": "なってはいけません"
+      },
+      {
+        "text": "なりましょうか"
+      }
+    ],
+    "meaning": "Malam ini anginnya kencang, jadi besok kemungkinan besar akan sejuk.",
+    "hint": "Perkiraan atau prediksi cuaca pembicara.",
+    "explanation": "「[Bentuk Biasa] でしょう」 menyatakan perkiraan atau dugaan pembicara yang cukup kuat."
+  },
+  {
+    "bunpoId": "b-32-03",
+    "sentenceBefore": "夕方から 雨が ",
+    "sentenceAfter": " から、かさを 持っていきましょう。",
+    "furiganaBefore": "ゆうがたから あめが ",
+    "furiganaAfter": " から、かさを もっていきましょう。",
+    "correct": {
+      "text": "降るかもしれません",
+      "furigana": "ふるかもしれません"
+    },
+    "distractors": [
+      {
+        "text": "降ったほうがいいです",
+        "furigana": "ふったほうがいいです"
+      },
+      {
+        "text": "降ってはいけません",
+        "furigana": "ふってはいけません"
+      },
+      {
+        "text": "降りましょう",
+        "furigana": "ふりましょう"
+      }
+    ],
+    "meaning": "Karena mulai sore mungkin saja hujan turun, ayo bawa payung.",
+    "hint": "Kemungkinan yang belum pasti (~50%).",
+    "explanation": "「[Bentuk Biasa] かもしれません」 menyatakan kemungkinan (\"mungkin saja / bisa jadi ...\")."
+  },
+  {
+    "bunpoId": "b-32-04",
+    "sentenceBefore": "せきが 出るし、熱も あります。",
+    "sentenceAfter": " インフルエンザかもしれません。",
+    "furiganaBefore": "せきが でるし、ねつも あります。",
+    "correct": {
+      "text": "もしかしたら"
+    },
+    "distractors": [
+      {
+        "text": "きっと"
+      },
+      {
+        "text": "たぶん"
+      },
+      {
+        "text": "かならず"
+      }
+    ],
+    "meaning": "Batuk-batuk dan juga demam. Jangan-jangan ini influenza.",
+    "hint": "Kata keterangan yang berpasangan dengan 「かもしれません」.",
+    "explanation": "「もしかしたら 〜かもしれません」 menyatakan firasat atau kemungkinan yang kurang pasti (\"jangan-jangan...\")."
+  },
+  {
+    "bunpoId": "b-32-05",
+    "sentenceBefore": "五千円ぐらい",
+    "sentenceAfter": " 買える カメラは ありませんか。",
+    "furiganaBefore": "ごせんえんぐらい",
+    "furiganaAfter": " かえる カメラは ありませんか。",
+    "correct": {
+      "text": "で"
+    },
+    "distractors": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "を"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Apakah ada kamera yang bisa dibeli seharga sekitar 5.000 yen?",
+    "hint": "Penanda batas biaya atau waktu penyelesaian.",
+    "explanation": "Partikel 「で」 setelah jumlah waktu, biaya, atau kuantitas menyatakan batas penyelesaian (\"dalam / dengan seharga ...\")."
+  },
+  {
+    "bunpoId": "b-33-01",
+    "sentenceBefore": "あぶない！ 早く ",
+    "sentenceAfter": "！",
+    "furiganaBefore": "あぶない！ はやく ",
+    "correct": {
+      "text": "逃げろ",
+      "furigana": "にげろ"
+    },
+    "distractors": [
+      {
+        "text": "逃げな",
+        "furigana": "にげな"
+      },
+      {
+        "text": "逃げるな",
+        "furigana": "にげるな"
+      },
+      {
+        "text": "逃げれ",
+        "furigana": "にげれ"
+      }
+    ],
+    "meaning": "Bahaya! Cepat lari!",
+    "hint": "Bentuk perintah langsung (命令形) untuk 「逃げます」.",
+    "explanation": "Kata kerja Golongan II membentuk perintah dengan mengganti ます menjadi 「ろ」 (逃げます → 逃げろ)."
+  },
+  {
+    "bunpoId": "b-33-02",
+    "sentenceBefore": "図書館の 中で ",
+    "sentenceAfter": "！ 静かに してください。",
+    "furiganaBefore": "としょかんの なかで ",
+    "furiganaAfter": "！ しずかに してください。",
+    "correct": {
+      "text": "騒ぐな",
+      "furigana": "さわぐな"
+    },
+    "distractors": [
+      {
+        "text": "騒ぎな",
+        "furigana": "さわぎな"
+      },
+      {
+        "text": "騒げ",
+        "furigana": "さわげ"
+      },
+      {
+        "text": "騒いだ",
+        "furigana": "さわいだ"
+      }
+    ],
+    "meaning": "Jangan ribut di dalam perpustakaan! Harap tenang.",
+    "hint": "Larangan keras (禁止形): bentuk kamus + な.",
+    "explanation": "Larangan keras dibentuk dengan 「V(kamus) + な」 (騒ぐな = Jangan ribut!)."
+  },
+  {
+    "bunpoId": "b-33-03",
+    "sentenceBefore": "ドアに 「本日休業」と ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ドアに 「ほんじつきゅうぎょう」と ",
+    "correct": {
+      "text": "書いてあります",
+      "furigana": "かいてあります"
+    },
+    "distractors": [
+      {
+        "text": "書いています",
+        "furigana": "かいています"
+      },
+      {
+        "text": "読んであります",
+        "furigana": "よんであります"
+      },
+      {
+        "text": "言っています",
+        "furigana": "いっています"
+      }
+    ],
+    "meaning": "Di pintu tertulis \"Hari ini tutup\".",
+    "hint": "Melaporkan tulisan yang tertera di papan/pintu.",
+    "explanation": "Pola 「[Tempat] に 「〜」と 書いてあります」 berarti \"tertulis bahwa ...\"."
+  },
+  {
+    "bunpoId": "b-33-04",
+    "sentenceBefore": "この マークは 「駐車禁止」と ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "この マークは 「ちゅうしゃきんし」と ",
+    "correct": {
+      "text": "いう 意味です",
+      "furigana": "いう いみです"
+    },
+    "distractors": [
+      {
+        "text": "いう つもりです"
+      },
+      {
+        "text": "いう 予定です",
+        "furigana": "いう よていです"
+      },
+      {
+        "text": "いう はずです"
+      }
+    ],
+    "meaning": "Tanda ini berarti \"Dilarang parkir\".",
+    "hint": "Menjelaskan arti suatu tanda, kata, atau rambu.",
+    "explanation": "Gunakan pola 「〜は 〜と いう 意味です」 untuk menjelaskan makna kata atau rambu."
+  },
+  {
+    "bunpoId": "b-33-05",
+    "sentenceBefore": "山下課長に 「会議は 三時からだ」と ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "やましたかちょうに 「かいぎは さんじからだ」と ",
+    "correct": {
+      "text": "伝えていただけませんか",
+      "furigana": "つたえていただけませんか"
+    },
+    "distractors": [
+      {
+        "text": "読んでいただけませんか",
+        "furigana": "よんでいただけませんか"
+      },
+      {
+        "text": "聞いていただけませんか",
+        "furigana": "きいていただけませんか"
+      },
+      {
+        "text": "書いていただけませんか",
+        "furigana": "かいていただけませんか"
+      }
+    ],
+    "meaning": "Bisakah Anda tolong sampaikan kepada Kepala Bagian Yamashita bahwa rapat mulai jam 3?",
+    "hint": "Menitipkan pesan kepada orang ketiga secara sopan.",
+    "explanation": "「〜と 伝えていただけませんか」 dipakai untuk meminta seseorang menyampaikan pesan kita."
+  },
+  {
+    "bunpoId": "b-34-01",
+    "sentenceBefore": "私が ",
+    "sentenceAfter": "、やってください。",
+    "furiganaBefore": "わたしが ",
+    "correct": {
+      "text": "やったとおりに"
+    },
+    "distractors": [
+      {
+        "text": "やるとおりに"
+      },
+      {
+        "text": "やってとおりに"
+      },
+      {
+        "text": "やるあとで"
+      }
+    ],
+    "meaning": "Tolong lakukan persis sesuai dengan yang sudah saya lakukan.",
+    "hint": "Melakukan sesuai contoh atau petunjuk yang sudah diperagakan.",
+    "explanation": "「V(bentuk-た) + とおりに」 berarti melakukan sesuatu tepat sesuai contoh atau instruksi."
+  },
+  {
+    "bunpoId": "b-34-02",
+    "sentenceBefore": "仕事が ",
+    "sentenceAfter": "、スポーツクラブへ 行きます。",
+    "furiganaBefore": "しごとが ",
+    "furiganaAfter": "、スポーツクラブへ いきます。",
+    "correct": {
+      "text": "終わったあとで",
+      "furigana": "おわったあとで"
+    },
+    "distractors": [
+      {
+        "text": "終わるあとで",
+        "furigana": "おわるあとで"
+      },
+      {
+        "text": "終わってあとで",
+        "furigana": "おわってあとで"
+      },
+      {
+        "text": "終わりあとで",
+        "furigana": "おわりあとで"
+      }
+    ],
+    "meaning": "Setelah pekerjaan selesai, saya pergi ke klub olahraga.",
+    "hint": "Menyatakan setelah suatu aksi selesai dilakukan.",
+    "explanation": "Sebelum 「あとで」 selalu memakai kata kerja bentuk-た (atau 「N の あとで」)."
+  },
+  {
+    "bunpoId": "b-34-03",
+    "sentenceBefore": "天ぷらは しょうゆを ",
+    "sentenceAfter": " 食べますか。",
+    "furiganaAfter": " たべますか。",
+    "correct": {
+      "text": "つけて"
+    },
+    "distractors": [
+      {
+        "text": "つけないで"
+      },
+      {
+        "text": "つけなくて"
+      },
+      {
+        "text": "つけるで"
+      }
+    ],
+    "meaning": "Apakah tempura dimakan dengan mencelupkannya ke kecap asin?",
+    "hint": "Menanyakan apakah melakukan V2 disertai aksi V1.",
+    "explanation": "「V1(て) / V1(ないで)、V2」 menunjukkan apakah V2 dilakukan dengan atau tanpa V1.",
+    "furiganaBefore": "てんぷらは しょうゆを "
+  },
+  {
+    "bunpoId": "b-34-04",
+    "sentenceBefore": "今朝は 朝ごはんを ",
+    "sentenceAfter": " 会社へ 来ました。",
+    "furiganaBefore": "けさは あさごはんを ",
+    "furiganaAfter": " かいしゃへ きました。",
+    "correct": {
+      "text": "食べないで",
+      "furigana": "たべないで"
+    },
+    "distractors": [
+      {
+        "text": "食べなくて",
+        "furigana": "たべなくて"
+      },
+      {
+        "text": "食べないて",
+        "furigana": "たべないて"
+      },
+      {
+        "text": "食べて",
+        "furigana": "たべて"
+      }
+    ],
+    "meaning": "Tadi pagi saya datang ke kantor tanpa sarapan.",
+    "hint": "Melakukan suatu aksi tanpa melakukan aksi lain (\"tanpa ...\").",
+    "explanation": "Gunakan 「V1(bentuk-ない) + で、V2」 (bukan 「〜なくて」) untuk menyatakan \"melakukan V2 tanpa melakukan V1\"."
+  },
+  {
+    "bunpoId": "b-34-05",
+    "sentenceBefore": "はじめに たまねぎを 切ってください。",
+    "sentenceAfter": " 鍋に 入れて 煮ます。",
+    "furiganaBefore": "はじめに たまねぎを きってください。",
+    "furiganaAfter": " なべに いれて にます。",
+    "correct": {
+      "text": "つぎに"
+    },
+    "distractors": [
+      {
+        "text": "ときどき"
+      },
+      {
+        "text": "おわりに"
+      },
+      {
+        "text": "ぜんぶで"
+      }
+    ],
+    "meaning": "Pertama-tama potong bawang bombai. Berikutnya masukkan ke panci dan rebus.",
+    "hint": "Langkah kedua dalam urutan prosedur.",
+    "explanation": "Urutan langkah memakai 「はじめに 〜、つぎに 〜」 (pertama-tama ..., berikutnya ...)."
+  },
+  {
+    "bunpoId": "b-35-01",
+    "sentenceBefore": "この 説明書を ",
+    "sentenceAfter": "、使い方が すぐ わかります。",
+    "furiganaBefore": "この せつめいしょを ",
+    "furiganaAfter": "、つかいかたが すぐ わかります。",
+    "correct": {
+      "text": "読めば",
+      "furigana": "よめば"
+    },
+    "distractors": [
+      {
+        "text": "読むば",
+        "furigana": "よむば"
+      },
+      {
+        "text": "読みば",
+        "furigana": "よみば"
+      },
+      {
+        "text": "読んでば",
+        "furigana": "よんでば"
+      }
+    ],
+    "meaning": "Kalau membaca buku petunjuk ini, cara pakainya akan langsung mengerti.",
+    "hint": "Bentuk syarat 「〜ば」 dari 「読みます」.",
+    "explanation": "Golongan I membentuk syarat-ば dengan mengubah deret-i ke deret-e + ば (読みます → 読めば)."
+  },
+  {
+    "bunpoId": "b-35-02",
+    "sentenceBefore": "あした 天気が ",
+    "sentenceAfter": "、ハイキングに 行きましょう。",
+    "furiganaBefore": "あした てんきが ",
+    "furiganaAfter": "、ハイキングに いきましょう。",
+    "correct": {
+      "text": "よければ"
+    },
+    "distractors": [
+      {
+        "text": "いいければ"
+      },
+      {
+        "text": "いいば"
+      },
+      {
+        "text": "よいな"
+      }
+    ],
+    "meaning": "Kalau besok cuacanya bagus, ayo kita pergi mendaki.",
+    "hint": "Bentuk syarat-ば untuk kata sifat-い 「いい」.",
+    "explanation": "Kata sifat-い 「いい」 berubah melalui 「よい」 menjadi 「よければ」."
+  },
+  {
+    "bunpoId": "b-35-03",
+    "sentenceBefore": "東京へ ",
+    "sentenceAfter": "、ぜひ おいしい お寿司を 食べてください。",
+    "furiganaBefore": "とうきょうへ ",
+    "furiganaAfter": "、ぜひ おいしい おすしを たべてください。",
+    "correct": {
+      "text": "来たら",
+      "furigana": "きたら"
+    },
+    "distractors": [
+      {
+        "text": "来れば",
+        "furigana": "くれば"
+      },
+      {
+        "text": "来るば",
+        "furigana": "くるば"
+      },
+      {
+        "text": "来ると",
+        "furigana": "くると"
+      }
+    ],
+    "meaning": "Kalau sudah datang ke Tokyo, pastikan makan sushi yang enak ya.",
+    "hint": "Kata kerja aksi (来ます) diikuti ajakan/permintaan.",
+    "explanation": "Untuk kata kerja aksi yang diikuti perintah/ajakan di kalimat belakang, wajib memakai 「〜たら」 (bukan 「〜ば」)."
+  },
+  {
+    "bunpoId": "b-35-04",
+    "sentenceBefore": "温泉地",
+    "sentenceAfter": "、箱根が 近くて 有名です。",
+    "furiganaBefore": "おんせんち",
+    "furiganaAfter": "、はこねが ちかくて ゆうめいです。",
+    "correct": {
+      "text": "なら"
+    },
+    "distractors": [
+      {
+        "text": "では"
+      },
+      {
+        "text": "からは"
+      },
+      {
+        "text": "までは"
+      }
+    ],
+    "meaning": "Kalau soal pemandian air panas, Hakone dekat dan terkenal.",
+    "hint": "Memberikan saran atau informasi mengenai topik yang disebut.",
+    "explanation": "「N なら、〜」 menanggapi topik pembicaraan dengan saran (\"kalau soal N, ...\")."
+  },
+  {
+    "bunpoId": "b-35-05",
+    "sentenceBefore": "日本の 歌は 聞けば ",
+    "sentenceAfter": "、好きに なります。",
+    "furiganaBefore": "にほんの うたは きけば ",
+    "furiganaAfter": "、すきに なります。",
+    "correct": {
+      "text": "聞くほど",
+      "furigana": "きくほど"
+    },
+    "distractors": [
+      {
+        "text": "聞いたほど",
+        "furigana": "きいたほど"
+      },
+      {
+        "text": "聞いてほど",
+        "furigana": "きいてほど"
+      },
+      {
+        "text": "聞くばかり",
+        "furigana": "きくばかり"
+      }
+    ],
+    "meaning": "Lagu Jepang semakin sering didengar, semakin disukai.",
+    "hint": "Pola perbandingan bertingkat (\"semakin ..., semakin ...\").",
+    "explanation": "Gunakan pola 「V(ば) V(kamus) ほど」 dengan kata kerja yang sama untuk arti \"semakin V, semakin ...\"."
+  },
+  {
+    "bunpoId": "b-36-01",
+    "sentenceBefore": "大切な 約束を ",
+    "sentenceAfter": "、メモして おきます。",
+    "furiganaBefore": "たいせつな やくそくを ",
+    "correct": {
+      "text": "忘れないように",
+      "furigana": "わすれないように"
+    },
+    "distractors": [
+      {
+        "text": "忘れないために",
+        "furigana": "わすれないために"
+      },
+      {
+        "text": "忘れなくてように",
+        "furigana": "わすれなくてように"
+      },
+      {
+        "text": "忘れるように",
+        "furigana": "わすれるように"
+      }
+    ],
+    "meaning": "Supaya tidak lupa janji penting, saya mencatatnya dulu.",
+    "hint": "Tujuan agar suatu hal tidak terjadi (di luar kendali langsung).",
+    "explanation": "「V(kamus / ない) + ように」 menyatakan tujuan \"supaya ... / agar tidak ...\"."
+  },
+  {
+    "bunpoId": "b-36-02",
+    "sentenceBefore": "毎日 練習して、やっと 25メートル ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "まいにち れんしゅうして、やっと 25メートル ",
+    "correct": {
+      "text": "泳げるように なりました",
+      "furigana": "およげるように なりました"
+    },
+    "distractors": [
+      {
+        "text": "泳ぐように しました",
+        "furigana": "およぐように しました"
+      },
+      {
+        "text": "泳げて しまいました",
+        "furigana": "およげて しまいました"
+      },
+      {
+        "text": "泳ぐつもりでした",
+        "furigana": "およぐつもりでした"
+      }
+    ],
+    "meaning": "Setelah berlatih tiap hari, akhirnya saya menjadi bisa berenang 25 meter.",
+    "hint": "Perubahan kemampuan baru yang sebelumnya belum bisa.",
+    "explanation": "「V(potensial) + ように なります」 menunjukkan perubahan dari tidak bisa menjadi bisa."
+  },
+  {
+    "bunpoId": "b-36-03",
+    "sentenceBefore": "年をとると、小さい 字が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "としをとると、ちいさい じが ",
+    "correct": {
+      "text": "読めなく なります",
+      "furigana": "よめなく なります"
+    },
+    "distractors": [
+      {
+        "text": "読めない なります",
+        "furigana": "よめない なります"
+      },
+      {
+        "text": "読まなく します",
+        "furigana": "よまなく します"
+      },
+      {
+        "text": "読めないように します",
+        "furigana": "よめないように します"
+      }
+    ],
+    "meaning": "Kalau sudah bertambah tua, menjadi tidak bisa membaca huruf kecil.",
+    "hint": "Perubahan menjadi tidak lagi mampu/melakukan.",
+    "explanation": "Gunakan 「V(bentuk-ない tanpa い) + く なります」 atau 「V(ない) + ように なります」."
+  },
+  {
+    "bunpoId": "b-36-04",
+    "sentenceBefore": "健康の ために、毎日 歩く",
+    "sentenceAfter": "。",
+    "furiganaBefore": "けんこうの ために、まいにち あるく",
+    "correct": {
+      "text": "ように しています"
+    },
+    "distractors": [
+      {
+        "text": "ように なりました"
+      },
+      {
+        "text": "ことに なりました"
+      },
+      {
+        "text": "つもりです"
+      }
+    ],
+    "meaning": "Demi kesehatan, saya berusaha membiasakan berjalan kaki setiap hari.",
+    "hint": "Kebiasaan baik yang diusahakan secara sadar dan rutin.",
+    "explanation": "「V(kamus / ない) + ように しています」 berarti berusaha membiasakan diri melakukan atau menghindari sesuatu."
+  },
+  {
+    "bunpoId": "b-36-05",
+    "sentenceBefore": "あしたの 会議には ",
+    "sentenceAfter": " 出席してください。",
+    "furiganaBefore": "あしたの かいぎには ",
+    "furiganaAfter": " しゅっせきしてください。",
+    "correct": {
+      "text": "必ず",
+      "furigana": "かならず"
+    },
+    "distractors": [
+      {
+        "text": "なかなか"
+      },
+      {
+        "text": "あまり"
+      },
+      {
+        "text": "ほとんど"
+      }
+    ],
+    "meaning": "Pastikan Anda wajib hadir di rapat besok.",
+    "hint": "Menegaskan keharusan (\"pasti / wajib\") dalam kalimat positif.",
+    "explanation": "「必ず (かならず)」 menekankan keharusan atau kepastian (\"pasti / wajib\") pada kalimat ajakan atau perintah."
+  },
+  {
+    "bunpoId": "b-37-01",
+    "sentenceBefore": "私は よく 母に ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "わたしは よく ははに ",
+    "correct": {
+      "text": "しかられます"
+    },
+    "distractors": [
+      {
+        "text": "しかります"
+      },
+      {
+        "text": "しかれます"
+      },
+      {
+        "text": "しかさせます"
+      }
+    ],
+    "meaning": "Saya sering dimarahi oleh ibu.",
+    "hint": "Bentuk pasif (受身形) untuk Golongan I 「しかります」.",
+    "explanation": "Golongan I membentuk pasif dengan mengubah vokal -i ke deret-a + れます (しかります → しかられます)."
+  },
+  {
+    "bunpoId": "b-37-02",
+    "sentenceBefore": "ミラーさんは 部長",
+    "sentenceAfter": " 食事に 誘われました。",
+    "furiganaBefore": "ミラーさんは ぶちょう",
+    "furiganaAfter": " しょくじに さそわれました。",
+    "correct": {
+      "text": "に"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Saudara Miller diajak makan oleh kepala bagian.",
+    "hint": "Menandai pelaku dalam kalimat pasif.",
+    "explanation": "Dalam kalimat pasif langsung, pelaku yang melakukan tindakan ditandai partikel 「に」."
+  },
+  {
+    "bunpoId": "b-37-03",
+    "sentenceBefore": "きのう 急に 雨に ",
+    "sentenceAfter": "、こまりました。",
+    "furiganaBefore": "きのう きゅうに あめに ",
+    "correct": {
+      "text": "降られて",
+      "furigana": "ふられて"
+    },
+    "distractors": [
+      {
+        "text": "降って",
+        "furigana": "ふって"
+      },
+      {
+        "text": "降らせて",
+        "furigana": "ふらせて"
+      },
+      {
+        "text": "降られてて",
+        "furigana": "ふられてて"
+      }
+    ],
+    "meaning": "Kemarin mendadak kehujanan, jadi saya kesulitan.",
+    "hint": "Pasif kerugian: terkena dampak hal tidak mengenakkan.",
+    "explanation": "Untuk kejadian merugikan/mengganggu (kehujanan, terinjak), gunakan pasif kerugian 「雨に 降られました」."
+  },
+  {
+    "bunpoId": "b-37-04",
+    "sentenceBefore": "来月、東京で 国際会議が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "らいげつ、とうきょうで こくさいかいぎが ",
+    "correct": {
+      "text": "開かれます",
+      "furigana": "ひらかれます"
+    },
+    "distractors": [
+      {
+        "text": "開きます",
+        "furigana": "ひらきます"
+      },
+      {
+        "text": "開けられます",
+        "furigana": "あけられます"
+      },
+      {
+        "text": "開けます",
+        "furigana": "あけます"
+      }
+    ],
+    "meaning": "Bulan depan di Tokyo akan diselenggarakan konferensi internasional.",
+    "hint": "Kalimat pasif untuk acara umum (tanpa menyebut pelaku).",
+    "explanation": "Penyelenggaraan acara resmi diumumkan memakai pasif tanpa pelaku (「〜が 開かれます」)."
+  },
+  {
+    "bunpoId": "b-37-05",
+    "sentenceBefore": "この お寺は 有名な 建築家",
+    "sentenceAfter": " 設計されました。",
+    "furiganaBefore": "この おてらは ゆうめいな けんちくか",
+    "furiganaAfter": " せっけいされました。",
+    "correct": {
+      "text": "によって"
+    },
+    "distractors": [
+      {
+        "text": "について"
+      },
+      {
+        "text": "にとって"
+      },
+      {
+        "text": "において"
+      }
+    ],
+    "meaning": "Kuil ini dirancang oleh seorang arsitek terkenal.",
+    "hint": "Menandai pencipta, penemu, atau perancang karya.",
+    "explanation": "Dalam kalimat pasif mengenai karya/penemuan, gunakan 「[Pencipta] によって」 (bukan 「に」)."
+  },
+  {
+    "bunpoId": "b-38-01",
+    "sentenceBefore": "花を ",
+    "sentenceAfter": " は とても 楽しいです。",
+    "furiganaBefore": "はなを ",
+    "furiganaAfter": " は とても たのしいです。",
+    "correct": {
+      "text": "育てるの",
+      "furigana": "そだてるの"
+    },
+    "distractors": [
+      {
+        "text": "育てますの",
+        "furigana": "そだてますの"
+      },
+      {
+        "text": "育てての",
+        "furigana": "そだてての"
+      },
+      {
+        "text": "育ての",
+        "furigana": "そだての"
+      }
+    ],
+    "meaning": "Merawat bunga itu sangat menyenangkan.",
+    "hint": "Nominalisasi kata kerja dengan 「の」 sebelum kata sifat.",
+    "explanation": "「V(bentuk biasa) + のは [Kata Sifat] です」 membendakan kata kerja agar bisa dinilai sifatnya."
+  },
+  {
+    "bunpoId": "b-38-02",
+    "sentenceBefore": "サントスさんは 絵を 描く",
+    "sentenceAfter": " とても 上手です。",
+    "furiganaBefore": "サントスさんは えを かく",
+    "furiganaAfter": " とても じょうずです。",
+    "correct": {
+      "text": "のが"
+    },
+    "distractors": [
+      {
+        "text": "のを"
+      },
+      {
+        "text": "のに"
+      },
+      {
+        "text": "のは"
+      }
+    ],
+    "meaning": "Saudara Santos sangat pandai menggambar.",
+    "hint": "Partikel setelah 「の」 sebelum 「好き / 上手 / 下手」.",
+    "explanation": "Kata sifat kesukaan/kemampuan memakai partikel 「が」 setelah nominalisasi 「の」 (「のが 上手です」)."
+  },
+  {
+    "bunpoId": "b-38-03",
+    "sentenceBefore": "部屋の 電気を 消す",
+    "sentenceAfter": " 忘れました。",
+    "furiganaBefore": "へやの でんきを けす",
+    "furiganaAfter": " わすれました。",
+    "correct": {
+      "text": "のを"
+    },
+    "distractors": [
+      {
+        "text": "のが"
+      },
+      {
+        "text": "のに"
+      },
+      {
+        "text": "のは"
+      }
+    ],
+    "meaning": "Saya lupa mematikan lampu kamar.",
+    "hint": "Nominalisasi sebagai objek dari kata kerja 「忘れました」.",
+    "explanation": "Jika diikuti kata kerja transitif seperti 「忘れる / 知っている」, gunakan 「のを」."
+  },
+  {
+    "bunpoId": "b-38-04",
+    "sentenceBefore": "私が 生まれたのは インドネシアの 小さい ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "わたしが うまれたのは インドネシアの ちいさい ",
+    "correct": {
+      "text": "町です",
+      "furigana": "まちです"
+    },
+    "distractors": [
+      {
+        "text": "町でした",
+        "furigana": "まちでした"
+      },
+      {
+        "text": "町こと",
+        "furigana": "まちこと"
+      },
+      {
+        "text": "町あります",
+        "furigana": "まちあります"
+      }
+    ],
+    "meaning": "Tempat saya lahir adalah kota kecil di Indonesia.",
+    "hint": "Menjelaskan fokus tempat/waktu yang terjadi di akhir kalimat.",
+    "explanation": "Pola 「[Kalimat] のは [N] です」 menyoroti tempat/waktu/alasan tertentu di akhir kalimat."
+  },
+  {
+    "bunpoId": "b-38-05",
+    "sentenceBefore": "私の 趣味は 古い 本を ",
+    "sentenceAfter": " です。",
+    "furiganaBefore": "わたしの しゅみは ふるい ほんを ",
+    "correct": {
+      "text": "集めること",
+      "furigana": "あつめること"
+    },
+    "distractors": [
+      {
+        "text": "集めるの",
+        "furigana": "あつめるの"
+      },
+      {
+        "text": "集めますこと",
+        "furigana": "あつめますこと"
+      },
+      {
+        "text": "集めてこと",
+        "furigana": "あつめてこと"
+      }
+    ],
+    "meaning": "Hobi saya adalah mengumpulkan buku-buku lama.",
+    "hint": "Nominalisasi di akhir kalimat predikat 「〜は ... です」.",
+    "explanation": "Di posisi predikat setelah 「〜は ... です」 (seperti menyebutkan hobi/mimpi), wajib pakai 「こと」 bukan 「の」."
+  },
+  {
+    "bunpoId": "b-39-01",
+    "sentenceBefore": "ニュースを ",
+    "sentenceAfter": "、とても びっくりしました。",
+    "correct": {
+      "text": "聞いて",
+      "furigana": "きいて"
+    },
+    "distractors": [
+      {
+        "text": "聞くので",
+        "furigana": "きくので"
+      },
+      {
+        "text": "聞いたて",
+        "furigana": "きいたて"
+      },
+      {
+        "text": "聞き",
+        "furigana": "きき"
+      }
+    ],
+    "meaning": "Mendengar berita itu, saya sangat terkejut.",
+    "hint": "Bentuk-て menyatakan penyebab timbulnya perasaan.",
+    "explanation": "Untuk kata kerja yang menyebabkan reaksi perasaan (terkejut, senang, sedih), pakai bentuk-て (「聞いて、びっくりしました」)."
+  },
+  {
+    "bunpoId": "b-39-02",
+    "sentenceBefore": "きのうの ",
+    "sentenceAfter": "、電車が 止まりました。",
+    "furiganaAfter": "、でんしゃが とまりました。",
+    "correct": {
+      "text": "地震で",
+      "furigana": "じしんで"
+    },
+    "distractors": [
+      {
+        "text": "地震に",
+        "furigana": "じしんに"
+      },
+      {
+        "text": "地震を",
+        "furigana": "じしんを"
+      },
+      {
+        "text": "地震へ",
+        "furigana": "じしんへ"
+      }
+    ],
+    "meaning": "Karena gempa kemarin, kereta berhenti.",
+    "hint": "Kata benda kejadian/bencana sebagai penyebab.",
+    "explanation": "Partikel 「で」 setelah kata benda kejadian (kecelakaan, gempa, sakit) menunjukkan penyebab."
+  },
+  {
+    "bunpoId": "b-39-03",
+    "sentenceBefore": "きょうは 日曜日",
+    "sentenceAfter": "、銀行は 休みです。",
+    "furiganaBefore": "きょうは にちようび",
+    "furiganaAfter": "、ぎんこうは やすみです。",
+    "correct": {
+      "text": "なので"
+    },
+    "distractors": [
+      {
+        "text": "だので"
+      },
+      {
+        "text": "ので"
+      },
+      {
+        "text": "なの"
+      }
+    ],
+    "meaning": "Karena hari ini hari Minggu, bank tutup.",
+    "hint": "Sambungan kata benda sebelum alasan sopan dan objektif.",
+    "explanation": "Kata benda dan kata sifat-な wajib menambahkan 「な」 sebelum 「ので」 (「日曜日なので」)."
+  },
+  {
+    "bunpoId": "b-39-04",
+    "sentenceBefore": "ちょっと 用事が ",
+    "sentenceAfter": "、お先に 失礼します。",
+    "furiganaBefore": "ちょっと ようじが ",
+    "furiganaAfter": "、おさきに しつれいします。",
+    "correct": {
+      "text": "あるので"
+    },
+    "distractors": [
+      {
+        "text": "あったから"
+      },
+      {
+        "text": "あるて"
+      },
+      {
+        "text": "あっても"
+      }
+    ],
+    "meaning": "Karena ada sedikit urusan, permisi saya pulang duluan.",
+    "hint": "Alasan sopan dan halus saat meminta izin / pamit.",
+    "explanation": "「〜ので」 memberi kesan alasan yang lebih lembut dan sopan daripada 「〜から」."
+  },
+  {
+    "bunpoId": "b-39-05",
+    "sentenceBefore": "駅へ 行く ",
+    "sentenceAfter": "、友達に 会いました。",
+    "furiganaBefore": "えきへ いく ",
+    "furiganaAfter": "、ともだちに あいました。",
+    "correct": {
+      "text": "途中で",
+      "furigana": "とちゅうで"
+    },
+    "distractors": [
+      {
+        "text": "途中から",
+        "furigana": "とちゅうから"
+      },
+      {
+        "text": "途中へ",
+        "furigana": "とちゅうへ"
+      },
+      {
+        "text": "途中を",
+        "furigana": "とちゅうを"
+      }
+    ],
+    "meaning": "Di tengah perjalanan ke stasiun, saya bertemu teman.",
+    "hint": "Kejadian yang terjadi di tengah perjalanan.",
+    "explanation": "Gunakan 「V(kamus) + 途中で」 (atau 「N の 途中で」) untuk menyatakan \"di tengah perjalanan / proses\"."
+  },
+  {
+    "bunpoId": "b-40-01",
+    "sentenceBefore": "飛行機が 何時に 到着する",
+    "sentenceAfter": "、知っていますか。",
+    "furiganaBefore": "ひこうきが なんじに とうちゃくする",
+    "furiganaAfter": "、しっていますか。",
+    "correct": {
+      "text": "か"
+    },
+    "distractors": [
+      {
+        "text": "かどうか"
+      },
+      {
+        "text": "こと"
+      },
+      {
+        "text": "と"
+      }
+    ],
+    "meaning": "Apakah Anda tahu pukul berapa pesawatnya tiba?",
+    "hint": "Anak kalimat tanya yang sudah memiliki kata tanya (何時).",
+    "explanation": "Jika klausa sudah punya kata tanya (何時/どこ/だれ), cukup ditutup dengan 「か」 (tanpa 「どうか」)."
+  },
+  {
+    "bunpoId": "b-40-02",
+    "sentenceBefore": "間違いが ない",
+    "sentenceAfter": "、もう一度 確かめてください。",
+    "furiganaBefore": "まちがいが ない",
+    "furiganaAfter": "、もういちど たしかめてください。",
+    "correct": {
+      "text": "かどうか"
+    },
+    "distractors": [
+      {
+        "text": "か"
+      },
+      {
+        "text": "こと"
+      },
+      {
+        "text": "から"
+      }
+    ],
+    "meaning": "Tolong periksa sekali lagi apakah ada kesalahan atau tidak.",
+    "hint": "Anak kalimat pertanyaan Ya/Tidak (tanpa kata tanya).",
+    "explanation": "Untuk menyisipkan pertanyaan Ya/Tidak (\"apakah ... atau tidak\"), gunakan 「かどうか」."
+  },
+  {
+    "bunpoId": "b-40-03",
+    "sentenceBefore": "日本の 納豆を 一度 ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "にほんの なっとうを いちど ",
+    "correct": {
+      "text": "食べてみたいです",
+      "furigana": "たべてみたいです"
+    },
+    "distractors": [
+      {
+        "text": "食べておきます",
+        "furigana": "たべておきます"
+      },
+      {
+        "text": "食べてしまいます",
+        "furigana": "たべてしまいます"
+      },
+      {
+        "text": "食べてあります",
+        "furigana": "たべてあります"
+      }
+    ],
+    "meaning": "Saya ingin mencoba makan natto Jepang satu kali.",
+    "hint": "Mencoba melakukan sesuatu untuk tahu rasanya/hasilnya.",
+    "explanation": "「V(bentuk-て) + みます」 berarti \"mencoba melakukan V\" untuk mengetahui hasilnya."
+  },
+  {
+    "bunpoId": "b-40-04",
+    "sentenceBefore": "荷物の ",
+    "sentenceAfter": "を 測ってから、送ります。",
+    "furiganaBefore": "にもつの ",
+    "furiganaAfter": "を はかってから、おくります。",
+    "correct": {
+      "text": "重さ",
+      "furigana": "おもさ"
+    },
+    "distractors": [
+      {
+        "text": "重いこと",
+        "furigana": "おもいこと"
+      },
+      {
+        "text": "重く",
+        "furigana": "おもく"
+      },
+      {
+        "text": "重いの",
+        "furigana": "おもいの"
+      }
+    ],
+    "meaning": "Setelah mengukur berat paket, baru saya kirim.",
+    "hint": "Mengubah kata sifat-い (重い) menjadi kata benda ukuran.",
+    "explanation": "Lepas 「い」 pada kata sifat-い lalu tambah 「さ」 untuk membentuk kata benda ukuran (重い → 重さ)."
+  },
+  {
+    "bunpoId": "b-40-05",
+    "sentenceBefore": "20キロ",
+    "sentenceAfter": " の 荷物は 特別な お金が かかります。",
+    "furiganaAfter": " の にもつは とくべつな おかねが かかります。",
+    "correct": {
+      "text": "以上",
+      "furigana": "いじょう"
+    },
+    "distractors": [
+      {
+        "text": "ほど"
+      },
+      {
+        "text": "ぐらい"
+      },
+      {
+        "text": "ずつ"
+      }
+    ],
+    "meaning": "Barang bawaan 20 kg ke atas dikenakan biaya khusus.",
+    "hint": "Menyatakan batas minimal ke atas (termasuk 20 kg).",
+    "explanation": "「〜以上 (いじょう)」 berarti \"... atau lebih\" (termasuk angka batasnya), kebalikannya adalah 「〜以下」."
+  },
+  {
+    "bunpoId": "b-41-01",
+    "sentenceBefore": "先生は 私に きれいな 辞書を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "せんせいは わたしに きれいな じしょを ",
+    "correct": {
+      "text": "くださいました"
+    },
+    "distractors": [
+      {
+        "text": "いただきました"
+      },
+      {
+        "text": "やりました"
+      },
+      {
+        "text": "あげました"
+      }
+    ],
+    "meaning": "Guru memberi saya kamus yang bagus.",
+    "hint": "Guru (atasan) memberi sesuatu kepada saya.",
+    "explanation": "Jika pemberinya adalah orang yang dihormati (guru/atasan) dan penerimanya saya, gunakan 「くださいます」."
+  },
+  {
+    "bunpoId": "b-41-02",
+    "sentenceBefore": "私は 課長に 空港まで 車で ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "わたしは かちょうに くうこうまで くるまで ",
+    "correct": {
+      "text": "送っていただきました",
+      "furigana": "おくっていただきました"
+    },
+    "distractors": [
+      {
+        "text": "送ってあげました",
+        "furigana": "おくってあげました"
+      },
+      {
+        "text": "送ってくださいました",
+        "furigana": "おくってくださいました"
+      },
+      {
+        "text": "送ってやりました",
+        "furigana": "おくってやりました"
+      }
+    ],
+    "meaning": "Saya diantar ke bandara dengan mobil oleh kepala seksi.",
+    "hint": "Subjek 「私は」 menerima bantuan dari atasan 「課長に」.",
+    "explanation": "Jika 「私は」 mendapat bantuan dari atasan/orang yang dihormati, gunakan 「V(て) + いただきます」."
+  },
+  {
+    "bunpoId": "b-41-03",
+    "sentenceBefore": "田中部長が 新しい 仕事を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "たなかぶちょうが あたらしい しごとを ",
+    "correct": {
+      "text": "紹介してくださいました",
+      "furigana": "しょうかいしてくださいました"
+    },
+    "distractors": [
+      {
+        "text": "紹介していただきました",
+        "furigana": "しょうかいしていただきました"
+      },
+      {
+        "text": "紹介してあげました",
+        "furigana": "しょうかいしてあげました"
+      },
+      {
+        "text": "紹介してやりました",
+        "furigana": "しょうかいしてやりました"
+      }
+    ],
+    "meaning": "Kepala Bagian Tanaka berbaik hati memperkenalkan pekerjaan baru kepada saya.",
+    "hint": "Subjek atasan 「部長が」 memberi bantuan kepada pembicara.",
+    "explanation": "Ketika subjek atasan/orang terhormat menolong kita, gunakan 「V(て) + くださいます」."
+  },
+  {
+    "bunpoId": "b-41-04",
+    "sentenceBefore": "私は 毎日 庭の 花に 水を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "わたしは まいにち にわの はなに みずを ",
+    "correct": {
+      "text": "やります"
+    },
+    "distractors": [
+      {
+        "text": "くださいます"
+      },
+      {
+        "text": "いただきます"
+      },
+      {
+        "text": "さしあげます"
+      }
+    ],
+    "meaning": "Saya setiap hari menyiram bunga di taman.",
+    "hint": "Memberi/merawat tanaman, hewan, atau adik/anak.",
+    "explanation": "Untuk tanaman, hewan, atau bawahan/anak yang lebih muda dari kita, gunakan 「やります」."
+  },
+  {
+    "bunpoId": "b-41-05",
+    "sentenceBefore": "すみませんが、正しい 発音を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "すみませんが、ただしい はつおんを ",
+    "correct": {
+      "text": "教えてくださいませんか",
+      "furigana": "おしえてくださいませんか"
+    },
+    "distractors": [
+      {
+        "text": "教えてやりませんか",
+        "furigana": "おしえてやりませんか"
+      },
+      {
+        "text": "教えてあげませんか",
+        "furigana": "おしえてあげませんか"
+      },
+      {
+        "text": "教えてみますか",
+        "furigana": "おしえてみますか"
+      }
+    ],
+    "meaning": "Maaf, bersediakah Anda mengajarkan pelafalan yang benar?",
+    "hint": "Permintaan sopan kepada lawan bicara (lebih halus dari てください).",
+    "explanation": "「V(bentuk-て) + くださいませんか」 dipakai untuk meminta tolong dengan sopan kepada atasan atau orang baru."
+  },
+  {
+    "bunpoId": "b-42-01",
+    "sentenceBefore": "自分の 家を ",
+    "sentenceAfter": "、毎月 貯金しています。",
+    "furiganaBefore": "じぶんの いえを ",
+    "furiganaAfter": "、まいつき ちょきんしています。",
+    "correct": {
+      "text": "買うために",
+      "furigana": "かうために"
+    },
+    "distractors": [
+      {
+        "text": "買ったために",
+        "furigana": "かったために"
+      },
+      {
+        "text": "買うように",
+        "furigana": "かうように"
+      },
+      {
+        "text": "買いに",
+        "furigana": "かいに"
+      }
+    ],
+    "meaning": "Demi membeli rumah sendiri, saya menabung setiap bulan.",
+    "hint": "Tujuan langsung berkehendak dengan kata kerja 「買います」.",
+    "explanation": "Pola 「V(kamus) + ために」 menyatakan tujuan jelas yang dilakukan dengan kehendak pelaku."
+  },
+  {
+    "bunpoId": "b-42-02",
+    "sentenceBefore": "日本語が ",
+    "sentenceAfter": "、毎日 練習しています。",
+    "furiganaBefore": "にほんごが ",
+    "furiganaAfter": "、まいにち れんしゅうしています。",
+    "correct": {
+      "text": "話せるように",
+      "furigana": "はなせるように"
+    },
+    "distractors": [
+      {
+        "text": "話すために",
+        "furigana": "はなすために"
+      },
+      {
+        "text": "話せるために",
+        "furigana": "はなせるために"
+      },
+      {
+        "text": "話したように",
+        "furigana": "はなしたように"
+      }
+    ],
+    "meaning": "Supaya bisa berbicara bahasa Jepang, saya berlatih setiap hari.",
+    "hint": "Tujuan berupa kemampuan memakai kata kerja potensial (bisa berbicara).",
+    "explanation": "Untuk tujuan kemampuan atau hal di luar kendali langsung (potensial/negatif), wajib memakai 「ように」 bukan 「ために」."
+  },
+  {
+    "bunpoId": "b-42-03",
+    "sentenceBefore": "やかんは お湯を ",
+    "sentenceAfter": " 使います。",
+    "furiganaBefore": "やかんは おゆを ",
+    "furiganaAfter": " つかいます。",
+    "correct": {
+      "text": "沸かすのに",
+      "furigana": "わかすのに"
+    },
+    "distractors": [
+      {
+        "text": "沸かしたので",
+        "furigana": "わかしたので"
+      },
+      {
+        "text": "沸かしてのに",
+        "furigana": "わかしてのに"
+      },
+      {
+        "text": "沸かすことに",
+        "furigana": "わかすことに"
+      }
+    ],
+    "meaning": "Ketel digunakan untuk merebus air.",
+    "hint": "Menjelaskan fungsi atau kegunaan suatu alat.",
+    "explanation": "Pola 「V(kamus) + のに 使います / 便利です / 役に立ちます」 menjelaskan fungsi/kegunaan alat."
+  },
+  {
+    "bunpoId": "b-42-04",
+    "sentenceBefore": "卒業論文を ",
+    "sentenceAfter": "、半年 かかりました。",
+    "furiganaBefore": "そつぎょうろんぶんを ",
+    "furiganaAfter": "、はんとし かかりました。",
+    "correct": {
+      "text": "書くのに",
+      "furigana": "かくのに"
+    },
+    "distractors": [
+      {
+        "text": "書くために",
+        "furigana": "かくために"
+      },
+      {
+        "text": "書いたのに",
+        "furigana": "かいたのに"
+      },
+      {
+        "text": "書くと",
+        "furigana": "かくと"
+      }
+    ],
+    "meaning": "Untuk menulis skripsi kelulusan, membutuhkan waktu setengah tahun.",
+    "hint": "Menyatakan biaya atau waktu yang dibutuhkan untuk V.",
+    "explanation": "「V(kamus) + のに [Waktu/Biaya] が かかります」 menyatakan kebutuhan waktu/biaya."
+  },
+  {
+    "bunpoId": "b-42-05",
+    "sentenceBefore": "この 橋を 作るのに、十年",
+    "sentenceAfter": " かかったそうです。",
+    "furiganaBefore": "この はしを つくるのに、じゅうねん",
+    "correct": {
+      "text": "も"
+    },
+    "distractors": [
+      {
+        "text": "は"
+      },
+      {
+        "text": "しか"
+      },
+      {
+        "text": "ばかり"
+      }
+    ],
+    "meaning": "Kabarnya untuk membangun jembatan ini memakan waktu sampai sepuluh tahun.",
+    "hint": "Menekankan bahwa jumlahnya terasa sangat banyak/lama.",
+    "explanation": "Partikel 「も」 setelah angka/durasi menegaskan kesan \"sampai sebanyak ...\" (terasa banyak/lama)."
+  },
+  {
+    "bunpoId": "b-43-01",
+    "sentenceBefore": "黒い 雲が 出てきました。いまにも 雨が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "くろい くもが でてきました。いまにも あめが ",
+    "correct": {
+      "text": "降りそうです",
+      "furigana": "ふりそうです"
+    },
+    "distractors": [
+      {
+        "text": "降るそうです",
+        "furigana": "ふるそうです"
+      },
+      {
+        "text": "降ったそうです",
+        "furigana": "ふったそうです"
+      },
+      {
+        "text": "降ってそうです",
+        "furigana": "ふってそうです"
+      }
+    ],
+    "meaning": "Awan hitam sudah muncul. Kelihatannya sebentar lagi akan hujan.",
+    "hint": "Kejadian yang tampak hampir terjadi berdasarkan pengamatan langsung.",
+    "explanation": "「V(akar ます) + そうです」 menyatakan sesuatu kelihatannya hampir terjadi (sebentar lagi)."
+  },
+  {
+    "bunpoId": "b-43-02",
+    "sentenceBefore": "この ケーキは とても ",
+    "sentenceAfter": " ですね。",
+    "correct": {
+      "text": "おいしそう"
+    },
+    "distractors": [
+      {
+        "text": "おいしいそう"
+      },
+      {
+        "text": "おいしくそう"
+      },
+      {
+        "text": "おいしかったそう"
+      }
+    ],
+    "meaning": "Kue ini kelihatannya sangat enak ya.",
+    "hint": "Kesan tampilan dari kata sifat-い 「おいしい」.",
+    "explanation": "Kata sifat-い sebelum 「そうです」 wajib melepas huruf 「い」 (おいしい → おいしそう)."
+  },
+  {
+    "bunpoId": "b-43-03",
+    "sentenceBefore": "この バッグは 丈夫で、簡単には ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "この バッグは じょうぶで、かんたんには ",
+    "correct": {
+      "text": "壊れなさそうです",
+      "furigana": "こわれなさそうです"
+    },
+    "distractors": [
+      {
+        "text": "壊れないそうです",
+        "furigana": "こわれないそうです"
+      },
+      {
+        "text": "壊れそうないです",
+        "furigana": "こわれそうないです"
+      },
+      {
+        "text": "壊れくさそうです",
+        "furigana": "こわれくさそうです"
+      }
+    ],
+    "meaning": "Tas ini kuat, kelihatannya tidak mudah rusak.",
+    "hint": "Kesan tampilan negatif (kelihatannya tidak mudah rusak).",
+    "explanation": "Untuk kata kerja, negatif dari 「V(ます)そう」 adalah 「V(ます)そうもありません / V(ます)なさそうです」."
+  },
+  {
+    "bunpoId": "b-43-04",
+    "sentenceBefore": "テーブルの 上に ",
+    "sentenceAfter": " 料理が 並んでいます。",
+    "furiganaBefore": "テーブルの うえに ",
+    "furiganaAfter": " りょうりが ならんでいます。",
+    "correct": {
+      "text": "おいしそうな"
+    },
+    "distractors": [
+      {
+        "text": "おいしそうに"
+      },
+      {
+        "text": "おいしそうだ"
+      },
+      {
+        "text": "おいしそうで"
+      }
+    ],
+    "meaning": "Di atas meja berjajar masakan yang tampak lezat.",
+    "hint": "Bentuk 「〜そう」 yang menerangkan kata benda di belakangnya.",
+    "explanation": "Saat 「〜そう」 (sifat-な) menerangkan kata benda langsung, tambahkan 「な」 (「おいしそうな 料理」)."
+  },
+  {
+    "bunpoId": "b-43-05",
+    "sentenceBefore": "のどが 渇いたので、ちょっと 飲み物を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "のどが かわいたので、ちょっと のみものを ",
+    "correct": {
+      "text": "買ってきます",
+      "furigana": "かってきます"
+    },
+    "distractors": [
+      {
+        "text": "買っておきます",
+        "furigana": "かっておきます"
+      },
+      {
+        "text": "買ってあります",
+        "furigana": "かってあります"
+      },
+      {
+        "text": "買ってしまいます",
+        "furigana": "かってしまいます"
+      }
+    ],
+    "meaning": "Karena haus, saya mau pergi beli minuman sebentar lalu kembali.",
+    "hint": "Pergi sebentar melakukan sesuatu lalu kembali ke tempat semula.",
+    "explanation": "「V(bentuk-て) + きます」 berarti pergi melakukan V sebentar lalu kembali ke tempat asal."
+  },
+  {
+    "bunpoId": "b-44-01",
+    "sentenceBefore": "ゆうべ お酒を ",
+    "sentenceAfter": "、頭が 痛いです。",
+    "furiganaBefore": "ゆうべ おさけを ",
+    "furiganaAfter": "、あたまが いたいです。",
+    "correct": {
+      "text": "飲みすぎて",
+      "furigana": "のみすぎて"
+    },
+    "distractors": [
+      {
+        "text": "飲むすぎて",
+        "furigana": "のむすぎて"
+      },
+      {
+        "text": "飲んだすぎて",
+        "furigana": "のんだすぎて"
+      },
+      {
+        "text": "飲んですぎて",
+        "furigana": "のんですぎて"
+      }
+    ],
+    "meaning": "Tadi malam saya terlalu banyak minum alkohol, jadi kepala sakit.",
+    "hint": "Menyatakan berlebihan dalam melakukan suatu tindakan.",
+    "explanation": "Gabungkan akar 「ます」 dengan 「すぎます / すぎて」 (飲みます → 飲みすぎて) untuk arti \"terlalu ...\"."
+  },
+  {
+    "bunpoId": "b-44-02",
+    "sentenceBefore": "この ボールペンは 軽くて、とても ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "この ボールペンは かるくて、とても ",
+    "correct": {
+      "text": "書きやすいです",
+      "furigana": "かきやすいです"
+    },
+    "distractors": [
+      {
+        "text": "書くやすいです",
+        "furigana": "かくやすいです"
+      },
+      {
+        "text": "書いてやすいです",
+        "furigana": "かいてやすいです"
+      },
+      {
+        "text": "書きますやすいです",
+        "furigana": "かきますやすいです"
+      }
+    ],
+    "meaning": "Pulpen ini ringan dan sangat mudah dipakai menulis.",
+    "hint": "Menyatakan sifat mudah dipakai menulis (akar kata kerja + akhiran mudah).",
+    "explanation": "Akar 「ます」 + 「やすいです」 berarti \"mudah di-V\", sedangkan + 「にくいです」 berarti \"sulit di-V\"."
+  },
+  {
+    "bunpoId": "b-44-03",
+    "sentenceBefore": "前髪を もう少し ",
+    "sentenceAfter": " ください。",
+    "furiganaBefore": "まえがみを もうすこし ",
+    "correct": {
+      "text": "短くして",
+      "furigana": "みじかくして"
+    },
+    "distractors": [
+      {
+        "text": "短いにして",
+        "furigana": "みじかいにして"
+      },
+      {
+        "text": "短いなって",
+        "furigana": "みじかいなって"
+      },
+      {
+        "text": "短くなって",
+        "furigana": "みじかくなって"
+      }
+    ],
+    "meaning": "Tolong potong poni saya sedikit lebih pendek.",
+    "hint": "Mengubah kondisi kata sifat-い secara sengaja oleh pelaku.",
+    "explanation": "「KS-い(く) + します」 berarti sengaja mengubah atau membuat suatu kondisi menjadi lebih KS."
+  },
+  {
+    "bunpoId": "b-44-04",
+    "sentenceBefore": "飲み物は コーヒーと お茶と どちらに しますか。― コーヒー",
+    "sentenceAfter": "。",
+    "furiganaBefore": "のみものは コーヒーと おちゃと どちらに しますか。― コーヒー",
+    "correct": {
+      "text": "にします"
+    },
+    "distractors": [
+      {
+        "text": "になります"
+      },
+      {
+        "text": "がします"
+      },
+      {
+        "text": "をします"
+      }
+    ],
+    "meaning": "Minumannya pilih kopi atau teh? — Saya pilih kopi.",
+    "hint": "Menentukan atau memutuskan suatu pilihan.",
+    "explanation": "「[Kata Benda] にします」 dipakai untuk menyatakan pilihan atau keputusan saat memesan/memilih."
+  },
+  {
+    "bunpoId": "b-44-05",
+    "sentenceBefore": "たまねぎを ",
+    "sentenceAfter": " 切ってから、炒めてください。",
+    "furiganaAfter": " きってから、いためてください。",
+    "correct": {
+      "text": "細かく",
+      "furigana": "こまかく"
+    },
+    "distractors": [
+      {
+        "text": "細かい",
+        "furigana": "こまかい"
+      },
+      {
+        "text": "細かに",
+        "furigana": "こまかに"
+      },
+      {
+        "text": "細かいな",
+        "furigana": "こまかいな"
+      }
+    ],
+    "meaning": "Tolong iris bawang bombai kecil-kecil dulu, baru ditumis.",
+    "hint": "Keterangan cara dari kata sifat-い (細かい) di depan kata kerja.",
+    "explanation": "Untuk menerangkan cara melakukan kata kerja, ubah kata sifat-い menjadi 「〜く」 (細かい → 細かく)."
+  },
+  {
+    "bunpoId": "b-45-01",
+    "sentenceBefore": "火事の ",
+    "sentenceAfter": "、エレベーターを 使わないでください。",
+    "furiganaBefore": "かじの ",
+    "furiganaAfter": "、エレベーターを つかわないでください。",
+    "correct": {
+      "text": "場合は",
+      "furigana": "ばあいは"
+    },
+    "distractors": [
+      {
+        "text": "のに"
+      },
+      {
+        "text": "ながら"
+      },
+      {
+        "text": "とおりに"
+      }
+    ],
+    "meaning": "Apabila terjadi kebakaran, jangan gunakan lift.",
+    "hint": "Menyatakan kondisi darurat atau kasus tertentu.",
+    "explanation": "Pola 「N の 場合は、〜」 berarti \"Apabila terjadi kasus/kondisi ..., maka ...\"."
+  },
+  {
+    "bunpoId": "b-45-02",
+    "sentenceBefore": "予約を ",
+    "sentenceAfter": "、三日前までに 電話してください。",
+    "furiganaBefore": "よやくを ",
+    "furiganaAfter": "、みっかまえまでに でんわしてください。",
+    "correct": {
+      "text": "キャンセルする場合は",
+      "furigana": "キャンセルするばあいは"
+    },
+    "distractors": [
+      {
+        "text": "キャンセルしたのに"
+      },
+      {
+        "text": "キャンセルしてからは"
+      },
+      {
+        "text": "キャンセルするながら"
+      }
+    ],
+    "meaning": "Apabila hendak membatalkan reservasi, silakan telepon paling lambat 3 hari sebelumnya.",
+    "hint": "Kondisi apabila hendak melakukan sesuatu (bentuk kamus + kasus/apabila).",
+    "explanation": "Untuk situasi sebelum tindakan dilakukan, gunakan 「V(kamus) + 場合は」."
+  },
+  {
+    "bunpoId": "b-45-03",
+    "sentenceBefore": "きょうは 日曜日",
+    "sentenceAfter": "、会社へ 行かなければなりません。",
+    "furiganaBefore": "きょうは にちようび",
+    "furiganaAfter": "、かいしゃへ いかなければなりません。",
+    "correct": {
+      "text": "なのに"
+    },
+    "distractors": [
+      {
+        "text": "のに"
+      },
+      {
+        "text": "なので"
+      },
+      {
+        "text": "だのに"
+      }
+    ],
+    "meaning": "Padahal hari ini hari Minggu, saya harus pergi ke kantor.",
+    "hint": "Sambungan kata benda saat mengungkapkan fakta berlawanan (padahal).",
+    "explanation": "Kata benda dan kata sifat-な wajib menambahkan 「な」 sebelum 「のに」 (「日曜日なのに」)."
+  },
+  {
+    "bunpoId": "b-45-04",
+    "sentenceBefore": "高い カメラを ",
+    "sentenceAfter": "、あまり 使い方が わかりません。",
+    "furiganaBefore": "たかい カメラを ",
+    "furiganaAfter": "、あまり つかいかたが わかりません。",
+    "correct": {
+      "text": "買ったのに",
+      "furigana": "かったのに"
+    },
+    "distractors": [
+      {
+        "text": "買ったから",
+        "furigana": "かったから"
+      },
+      {
+        "text": "買ったら",
+        "furigana": "かったら"
+      },
+      {
+        "text": "買えば",
+        "furigana": "かえば"
+      }
+    ],
+    "meaning": "Padahal sudah membeli kamera mahal, saya tidak begitu tahu cara memakainya.",
+    "hint": "Menyatakan fakta berlawanan yang mengecewakan (\"padahal\").",
+    "explanation": "「[Bentuk Biasa] のに、〜」 menyatakan hasil yang bertolak belakang dari harapan dan menimbulkan rasa kecewa."
+  },
+  {
+    "bunpoId": "b-45-05",
+    "sentenceBefore": "まだ 熱が ",
+    "sentenceAfter": "、あしたは 出かけなければなりません。",
+    "furiganaBefore": "まだ ねつが ",
+    "furiganaAfter": "、あしたは でかけなければなりません。",
+    "correct": {
+      "text": "ありますが"
+    },
+    "distractors": [
+      {
+        "text": "あるのに"
+      },
+      {
+        "text": "あって"
+      },
+      {
+        "text": "あるので"
+      }
+    ],
+    "meaning": "Meskipun masih demam, besok saya harus pergi keluar.",
+    "hint": "Kalimat belakang berupa keharusan/keputusan pembicara (bukan fakta objektif).",
+    "explanation": "Saat klausa belakang berisi keharusan atau keinginan/perintah, gunakan 「が」 bukan 「のに」."
+  },
+  {
+    "bunpoId": "b-46-01",
+    "sentenceBefore": "昼ごはんは もう 食べましたか。― いいえ、これから ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ひるごはんは もう たべましたか。― いいえ、これから ",
+    "correct": {
+      "text": "食べるところです",
+      "furigana": "たべるところです"
+    },
+    "distractors": [
+      {
+        "text": "食べているところです",
+        "furigana": "たべているところです"
+      },
+      {
+        "text": "食べたところです",
+        "furigana": "たべたところです"
+      },
+      {
+        "text": "食べたばかりです",
+        "furigana": "たべたばかりです"
+      }
+    ],
+    "meaning": "Apakah sudah makan siang? — Belum, baru mau makan sekarang.",
+    "hint": "Menyatakan tepat hendak memulai aksi (\"baru mau\").",
+    "explanation": "「V(kamus) + ところです」 berarti tepat hendak/baru akan memulai tindakan V."
+  },
+  {
+    "bunpoId": "b-46-02",
+    "sentenceBefore": "故障の 原因は わかりましたか。― いいえ、いま ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "こしょうの げんいんは わかりましたか。― いいえ、いま ",
+    "correct": {
+      "text": "調べているところです",
+      "furigana": "しらべているところです"
+    },
+    "distractors": [
+      {
+        "text": "調べるところです",
+        "furigana": "しらべるところです"
+      },
+      {
+        "text": "調べたところです",
+        "furigana": "しらべたところです"
+      },
+      {
+        "text": "調べたばかりです",
+        "furigana": "しらべたばかりです"
+      }
+    ],
+    "meaning": "Apakah penyebab kerusakannya sudah diketahui? — Belum, sekarang sedang diperiksa.",
+    "hint": "Tepat sedang berada di tengah proses melakukan V.",
+    "explanation": "「V(て) + いる ところです」 menunjukkan aksi sedang tepat berlangsung saat ini."
+  },
+  {
+    "bunpoId": "b-46-03",
+    "sentenceBefore": "たった 今、大阪から ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "たった いま、おおさかから ",
+    "correct": {
+      "text": "帰ってきたところです",
+      "furigana": "かえってきたところです"
+    },
+    "distractors": [
+      {
+        "text": "帰ってくるところです",
+        "furigana": "かえってくるところです"
+      },
+      {
+        "text": "帰ってきているところです",
+        "furigana": "かえってきているところです"
+      },
+      {
+        "text": "帰ってくるつもりです",
+        "furigana": "かえってくるつもりです"
+      }
+    ],
+    "meaning": "Baru saja detik ini saya pulang tiba dari Osaka.",
+    "hint": "Tepat baru saja selesai dengan keterangan 「たった今」.",
+    "explanation": "「V(bentuk-た) + ところです」 (sering bersama 「たった今」) berarti baru saja selesai beberapa saat lalu."
+  },
+  {
+    "bunpoId": "b-46-04",
+    "sentenceBefore": "先月 この 会社に ",
+    "sentenceAfter": " から、まだ 仕事に 慣れていません。",
+    "furiganaBefore": "せんげつ この かいしゃに ",
+    "furiganaAfter": " から、まだ しごとに なれていません。",
+    "correct": {
+      "text": "入ったばかりです",
+      "furigana": "はいったばかりです"
+    },
+    "distractors": [
+      {
+        "text": "入ったところです",
+        "furigana": "はいったところです"
+      },
+      {
+        "text": "入るところです",
+        "furigana": "はいるところです"
+      },
+      {
+        "text": "入っているところです",
+        "furigana": "はいっているところです"
+      }
+    ],
+    "meaning": "Karena baru bulan lalu masuk perusahaan ini, saya belum terbiasa dengan pekerjaan.",
+    "hint": "Merasa masih baru terjadi walau sudah lewat sebulan.",
+    "explanation": "「V(bentuk-た) + ばかりです」 dipakai untuk kejadian yang dirasa masih baru (boleh berhari-hari/berbulan lalu)."
+  },
+  {
+    "bunpoId": "b-46-05",
+    "sentenceBefore": "毎日 練習していますから、テストは 難しい ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "まいにち れんしゅうしていますから、テストは むずかしい ",
+    "correct": {
+      "text": "はずが ありません"
+    },
+    "distractors": [
+      {
+        "text": "はずが あります"
+      },
+      {
+        "text": "つもりです"
+      },
+      {
+        "text": "ようです"
+      }
+    ],
+    "meaning": "Karena berlatih tiap hari, tesnya tidak mungkin sulit.",
+    "hint": "Menyangkal kemungkinan berdasarkan alasan kuat (\"tidak mungkin\").",
+    "explanation": "「[Bentuk Biasa] はずが ありません」 berarti \"tidak mungkin / mustahil ...\" berdasarkan bukti logis."
+  },
+  {
+    "bunpoId": "b-47-01",
+    "sentenceBefore": "山田さんは 来月 ",
+    "sentenceAfter": "。友達から 聞きました。",
+    "furiganaBefore": "やまださんは らいげつ ",
+    "furiganaAfter": "。ともだちから ききました。",
+    "correct": {
+      "text": "結婚するそうです",
+      "furigana": "けっこんするそうです"
+    },
+    "distractors": [
+      {
+        "text": "結婚しそうです",
+        "furigana": "けっこんしそうです"
+      },
+      {
+        "text": "結婚するようでした",
+        "furigana": "けっこんするようでした"
+      },
+      {
+        "text": "結婚しているべきです",
+        "furigana": "けっこんしているべきです"
+      }
+    ],
+    "meaning": "Kabarnya Saudara Yamada menikah bulan depan. Saya dengar dari teman.",
+    "hint": "Menyampaikan kabar yang didengar dari orang lain (伝聞).",
+    "explanation": "「[Bentuk Biasa] そうです」 (kata kerja tetap lengkap, tidak buang ます) berarti \"katanya / kabarnya ...\"."
+  },
+  {
+    "bunpoId": "b-47-02",
+    "sentenceBefore": "天気予報",
+    "sentenceAfter": "、あしたは 晴れるそうです。",
+    "furiganaBefore": "てんきよほう",
+    "furiganaAfter": "、あしたは はれるそうです。",
+    "correct": {
+      "text": "によると"
+    },
+    "distractors": [
+      {
+        "text": "について"
+      },
+      {
+        "text": "によって"
+      },
+      {
+        "text": "にとって"
+      }
+    ],
+    "meaning": "Menurut prakiraan cuaca, kabarnya besok cerah.",
+    "hint": "Menyebutkan sumber informasi kabar berita.",
+    "explanation": "「[Sumber] によると、〜 そうです」 menyatakan sumber informasi (\"menurut ..., kabarnya ...\")."
+  },
+  {
+    "bunpoId": "b-47-03",
+    "sentenceBefore": "駅前に パトカーが 止まっています。どうも ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "えきまえに パトカーが とまっています。どうも ",
+    "correct": {
+      "text": "事故のようです",
+      "furigana": "じこのようです"
+    },
+    "distractors": [
+      {
+        "text": "事故そうです",
+        "furigana": "じこそうです"
+      },
+      {
+        "text": "事故なようです",
+        "furigana": "じこなようです"
+      },
+      {
+        "text": "事故らしいはず",
+        "furigana": "じこらしいはず"
+      }
+    ],
+    "meaning": "Di depan stasiun ada mobil polisi berhenti. Sepertinya ada kecelakaan.",
+    "hint": "Dugaan subjektif dari tanda-tanda yang dilihat (kata benda + penghubung).",
+    "explanation": "Sebelum 「ようです」, kata benda wajib disambung dengan 「の」 (「事故のようです」)."
+  },
+  {
+    "bunpoId": "b-47-04",
+    "sentenceBefore": "外で かさを さしている 人が 多いから、雨が ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "そとで かさを さしている ひとが おおいから、あめが ",
+    "correct": {
+      "text": "降っているようです",
+      "furigana": "ふっているようです"
+    },
+    "distractors": [
+      {
+        "text": "降りそうです",
+        "furigana": "ふりそうです"
+      },
+      {
+        "text": "降るかもしれませんでした",
+        "furigana": "ふるかもしれませんでした"
+      },
+      {
+        "text": "降ったつもりです",
+        "furigana": "ふったつもりです"
+      }
+    ],
+    "meaning": "Karena banyak orang memakai payung di luar, sepertinya sedang hujan.",
+    "hint": "Dugaan dari bukti tidak langsung (orang memakai payung).",
+    "explanation": "「〜ようです」 dipakai untuk dugaan pembicara yang disimpulkan dari petunjuk atau bukti indra."
+  },
+  {
+    "bunpoId": "b-47-05",
+    "sentenceBefore": "台所から とても いい におい",
+    "sentenceAfter": " しますね。",
+    "furiganaBefore": "だいどころから とても いい におい",
+    "correct": {
+      "text": "が"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "に"
+      }
+    ],
+    "meaning": "Dari dapur tercium aroma yang sangat sedap ya.",
+    "hint": "Partikel setelah sensasi bau/suara/rasa dengan 「します」.",
+    "explanation": "Pola 「[Suara / Bau / Rasa] が します」 menandai sensasi yang tertangkap panca indra dengan 「が」."
+  },
+  {
+    "bunpoId": "b-48-01",
+    "sentenceBefore": "母は 子どもに たくさん 野菜を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ははは こどもに たくさん やさいを ",
+    "correct": {
+      "text": "食べさせます",
+      "furigana": "たべさせます"
+    },
+    "distractors": [
+      {
+        "text": "食べられます",
+        "furigana": "たべられます"
+      },
+      {
+        "text": "食べます",
+        "furigana": "たべます"
+      },
+      {
+        "text": "食べせます",
+        "furigana": "たべせます"
+      }
+    ],
+    "meaning": "Ibu menyuruh anak makan banyak sayur.",
+    "hint": "Bentuk kausatif (使役形) dari Golongan II 「食べます」.",
+    "explanation": "Kata kerja Golongan II membentuk kausatif dengan mengganti 「ます」 menjadi 「させます」 (食べます → 食べさせます)."
+  },
+  {
+    "bunpoId": "b-48-02",
+    "sentenceBefore": "部長は 山田さん",
+    "sentenceAfter": " 東京へ 出張させました。",
+    "furiganaBefore": "ぶちょうは やまださん",
+    "furiganaAfter": " とうきょうへ しゅっちょうさせました。",
+    "correct": {
+      "text": "を"
+    },
+    "distractors": [
+      {
+        "text": "に"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Kepala bagian menugaskan Saudara Yamada dinas ke Tokyo.",
+    "hint": "Pelaku pada kausatif kata kerja intransitif (出張します).",
+    "explanation": "Pada kalimat kausatif dengan kata kerja intransitif (tanpa objek lain), pelaku ditandai dengan partikel 「を」."
+  },
+  {
+    "bunpoId": "b-48-03",
+    "sentenceBefore": "先生は 生徒",
+    "sentenceAfter": " 自由に 意見を 言わせました。",
+    "furiganaBefore": "せんせいは せいと",
+    "furiganaAfter": " じゆうに いけんを いわせました。",
+    "correct": {
+      "text": "に"
+    },
+    "distractors": [
+      {
+        "text": "を"
+      },
+      {
+        "text": "で"
+      },
+      {
+        "text": "へ"
+      }
+    ],
+    "meaning": "Guru mempersilakan murid mengemukakan pendapat dengan bebas.",
+    "hint": "Pelaku pada kausatif kata kerja transitif (sudah ada 「意見を」).",
+    "explanation": "Jika kata kerja kausatif memiliki objek 「〜を」, pelaku ditandai dengan partikel 「に」."
+  },
+  {
+    "bunpoId": "b-48-04",
+    "sentenceBefore": "うちでは 子どもに 好きな 習い事を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "うちでは こどもに すきな ならいごとを ",
+    "correct": {
+      "text": "させています"
+    },
+    "distractors": [
+      {
+        "text": "させられています"
+      },
+      {
+        "text": "していただきます"
+      },
+      {
+        "text": "なさっています"
+      }
+    ],
+    "meaning": "Di rumah kami mengizinkan anak mengikuti les yang dia sukai.",
+    "hint": "Kausatif bernuansa mengizinkan kehendak anak.",
+    "explanation": "Bentuk kausatif 「〜させています」 pada anak/bawahan juga berarti membiarkan atau mengizinkan."
+  },
+  {
+    "bunpoId": "b-48-05",
+    "sentenceBefore": "熱が あるので、きょうは 早退",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ねつが あるので、きょうは そうたい",
+    "correct": {
+      "text": "させていただけませんか"
+    },
+    "distractors": [
+      {
+        "text": "させませんか"
+      },
+      {
+        "text": "させなさい"
+      },
+      {
+        "text": "させていただきませんか"
+      }
+    ],
+    "meaning": "Karena demam, bolehkah saya meminta izin pulang lebih awal hari ini?",
+    "hint": "Meminta izin dengan sangat sopan memakai kausatif.",
+    "explanation": "「V(kausatif-て) + いただけませんか」 berarti \"Bolehkah saya meminta izin untuk melakukan V?\"."
+  },
+  {
+    "bunpoId": "b-49-01",
+    "sentenceBefore": "社長は 何時に 会社に ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "しゃちょうは なんじに かいしゃに ",
+    "correct": {
+      "text": "来られますか",
+      "furigana": "こられますか"
+    },
+    "distractors": [
+      {
+        "text": "お越ししますか",
+        "furigana": "おこししますか"
+      },
+      {
+        "text": "まいりますか"
+      },
+      {
+        "text": "うかがいますか"
+      }
+    ],
+    "meaning": "Bapak Presiden Direktur datang ke perusahaan jam berapa?",
+    "hint": "Bahasa hormat (尊敬語) untuk tindakan atasan/presiden direktur.",
+    "explanation": "Untuk menghormati tindakan atasan/tamu, bisa memakai bentuk pasif hormat 「来られます」 (datang)."
+  },
+  {
+    "bunpoId": "b-49-02",
+    "sentenceBefore": "部長は もう ",
+    "sentenceAfter": " か。",
+    "furiganaBefore": "ぶちょうは もう ",
+    "correct": {
+      "text": "お帰りに なりました",
+      "furigana": "おかえりに なりました"
+    },
+    "distractors": [
+      {
+        "text": "お帰り しました",
+        "furigana": "おかえり しました"
+      },
+      {
+        "text": "お帰り いたしました",
+        "furigana": "おかえり いたしました"
+      },
+      {
+        "text": "帰って まいりました",
+        "furigana": "かえって まいりました"
+      }
+    ],
+    "meaning": "Apakah Kepala Bagian sudah pulang?",
+    "hint": "Bentuk hormat 「お V(ます) に なります」 untuk subjek atasan.",
+    "explanation": "「お + V(akar ます) + に なります」 meninggikan tindakan orang yang dihormati."
+  },
+  {
+    "bunpoId": "b-49-03",
+    "sentenceBefore": "先生、どうぞ たくさん ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "せんせい、どうぞ たくさん ",
+    "correct": {
+      "text": "召し上がってください",
+      "furigana": "めしあがってください"
+    },
+    "distractors": [
+      {
+        "text": "いただいてください"
+      },
+      {
+        "text": "お召し上がりくださいました",
+        "furigana": "おめしあがりくださいました"
+      },
+      {
+        "text": "食べておられます",
+        "furigana": "たべておられます"
+      }
+    ],
+    "meaning": "Pak/Bu Guru, silakan makan yang banyak.",
+    "hint": "Kata kerja hormat khusus (尊敬語) untuk makan/minum.",
+    "explanation": "Bentuk hormat khusus untuk 食べます/飲みます adalah 「召し上がります」 (persilakan: 「召し上がってください」)."
+  },
+  {
+    "bunpoId": "b-49-04",
+    "sentenceBefore": "あの方が 有名な 作家の 山本先生で ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "あのかたが ゆうめいな さっかの やまもとせんせいで ",
+    "correct": {
+      "text": "いらっしゃいます"
+    },
+    "distractors": [
+      {
+        "text": "ございます"
+      },
+      {
+        "text": "おります"
+      },
+      {
+        "text": "まいります"
+      }
+    ],
+    "meaning": "Beliau itulah penulis terkenal, Bapak Yamamoto.",
+    "hint": "Pengganti sangat hormat (尊敬語) untuk 「です」.",
+    "explanation": "Untuk memperkenalkan atau menyebut sosok yang dihormati, 「です」 diganti menjadi 「で いらっしゃいます」."
+  },
+  {
+    "bunpoId": "b-49-05",
+    "sentenceBefore": "恐れ入りますが、",
+    "sentenceAfter": "を お書きください。",
+    "furiganaBefore": "おそれいりますが、",
+    "furiganaAfter": "を おかきください。",
+    "correct": {
+      "text": "お名前と ご住所",
+      "furigana": "おなまえと ごじゅうしょ"
+    },
+    "distractors": [
+      {
+        "text": "ご名前と お住所",
+        "furigana": "ごなまえと おじゅうしょ"
+      },
+      {
+        "text": "名前と ご住所",
+        "furigana": "なまえと ごじゅうしょ"
+      },
+      {
+        "text": "お名前と 住所",
+        "furigana": "おなまえと じゅうしょ"
+      }
+    ],
+    "meaning": "Mohon maaf merepotkan, silakan tuliskan nama dan alamat Anda.",
+    "hint": "Awalan hormat 「お」 (kata asli Jepang) vs 「ご」 (kata serapan Tiongkok/kango).",
+    "explanation": "Kata asli Jepang memakai awalan 「お〜」 (お名前), sedangkan kango umumnya memakai 「ご〜」 (ご住所)."
+  },
+  {
+    "bunpoId": "b-50-01",
+    "sentenceBefore": "重いですね。私が 駅まで ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "おもいですね。わたしが えきまで ",
+    "correct": {
+      "text": "お持ちします",
+      "furigana": "おもちします"
+    },
+    "distractors": [
+      {
+        "text": "お持ちに なります",
+        "furigana": "おもちに なります"
+      },
+      {
+        "text": "お持ちください",
+        "furigana": "おもちください"
+      },
+      {
+        "text": "持たれます",
+        "furigana": "もたれます"
+      }
+    ],
+    "meaning": "Berat ya. Biar saya bawakan sampai ke stasiun.",
+    "hint": "Merendahkan tindakan saya sendiri (謙譲語) demi menghormati lawan bicara.",
+    "explanation": "「お + V(akar ます) + します」 adalah bahasa merendah (謙譲語) untuk tindakan pembicara kepada orang yang dihormati."
+  },
+  {
+    "bunpoId": "b-50-02",
+    "sentenceBefore": "先生の 新しい 本を もう ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "せんせいの あたらしい ほんを もう ",
+    "correct": {
+      "text": "拝見しました",
+      "furigana": "はいけんしました"
+    },
+    "distractors": [
+      {
+        "text": "ご覧になりました",
+        "furigana": "ごらんになりました"
+      },
+      {
+        "text": "お読みになりました",
+        "furigana": "およみになりました"
+      },
+      {
+        "text": "見られました",
+        "furigana": "みられました"
+      }
+    ],
+    "meaning": "Saya sudah membaca buku baru Bapak/Ibu Guru.",
+    "hint": "Kata kerja merendah khusus untuk 「見ます / 読みます」 (subjek = saya).",
+    "explanation": "Untuk merendahkan tindakan melihat/membaca milik diri sendiri, gunakan 「拝見します」 (bukan 「ご覧になります」 yang untuk atasan)."
+  },
+  {
+    "bunpoId": "b-50-03",
+    "sentenceBefore": "ただ今、詳しい 資料を ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "ただいま、くわしい しりょうを ",
+    "correct": {
+      "text": "お持ちいたします",
+      "furigana": "おもちいたします"
+    },
+    "distractors": [
+      {
+        "text": "お持ちに なります",
+        "furigana": "おもちに なります"
+      },
+      {
+        "text": "お持ちください",
+        "furigana": "おもちください"
+      },
+      {
+        "text": "持っていらっしゃいます",
+        "furigana": "もっていらっしゃいます"
+      }
+    ],
+    "meaning": "Sebentar, saya akan membawakan materi rincinya sekarang.",
+    "hint": "Bentuk super sopan merendah untuk tindakan pembicara melayani lawan bicara.",
+    "explanation": "「お + V(ます) + いたします」 lebih halus dan hormat lagi daripada 「お〜します」 untuk tindakan pembicara."
+  },
+  {
+    "bunpoId": "b-50-04",
+    "sentenceBefore": "お手洗いは あちらに ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "おてあらいは あちらに ",
+    "correct": {
+      "text": "ございます"
+    },
+    "distractors": [
+      {
+        "text": "いらっしゃいます"
+      },
+      {
+        "text": "まいります"
+      },
+      {
+        "text": "おります"
+      }
+    ],
+    "meaning": "Toilet berada di sebelah sana.",
+    "hint": "Bahasa halus sopan (丁寧語) pengganti 「あります」 untuk benda/tempat.",
+    "explanation": "「ございます」 adalah bentuk halus (丁寧語) dari 「あります」, dipakai untuk tempat, benda, atau fasilitas."
+  },
+  {
+    "bunpoId": "b-50-05",
+    "sentenceBefore": "社長は もう いらっしゃいますか。― いいえ、まだ 来て ",
+    "sentenceAfter": "。",
+    "furiganaBefore": "しゃちょうは もう いらっしゃいますか。― いいえ、まだ きて ",
+    "correct": {
+      "text": "おりません"
+    },
+    "distractors": [
+      {
+        "text": "いらっしゃいません"
+      },
+      {
+        "text": "ございません"
+      },
+      {
+        "text": "くださいません"
+      }
+    ],
+    "meaning": "Apakah Bapak Presiden Direktur sudah hadir? — Belum, beliau belum datang.",
+    "hint": "Merendahkan pihak internal/tim sendiri (謙譲語) di depan tamu.",
+    "explanation": "Saat berbicara kepada tamu tentang atasan dari pihak sendiri, rendahkan pihak sendiri dengan 「おりません」 (bentuk merendah dari いません)."
+  }
+]

@@ -475,7 +475,7 @@ export function StatsView({
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 max-w-[440px]">
             {/* Month labels row */}
             <div className="flex items-end gap-1.5">
               <span className="w-6 shrink-0" aria-hidden="true" />
@@ -512,7 +512,7 @@ export function StatsView({
                           <div
                             key={cell.date}
                             aria-hidden="true"
-                            className="aspect-square w-full max-h-7 rounded-[4px] sm:rounded-md bg-transparent"
+                            className="aspect-square w-full rounded-[4px] sm:rounded-md bg-transparent"
                           />
                         );
                       }
@@ -529,7 +529,7 @@ export function StatsView({
                           onClick={() => setSelectedDate(cell.date)}
                           onMouseEnter={() => setSelectedDate(cell.date)}
                           onFocus={() => setSelectedDate(cell.date)}
-                          className={`aspect-square w-full max-h-7 rounded-[4px] sm:rounded-md transition-all focus:outline-none ${
+                          className={`aspect-square w-full rounded-[4px] sm:rounded-md transition-all focus:outline-none ${
                             HEATMAP_CELL_CLASSES[cell.level]
                           } ${
                             isSelected

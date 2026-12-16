@@ -152,6 +152,39 @@ export function readJapaneseNumber(n: number): string {
   return out;
 }
 
+const ID_ONES = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
+
+function formatIndonesianUnder1000(n: number): string {
+  const parts: string[] = [];
+  const hundreds = Math.floor(n / 100);
+  const rem = n % 100;
+  if (hundreds === 1) parts.push('seratus');
+  else if (hundreds > 1) parts.push(`${ID_ONES[hundreds]} ratus`);
+  if (rem >= 10 && rem <= 19) {
+    if (rem === 10) parts.push('sepuluh');
+    else if (rem === 11) parts.push('sebelas');
+    else parts.push(`${ID_ONES[rem - 10]} belas`);
+  } else {
+    const tens = Math.floor(rem / 10);
+    const ones = rem % 10;
+    if (tens > 0) parts.push(`${ID_ONES[tens]} puluh`);
+    if (ones > 0) parts.push(ID_ONES[ones]);
+  }
+  return parts.join(' ').trim();
+}
+
+function formatIndonesianNumber(n: number): string {
+  if (n === 0) return 'Nol';
+  const parts: string[] = [];
+  const thousands = Math.floor(n / 1000);
+  const rem = n % 1000;
+  if (thousands === 1) parts.push('seribu');
+  else if (thousands > 1) parts.push(`${formatIndonesianUnder1000(thousands)} ribu`);
+  if (rem > 0) parts.push(formatIndonesianUnder1000(rem));
+  const text = parts.join(' ').trim();
+  return text ? text[0].toUpperCase() + text.slice(1) : n.toLocaleString('id-ID');
+}
+
 function buildBigNumberEntries(): NumberEntry[] {
   const featured: { val: number; note: string; traps: string[] }[] = [
     { val: 300, note: '300 dibaca さんびゃく (rendaku)', traps: ['さんひゃく', 'さんぴゃく'] },
@@ -180,10 +213,10 @@ function buildBigNumberEntries(): NumberEntry[] {
       category: 'big_numbers',
       subGroup: f.val >= 10000 ? 'man' : f.val >= 1000 ? 'sen' : 'hyaku',
       displayMain: f.val.toLocaleString('id-ID'),
-      displaySub: 'Angka Besar',
+      displaySub: formatIndonesianNumber(f.val),
       kana,
       hint: `Perhatikan perubahan bunyi pada ratusan/ribuan (${f.val}).`,
-      explanation: `${f.val.toLocaleString('id-ID')} dibaca ${kana}. ${f.note}.`,
+      explanation: `${f.note}.`,
       trapKana: f.traps,
       weight: 2,
     });
@@ -196,7 +229,7 @@ function buildBigNumberEntries(): NumberEntry[] {
       category: 'big_numbers',
       subGroup: val >= 10000 ? 'man' : val >= 1000 ? 'sen' : 'hyaku',
       displayMain: val.toLocaleString('id-ID'),
-      displaySub: 'Angka Besar',
+      displaySub: formatIndonesianNumber(val),
       kana,
       hint: 'Baca dari satuan terbesar: まん → せん → ひゃく → じゅう.',
       explanation: `${val.toLocaleString('id-ID')} dibaca ${kana}.`,
@@ -236,7 +269,7 @@ function buildDateEntries(): NumberEntry[] {
         displaySub: `Tanggal ${day}`,
         kana: special.kana,
         hint: 'Tanggal ini termasuk bacaan khusus (bukan angka + にち).',
-        explanation: `${day}日 dibaca ${special.kana}. ${special.note}.`,
+        explanation: `${day}日: ${special.note}.`,
         trapKana: special.traps,
         weight: 2,
       });
@@ -339,7 +372,7 @@ function buildTimeEntries(): NumberEntry[] {
       displaySub: `Pukul ${String(h).padStart(2, '0')}:00`,
       kana: info.kana,
       hint: 'Akhiran jam adalah 〜じ. Waspadai pukul 4, 7, dan 9.',
-      explanation: `${h}時 dibaca ${info.kana}.${info.note ? ` ${info.note}.` : ''}`,
+      explanation: info.note ? `${h}時: ${info.note}.` : `${h}時 dibaca ${info.kana}.`,
       trapKana: info.traps,
       weight: isSpecialHour ? 2 : 1,
     });
@@ -356,7 +389,10 @@ function buildTimeEntries(): NumberEntry[] {
       displaySub: `${m} Menit`,
       kana: minInfo.kana,
       hint: 'Angka 1, 3, 4, 6, 8, 10 memakai ぷん (dengan っ pada 1, 6, 8, 10).',
-      explanation: `${m}分 dibaca ${minInfo.kana}.${minInfo.note ? ` ${minInfo.note}.` : ''}`,
+      explanation:
+        minInfo.note && !minInfo.note.startsWith('Kelipatan')
+          ? `${m}分: ${minInfo.note}.`
+          : `${m}分 dibaca ${minInfo.kana}.${minInfo.note ? ` (${minInfo.note}).` : ''}`,
       trapKana: minInfo.traps,
       weight: m <= 10 ? 2 : 1,
     });
@@ -459,16 +495,30 @@ function buildCalendarAgeEntries(): NumberEntry[] {
     { m: 11, kana: 'じゅういちがつ', traps: ['じゅういっがつ', 'じゅうしがつ'] },
     { m: 12, kana: 'じゅうにがつ', traps: ['じゅうふたがつ', 'にじゅうがつ'] },
   ];
+  const MONTH_NAMES = [
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
+  ];
   for (const mo of months) {
     entries.push({
       id: `num-month-${mo.m}`,
       category: 'calendar_age',
       subGroup: 'month',
       displayMain: `${mo.m}月`,
-      displaySub: `Bulan ${mo.m}`,
+      displaySub: `${MONTH_NAMES[mo.m - 1]} (Bulan ${mo.m})`,
       kana: mo.kana,
       hint: 'Bulan memakai akhiran 〜がつ. Waspadai bulan 4, 7, dan 9.',
-      explanation: `${mo.m}月 dibaca ${mo.kana}.${mo.note ? ` ${mo.note}.` : ''}`,
+      explanation: mo.note ? `${mo.m}月: ${mo.note}.` : `${mo.m}月 dibaca ${mo.kana}.`,
       trapKana: mo.traps,
       weight: mo.note ? 2 : 1,
     });
@@ -496,7 +546,7 @@ function buildCalendarAgeEntries(): NumberEntry[] {
       displaySub: `Usia ${a.age} tahun`,
       kana: a.kana,
       hint: 'Usia memakai akhiran 〜さい (1, 8, 10 pakai っ; 20 tahun = はたち).',
-      explanation: `${a.age}歳 dibaca ${a.kana}.${a.note ? ` ${a.note}.` : ''}`,
+      explanation: a.note ? `${a.age}歳: ${a.note}.` : `${a.age}歳 dibaca ${a.kana}.`,
       trapKana: a.traps,
       weight: a.note ? 2 : 1,
     });
@@ -556,7 +606,7 @@ function buildCounterEntries(): NumberEntry[] {
       displaySub: `${n} orang`,
       kana,
       hint: 'Waspadai 1 orang (ひとり), 2 orang (ふたり), dan 4 orang (よにん).',
-      explanation: `${n}人 dibaca ${kana}.${note ? ` ${note}.` : ''}`,
+      explanation: note ? `${n}人: ${note}.` : `${n}人 dibaca ${kana}.`,
       trapKana: traps,
       weight: note ? 2 : 1,
     });
@@ -600,7 +650,7 @@ function buildCounterEntries(): NumberEntry[] {
       displaySub: `${n} batang (benda panjang)`,
       kana,
       hint: 'Satuan 〜本 berubah bunyi pada 1, 6, 8, 10 (っぽん) dan 3 (ぼん).',
-      explanation: `${n}本 dibaca ${kana}.${note ? ` ${note}.` : ''}`,
+      explanation: note ? `${n}本: ${note}.` : `${n}本 dibaca ${kana}.`,
       trapKana: traps,
       weight: note ? 2 : 1,
     });
@@ -628,7 +678,7 @@ function buildCounterEntries(): NumberEntry[] {
       displaySub: `${n} buah (benda kecil/bulat)`,
       kana,
       hint: 'Satuan 〜個 memakai っこ pada angka 1, 6, 8, dan 10.',
-      explanation: `${n}個 dibaca ${kana}.${note ? ` ${note}.` : ''}`,
+      explanation: note ? `${n}個: ${note}.` : `${n}個 dibaca ${kana}.`,
       trapKana: traps,
       weight: note ? 2 : 1,
     });
@@ -672,7 +722,7 @@ function buildCounterEntries(): NumberEntry[] {
       displaySub: `${n} jilid (buku/majalah)`,
       kana,
       hint: 'Satuan 〜冊 memakai っさつ pada angka 1, 8, dan 10.',
-      explanation: `${n}冊 dibaca ${kana}.${note ? ` ${note}.` : ''}`,
+      explanation: note ? `${n}冊: ${note}.` : `${n}冊 dibaca ${kana}.`,
       trapKana: traps,
       weight: note ? 2 : 1,
     });

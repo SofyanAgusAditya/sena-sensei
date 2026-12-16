@@ -677,6 +677,23 @@ export function generateConjugationDistractors(
       pushCand(`${jpPrefix}${aChar}ば`, `${fuPrefix}${aChar}ば`);
     }
   } else if (verb.group === 2) {
+    if (form === 'te' || form === 'ta') {
+      const sfxList =
+        form === 'te' ? ['って', 'んで', 'いて'] : ['った', 'んだ', 'いた'];
+      for (const sfx of sfxList) {
+        pushCand(`${jpStem}${sfx}`, `${fuStem}${sfx}`);
+      }
+    }
+    if (form === 'nai') {
+      pushCand(`${jpStem}らない`, `${fuStem}らない`);
+      pushCand(`${jpStem}わない`, `${fuStem}わない`);
+      pushCand(`${jpStem}かない`, `${fuStem}かない`);
+    }
+    if (form === 'jisho') {
+      pushCand(`${jpStem}う`, `${fuStem}う`);
+      pushCand(`${jpStem}く`, `${fuStem}く`);
+      pushCand(`${jpStem}す`, `${fuStem}す`);
+    }
     if (form === 'potential' || form === 'passive') {
       pushCand(`${jpStem}れる`, `${fuStem}れる`);
       pushCand(`${jpStem}る`, `${fuStem}る`);
@@ -772,6 +789,29 @@ export function generateConjugationDistractors(
   }
 
   return distractors;
+}
+
+/**
+ * Return the polite -ます variant for forms that are commonly taught in both
+ * plain (〜る) and polite (〜ます) forms (potential, passive, causative).
+ */
+export function getPoliteConjugationVariant(
+  result: ConjugationResult,
+): { japanese: string; furigana: string } | null {
+  if (
+    result.form !== 'potential' &&
+    result.form !== 'passive' &&
+    result.form !== 'causative'
+  ) {
+    return null;
+  }
+  if (!result.japanese.endsWith('る') || !result.furigana.endsWith('る')) {
+    return null;
+  }
+  return {
+    japanese: `${result.japanese.slice(0, -1)}ます`,
+    furigana: `${result.furigana.slice(0, -1)}ます`,
+  };
 }
 
 export function buildConjugationQuestion(

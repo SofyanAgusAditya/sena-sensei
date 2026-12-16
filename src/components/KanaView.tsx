@@ -978,6 +978,8 @@ export function KanaView({
       <div className="relative">
         <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
+          id="kana-search"
+          name="kanaSearch"
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -1208,7 +1210,7 @@ export function KanaView({
                 <p className="text-xs sm:text-sm font-extrabold">
                   Latihan Kana
                 </p>
-                <p className="text-[11px] text-teal-50 truncate">
+                <p className="text-[11px] text-teal-50 line-clamp-2 leading-snug">
                   {mostMissedKana.length > 0
                     ? `Kuis Kana, Romaji & Audio • ${mostMissedKana.length} sering salah`
                     : 'Uji hafalan Hiragana & Katakana (Lihat, Romaji, Audio)'}

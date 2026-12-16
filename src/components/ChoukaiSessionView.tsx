@@ -106,7 +106,7 @@ export function ChoukaiSessionView({
       <div className="space-y-4">
         {/* Choukai Audio Speed & Blind Listening Controls */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-3 flex items-center justify-between gap-2.5 shadow-2xs">
+          <div className="bg-white dark:bg-slate-800/90 border border-[#E2E8F0] dark:border-slate-700/80 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-8 h-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#00897B] dark:text-[#00BFA6] flex items-center justify-center shrink-0">
                 <Volume2 className="w-4 h-4" />
@@ -115,7 +115,7 @@ export function ChoukaiSessionView({
                 <p className="text-xs font-bold text-slate-900 dark:text-slate-100">
                   Kecepatan Suara
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Tempo audio ja-JP
                 </p>
               </div>
@@ -168,6 +168,7 @@ export function ChoukaiSessionView({
             <button
               type="button"
               role="switch"
+              aria-label="Aktifkan Mode Blind Listening"
               aria-checked={blindMode}
               onClick={handleToggleBlindMode}
               className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${

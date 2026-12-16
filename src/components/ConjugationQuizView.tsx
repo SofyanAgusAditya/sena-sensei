@@ -27,6 +27,7 @@ import {
   generateConjugationQuestions,
   getFilteredVerbs,
   getMostMissedConjugationRules,
+  getPoliteConjugationVariant,
   getUnlockedConjugationForms,
   isNaturalConjugationPair,
   loadConjugationStats,
@@ -238,10 +239,16 @@ export function ConjugationQuizView({
             flushFinalN: true,
           }).trim() || typedInput.trim();
         setTypedInput(displayAnswer);
+        const politeVariant = getPoliteConjugationVariant(
+          currentQuestion.answer,
+        );
         isCorrect = isTypingAnswerCorrect(
           typedInput,
           currentQuestion.answer.japanese,
           currentQuestion.answer.furigana,
+          politeVariant
+            ? [politeVariant.japanese, politeVariant.furigana]
+            : undefined,
         );
         chosenLabel = displayAnswer;
       }
@@ -637,7 +644,7 @@ export function ConjugationQuizView({
                     : 'text-slate-400'
                 }`}
               />
-              <span>{combo} Combo Streak!</span>
+              <span>{combo} Beruntun!</span>
             </div>
             <div className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
               <div
@@ -744,7 +751,18 @@ export function ConjugationQuizView({
                 htmlFor="conjugation-typing-input"
                 className="text-xs font-bold text-slate-600 dark:text-slate-300"
               >
-                Ketik bentuk {currentQuestion.formMeta.label}
+                Ketik{' '}
+                {currentQuestion.formMeta.label.startsWith('Bentuk')
+                  ? currentQuestion.formMeta.label
+                  : `Bentuk ${currentQuestion.formMeta.label}`}
+                {(currentQuestion.answer.form === 'potential' ||
+                  currentQuestion.answer.form === 'passive' ||
+                  currentQuestion.answer.form === 'causative') && (
+                  <span className="font-normal text-slate-400 dark:text-slate-400">
+                    {' '}
+                    (biasa / -ます)
+                  </span>
+                )}
               </label>
               <div
                 role="group"
@@ -872,7 +890,7 @@ export function ConjugationQuizView({
         <footer className="fixed bottom-0 inset-x-0 md:left-64 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-[#E2E8F0] dark:border-slate-800 pb-[env(safe-area-inset-bottom)]">
           <div className="max-w-2xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
-              Question {currentIndex + 1}/{questions.length}
+              Soal {currentIndex + 1}/{questions.length}
             </span>
 
             <button
@@ -885,7 +903,7 @@ export function ConjugationQuizView({
               }`}
             >
               <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-              <span>Hint</span>
+              <span>Petunjuk</span>
             </button>
 
             <button
@@ -895,7 +913,7 @@ export function ConjugationQuizView({
               className="min-h-[44px] px-7 py-2.5 rounded-full bg-[#00796B] hover:bg-[#00695C] text-white font-extrabold text-xs shadow-sm active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
               {!checked
-                ? 'Check'
+                ? 'Periksa'
                 : currentIndex + 1 < questions.length
                   ? 'Lanjut'
                   : 'Selesai'}

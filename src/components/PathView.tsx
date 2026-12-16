@@ -113,7 +113,7 @@ export function PathView({ progress, dataPool, onOpenSubView }: PathViewProps) {
                       {item.jpTheme}
                     </span>
                   </div>
-                  <p className="text-sm font-semibold text-slate-600 dark:text-slate-400 truncate">
+                  <p className="text-sm font-semibold text-slate-600 dark:text-slate-400 line-clamp-2 leading-snug">
                     {item.title}
                   </p>
                 </div>
@@ -162,7 +162,7 @@ export function PathView({ progress, dataPool, onOpenSubView }: PathViewProps) {
                     </span>
                   )}
                 </div>
-                <p className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate mt-0.5">
+                <p className="text-sm font-bold text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug mt-0.5">
                   {item.title}
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">

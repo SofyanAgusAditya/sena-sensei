@@ -427,6 +427,12 @@ export function KanjiView({
     }
   }, [initialQuery, initialKanjiId]);
 
+  useEffect(() => {
+    if (selectedKanji) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [selectedKanji]);
+
   // Add Kanji form state
   const [formChar, setFormChar] = useState('');
   const [formLevel, setFormLevel] = useState<KanjiLevel>('N5');
@@ -835,6 +841,8 @@ export function KanjiView({
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="kanji-search"
+              name="kanjiSearch"
               type="text"
               value={query}
               onChange={(e) => {
@@ -910,7 +918,7 @@ export function KanjiView({
                         ? 'Pribadi'
                         : k.chapter
                           ? `Bab ${k.chapter}`
-                          : k.level}
+                          : 'Non-Bab'}
                     </span>
                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FCE7F3] dark:bg-rose-950/70 text-[#E11D48] dark:text-rose-300 shrink-0">
                       {k.level}
@@ -984,10 +992,15 @@ export function KanjiView({
             <form onSubmit={handleSubmit} className="space-y-3">
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="kanji-form-char"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Kanji *
                   </label>
                   <input
+                    id="kanji-form-char"
+                    name="character"
                     type="text"
                     maxLength={2}
                     value={formChar}
@@ -998,10 +1011,15 @@ export function KanjiView({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="kanji-form-level"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Level
                   </label>
                   <select
+                    id="kanji-form-level"
+                    name="level"
                     value={formLevel}
                     onChange={(e) => setFormLevel(e.target.value as KanjiLevel)}
                     className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-slate-100"
@@ -1012,10 +1030,15 @@ export function KanjiView({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="kanji-form-chapter"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Bab (Opsional)
                   </label>
                   <input
+                    id="kanji-form-chapter"
+                    name="chapter"
                     type="number"
                     min={1}
                     max={50}
@@ -1028,10 +1051,15 @@ export function KanjiView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="kanji-form-meaning"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Arti Bahasa Indonesia *
                 </label>
                 <input
+                  id="kanji-form-meaning"
+                  name="meaning"
                   type="text"
                   value={formMeaning}
                   onChange={(e) => setFormMeaning(e.target.value)}
@@ -1043,10 +1071,15 @@ export function KanjiView({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="kanji-form-onyomi"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Onyomi (pisahkan koma)
                   </label>
                   <input
+                    id="kanji-form-onyomi"
+                    name="onyomi"
                     type="text"
                     value={formOnyomi}
                     onChange={(e) => setFormOnyomi(e.target.value)}
@@ -1055,10 +1088,15 @@ export function KanjiView({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  <label
+                    htmlFor="kanji-form-kunyomi"
+                    className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                  >
                     Kunyomi (pisahkan koma)
                   </label>
                   <input
+                    id="kanji-form-kunyomi"
+                    name="kunyomi"
                     type="text"
                     value={formKunyomi}
                     onChange={(e) => setFormKunyomi(e.target.value)}
@@ -1069,10 +1107,15 @@ export function KanjiView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="kanji-form-mnemonic"
+                  className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1"
+                >
                   Cara Mengingatnya (Opsional)
                 </label>
                 <input
+                  id="kanji-form-mnemonic"
+                  name="mnemonic"
                   type="text"
                   value={formMnemonic}
                   onChange={(e) => setFormMnemonic(e.target.value)}
@@ -1087,6 +1130,9 @@ export function KanjiView({
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <input
+                    id="kanji-form-ex-word"
+                    name="exampleWord"
+                    aria-label="Contoh kata kanji"
                     type="text"
                     value={formExWord}
                     onChange={(e) => setFormExWord(e.target.value)}
@@ -1094,6 +1140,9 @@ export function KanjiView({
                     className="font-jp px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
                   />
                   <input
+                    id="kanji-form-ex-reading"
+                    name="exampleReading"
+                    aria-label="Cara baca contoh kata kanji"
                     type="text"
                     value={formExRead}
                     onChange={(e) => setFormExRead(e.target.value)}
@@ -1102,6 +1151,9 @@ export function KanjiView({
                   />
                 </div>
                 <input
+                  id="kanji-form-ex-meaning"
+                  name="exampleMeaning"
+                  aria-label="Arti contoh kata kanji"
                   type="text"
                   value={formExMeaning}
                   onChange={(e) => setFormExMeaning(e.target.value)}

@@ -321,6 +321,9 @@ export function ProfileView({
             <Camera className="w-3.5 h-3.5" />
           </button>
           <input
+            id="profile-avatar-upload"
+            name="avatarFile"
+            aria-label="Unggah foto profil"
             ref={avatarInputRef}
             type="file"
             accept="image/*"
@@ -333,6 +336,9 @@ export function ProfileView({
           {editingName ? (
             <div className="flex items-center gap-2">
               <input
+                id="profile-name-input"
+                name="userName"
+                aria-label="Nama pengguna"
                 type="text"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
@@ -524,7 +530,7 @@ export function ProfileView({
               <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100 truncate">
                 Lihat Statistik Belajar Lengkap
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-snug">
                 Kalender aktivitas, akurasi, tahap SRS &amp; kartu bandel
               </p>
             </div>
@@ -898,6 +904,9 @@ export function ProfileView({
             </button>
 
             <input
+              id="profile-import-json"
+              name="backupFile"
+              aria-label="Pilih file JSON backup"
               ref={fileInputRef}
               type="file"
               accept=".json,application/json"

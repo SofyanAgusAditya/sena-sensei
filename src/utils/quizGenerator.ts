@@ -1,5 +1,5 @@
+import bunpoQuizJson from '../data/bunpoQuiz.json';
 import { getWrongSrsItems, makeVocabPairKey } from '../services/srsService';
-import { resolveSpeechText } from './speech';
 import type {
   BunpoItem,
   KanjiItem,
@@ -10,8 +10,11 @@ import type {
   SrsItemType,
   SrsStoreMap,
   TypingVocabFilter,
+  VerbEntry,
   VocabItem,
 } from '../types/learning';
+import { VERBS_LIST, conjugateVerb } from './conjugation';
+import { resolveSpeechText } from './speech';
 
 export const MIN_QUIZ_QUESTION_COUNT = 1;
 export const MAX_QUIZ_QUESTION_COUNT = 100;
@@ -32,6 +35,42 @@ export function clampQuizQuestionCount(
   return Math.min(clamped, Math.floor(maxAvailable));
 }
 
+export interface BunpoQuizOptionSpec {
+  text: string;
+  furigana?: string;
+}
+
+export interface BunpoQuizEntry {
+  bunpoId: string;
+  sentenceBefore: string;
+  sentenceAfter: string;
+  furiganaBefore?: string;
+  furiganaAfter?: string;
+  correct: BunpoQuizOptionSpec;
+  distractors: [BunpoQuizOptionSpec, BunpoQuizOptionSpec, BunpoQuizOptionSpec];
+  meaning: string;
+  hint: string;
+  explanation: string;
+}
+
+const BUNPO_QUIZ_MAP = new Map<string, BunpoQuizEntry>(
+  (bunpoQuizJson as BunpoQuizEntry[]).map((entry) => [entry.bunpoId, entry]),
+);
+
+const VERB_BY_ID = new Map<string, VerbEntry>(
+  VERBS_LIST.map((v) => [v.vocabId, v]),
+);
+const VERB_BY_PAIR = new Map<string, VerbEntry>(
+  VERBS_LIST.map((v) => [makeVocabPairKey(v.japanese, v.furigana), v]),
+);
+
+export type QuizQuestionLayout =
+  | 'bunpo_cloze'
+  | 'vocab_jp_to_id'
+  | 'vocab_id_to_jp'
+  | 'kanji_to_id'
+  | 'id_to_kanji';
+
 export interface QuizOption {
   id: string;
   mainText: string;
@@ -42,11 +81,18 @@ export interface QuizQuestion {
   id: string;
   itemId: string;
   itemType: SrsItemType;
+  layout: QuizQuestionLayout;
   chapter?: number;
   categoryLabel: string;
-  promptPrefix: string;
-  promptHighlight: string;
-  promptSuffix: string;
+  promptTitle: string;
+  promptMain: string;
+  promptReading?: string;
+  clozeBefore?: string;
+  clozeAfter?: string;
+  clozeFuriganaBefore?: string;
+  clozeFuriganaAfter?: string;
+  sentenceMeaning?: string;
+  optionsAreJapanese: boolean;
   audioText?: string;
   options: QuizOption[];
   correctOptionId: string;
@@ -57,6 +103,59 @@ export interface QuizQuestion {
   correctMeaning: string;
 }
 
+type VocabLexicalClass = 'verb' | 'affix' | 'phrase' | 'adj_i' | 'noun';
+
+const LEXICAL_CLASS_LABEL: Record<VocabLexicalClass, string> = {
+  verb: 'Kata kerja',
+  affix: 'Akhiran / Pola imbuhan',
+  phrase: 'Ungkapan / Kalimat',
+  adj_i: 'Kata sifat-い',
+  noun: 'Kata benda / Keterangan',
+};
+
+const AMBIGUOUS_SHORT_MEANINGS = new Set([
+  'ada',
+  'berada',
+  'itu',
+  'ini',
+  'dia',
+  'orang',
+  'saya',
+  'anda',
+  'kamu',
+  'belajar',
+  'bekerja',
+  'keluarga',
+  'ayah',
+  'ibu',
+  'kakek',
+  'nenek',
+  'kakak',
+  'adik',
+  'kakak laki-laki',
+  'kakak perempuan',
+  'adik laki-laki',
+  'adik perempuan',
+  'pakai',
+  'memakai',
+  'tahun',
+  '~ tahun',
+  'hari',
+  'bulan',
+  'masuk',
+  'keluar',
+  'buka',
+  'tutup',
+  'mati',
+  'hidup',
+  'naik',
+  'turun',
+  'lama',
+  'baru',
+]);
+
+const JP_CHAR_RE = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/;
+
 function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -66,15 +165,106 @@ function shuffleArray<T>(arr: T[]): T[] {
   return copy;
 }
 
+/**
+ * Trim long Indonesian parenthetical notes and keep at most 1-2 short primary
+ * meanings for clean flash/multiple-choice cards.
+ */
+export function shortenIndonesianMeaning(raw: string): string {
+  const stripped = raw
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/\s*（[^）]*）/g, '')
+    .replace(/[?!？！.。]+$/g, '')
+    .trim();
+
+  if (!stripped) {
+    return raw.replace(/[?!？！.。]+$/g, '').trim() || raw.trim();
+  }
+
+  let parts = stripped
+    .split(/\s+\/\s+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (parts.length === 1 && stripped.includes(',')) {
+    const commaParts = stripped
+      .split(/\s*,\s*/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const isConversationalIntro =
+      /^(maaf|permisi|tidak|ya|baik|baiklah|wah|aduh|oh|halo|kalau|jika|bapak\/ibu|~|〜)/i.test(
+        commaParts[0] || '',
+      );
+    const looksLikeSynonymList =
+      commaParts.length >= 2 &&
+      !isConversationalIntro &&
+      commaParts.every((p) => p.split(/\s+/).length <= 3 && p.length <= 24);
+    if (looksLikeSynonymList) {
+      parts = commaParts;
+    }
+  }
+
+  let res = parts.slice(0, 2).join(' / ');
+  if (res.length > 30 && parts.length > 1) {
+    res = parts[0];
+  }
+  return res.replace(/[?!？！.。]+$/g, '').trim() || stripped;
+}
+
+/**
+ * Format Indonesian prompt for ID -> JP / Typing questions: keeps meaning short,
+ * appending a concise non-Japanese disambiguator only when the short meaning is ambiguous.
+ */
+export function formatPromptMeaning(raw: string): string {
+  const short = shortenIndonesianMeaning(raw);
+  const parenMatch = raw.match(/\(([^)]+)\)|（([^）]+)）/);
+  const parenRaw = (parenMatch?.[1] ?? parenMatch?.[2] ?? '').trim();
+  if (
+    parenRaw &&
+    parenRaw.length <= 24 &&
+    !JP_CHAR_RE.test(parenRaw) &&
+    !/[〜～~=]/.test(parenRaw) &&
+    AMBIGUOUS_SHORT_MEANINGS.has(short.toLowerCase())
+  ) {
+    return `${short} (${parenRaw})`;
+  }
+  return short;
+}
+
+function getVocabLexicalClass(v: VocabItem): VocabLexicalClass {
+  if (/[〜～~…]/.test(v.japanese)) return 'affix';
+  if (v.japanese.endsWith('ます') || v.furigana.endsWith('ます')) return 'verb';
+  if (
+    /(ですか|ますか|ですね|ください|ました|ましょう|ございます|いらっしゃい)$/.test(
+      v.japanese,
+    ) ||
+    v.japanese.length >= 9
+  ) {
+    return 'phrase';
+  }
+  if (
+    v.furigana.endsWith('い') &&
+    (v.notes?.toLowerCase().includes('kata sifat-い') ?? false)
+  ) {
+    return 'adj_i';
+  }
+  return 'noun';
+}
+
 function normalizeMeaningTokens(meaning: string): Set<string> {
-  const normalized = meaning.trim().toLowerCase();
-  if (!normalized) return new Set();
-  return new Set(
-    normalized
-      .split(/[\/,]/)
-      .map((part) => part.trim())
-      .filter((part) => part.length > 0),
-  );
+  const rawShort = shortenIndonesianMeaning(meaning);
+  const tokens = new Set<string>();
+  for (const src of [meaning, rawShort]) {
+    const normalized = src
+      .replace(/[〜～~…?!？！.。]/g, ' ')
+      .trim()
+      .toLowerCase();
+    if (!normalized) continue;
+    for (const part of normalized.split(/[\/,]/)) {
+      const cleaned = part.trim();
+      if (cleaned.length > 0) tokens.add(cleaned);
+    }
+  }
+  return tokens;
 }
 
 function hasMeaningOverlap(
@@ -124,36 +314,45 @@ function filterUniqueWrongSrsItems(
 
 function pickDistinctDistractors<T extends { id: string }>(
   target: T,
-  preferredPool: T[],
-  fallbackPool: T[],
+  pools: T[][],
   getMainText: (item: T) => string,
   getMeaning: (item: T) => string,
   count: number,
+  extraReject?: (item: T) => boolean,
 ): T[] {
   const usedIds = new Set<string>([target.id]);
   const usedTexts = new Set<string>([getMainText(target).trim()]);
+  const usedShortMeanings = new Set<string>([
+    shortenIndonesianMeaning(getMeaning(target)).toLowerCase(),
+  ]);
   const usedMeaningTokens = new Set<string>(
     normalizeMeaningTokens(getMeaning(target)),
   );
   const chosen: T[] = [];
 
-  for (const candidatePool of [preferredPool, fallbackPool]) {
+  for (const candidatePool of pools) {
     if (chosen.length >= count) break;
     for (const candidate of shuffleArray(candidatePool)) {
       if (chosen.length >= count) break;
+      if (extraReject?.(candidate)) continue;
       const text = getMainText(candidate).trim();
+      const shortMeaning = shortenIndonesianMeaning(
+        getMeaning(candidate),
+      ).toLowerCase();
       const candidateMeaningTokens = normalizeMeaningTokens(
         getMeaning(candidate),
       );
       if (
         usedIds.has(candidate.id) ||
         usedTexts.has(text) ||
+        usedShortMeanings.has(shortMeaning) ||
         hasMeaningOverlap(usedMeaningTokens, candidateMeaningTokens)
       ) {
         continue;
       }
       usedIds.add(candidate.id);
       usedTexts.add(text);
+      usedShortMeanings.add(shortMeaning);
       for (const token of candidateMeaningTokens) {
         usedMeaningTokens.add(token);
       }
@@ -164,22 +363,133 @@ function pickDistinctDistractors<T extends { id: string }>(
   return chosen;
 }
 
+function buildSafeIndonesianVocabHint(
+  target: VocabItem,
+  shortMeaning: string,
+): string {
+  const lexLabel = LEXICAL_CLASS_LABEL[getVocabLexicalClass(target)];
+  const answerWords = shortMeaning
+    .toLowerCase()
+    .split(/[\s/,]+/)
+    .filter((w) => w.length >= 3);
+  const firstLetter = shortMeaning.replace(/^[~〜\s"]+/, '')[0];
+  const letterClue = firstLetter ? `Diawali "${firstLetter}..."` : '';
+
+  if (target.notes) {
+    const cleanNote = target.notes
+      .replace(/\([^)]*\)/g, '')
+      .replace(/（[^）]*）/g, '')
+      .split(/[.=]/)[0]
+      .trim();
+    const noteLower = cleanNote.toLowerCase();
+    const leaksAnswer = answerWords.some((w) => noteLower.includes(w));
+    if (
+      cleanNote &&
+      cleanNote.length >= 6 &&
+      !JP_CHAR_RE.test(cleanNote) &&
+      !leaksAnswer
+    ) {
+      return [`Bab ${target.chapter}`, cleanNote, letterClue]
+        .filter(Boolean)
+        .join(' • ');
+    }
+  }
+
+  return [`Bab ${target.chapter}`, lexLabel, letterClue]
+    .filter(Boolean)
+    .join(' • ');
+}
+
+function buildSafeJapaneseVocabHint(target: VocabItem): string {
+  const baseReading = (target.furigana || target.japanese)
+    .replace(/[〜～~…]/g, '')
+    .replace(/（[^）]*）/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .trim();
+  const firstChar = baseReading[0] ?? target.japanese[0] ?? '';
+  const lengthTip =
+    baseReading.length > 0
+      ? `Diawali "${firstChar}..." (${baseReading.length} huruf kana)`
+      : '';
+  const lexLabel = LEXICAL_CLASS_LABEL[getVocabLexicalClass(target)];
+  return [lengthTip, lexLabel, `Bab ${target.chapter}`]
+    .filter(Boolean)
+    .join(' • ');
+}
+
 function buildVocabQuestion(
   target: VocabItem,
   chapterPool: VocabItem[],
   allVocab: VocabItem[],
 ): QuizQuestion {
-  const sameCategoryPool = chapterPool.filter(
+  const targetClass = getVocabLexicalClass(target);
+  const sameCatChapter = chapterPool.filter(
     (v) => v.category === target.category,
   );
+  const sameClassCatChapter = sameCatChapter.filter(
+    (v) => getVocabLexicalClass(v) === targetClass,
+  );
+  const sameClassAll = allVocab.filter(
+    (v) =>
+      v.category === target.category && getVocabLexicalClass(v) === targetClass,
+  );
+
   const distractors = pickDistinctDistractors(
     target,
-    sameCategoryPool.length >= 4 ? sameCategoryPool : chapterPool,
-    allVocab,
+    [
+      sameClassCatChapter,
+      sameClassAll,
+      sameCatChapter,
+      chapterPool,
+      allVocab,
+    ],
     (v) => v.japanese,
     (v) => v.meaning,
     3,
   );
+
+  const isJpToId = Math.random() < 0.55;
+  const shortMeaning = shortenIndonesianMeaning(target.meaning);
+  const promptMeaning = formatPromptMeaning(target.meaning);
+  const subReading =
+    target.furigana && target.furigana !== target.japanese
+      ? target.furigana
+      : undefined;
+
+  const explanationParts = [
+    `${target.japanese}${subReading ? ` (${subReading})` : ''} = ${target.meaning}.`,
+    target.notes ?? '',
+  ].filter(Boolean);
+
+  if (isJpToId) {
+    const options: QuizOption[] = shuffleArray([target, ...distractors]).map(
+      (v) => ({
+        id: v.id,
+        mainText: shortenIndonesianMeaning(v.meaning),
+      }),
+    );
+
+    return {
+      id: `q-vocab-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
+      itemId: target.id,
+      itemType: 'vocab',
+      layout: 'vocab_jp_to_id',
+      chapter: target.chapter,
+      categoryLabel:
+        target.category === 'main' ? 'Kosakata Utama' : 'Kata Referensi',
+      promptTitle: 'Arti dari:',
+      promptMain: target.japanese,
+      promptReading: subReading,
+      optionsAreJapanese: false,
+      audioText: resolveSpeechText(target.furigana, target.japanese),
+      options,
+      correctOptionId: target.id,
+      hint: buildSafeIndonesianVocabHint(target, shortMeaning),
+      explanation: explanationParts.join(' '),
+      correctLabel: shortMeaning,
+      correctMeaning: target.meaning,
+    };
+  }
 
   const options: QuizOption[] = shuffleArray([target, ...distractors]).map(
     (v) => ({
@@ -189,33 +499,69 @@ function buildVocabQuestion(
     }),
   );
 
-  const readingNote =
-    target.furigana && target.furigana !== target.japanese
-      ? `Cara baca: ${target.furigana}`
-      : `Kana: ${target.japanese}`;
-  const hint = target.notes ? `${readingNote} • ${target.notes}` : readingNote;
-
   return {
     id: `q-vocab-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
     itemId: target.id,
     itemType: 'vocab',
+    layout: 'vocab_id_to_jp',
     chapter: target.chapter,
     categoryLabel:
       target.category === 'main' ? 'Kosakata Utama' : 'Kata Referensi',
-    promptPrefix: 'Manakah bahasa Jepang yang berarti ',
-    promptHighlight: target.meaning,
-    promptSuffix: '?',
+    promptTitle: 'Pilih bahasa Jepang untuk:',
+    promptMain: promptMeaning,
+    optionsAreJapanese: true,
     audioText: resolveSpeechText(target.furigana, target.japanese),
     options,
     correctOptionId: target.id,
-    hint,
-    explanation:
-      target.notes ??
-      `"${target.japanese}" (${target.furigana}) berarti "${target.meaning}".`,
+    hint: buildSafeJapaneseVocabHint(target),
+    explanation: explanationParts.join(' '),
     correctLabel: target.japanese,
     correctReading: target.furigana,
     correctMeaning: target.meaning,
   };
+}
+
+function buildSafeKanjiHint(
+  target: KanjiItem,
+  hideMeaningTokens: boolean,
+  hideCharacter: boolean,
+): string {
+  const shortMeaning = shortenIndonesianMeaning(target.meaning);
+  const meaningWords = shortMeaning
+    .toLowerCase()
+    .split(/[\s/,]+/)
+    .filter((w) => w.length >= 3);
+
+  if (target.mnemonic) {
+    let safeMnemonic = target.mnemonic;
+    if (hideCharacter) {
+      safeMnemonic = safeMnemonic.replaceAll(target.character, '□');
+    }
+    if (hideMeaningTokens) {
+      for (const word of meaningWords) {
+        const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        safeMnemonic = safeMnemonic.replace(
+          new RegExp(`'[^']*${escaped}[^']*'|"[^"]*${escaped}[^"]*"|\\b${escaped}\\b`, 'gi'),
+          '___',
+        );
+      }
+    }
+    if (
+      !hideMeaningTokens ||
+      !meaningWords.some((w) => safeMnemonic.toLowerCase().includes(w))
+    ) {
+      if (!hideCharacter || !safeMnemonic.includes(target.character)) {
+        return `Ingat: ${safeMnemonic}`;
+      }
+    }
+  }
+
+  const parts = [
+    `Kanji ${target.level}`,
+    target.chapter ? `Bab ${target.chapter}` : '',
+    target.onyomi[0] ? `Onyomi: ${target.onyomi[0]}` : '',
+  ].filter(Boolean);
+  return parts.join(' • ');
 }
 
 function buildKanjiQuestion(
@@ -225,12 +571,68 @@ function buildKanjiQuestion(
 ): QuizQuestion {
   const distractors = pickDistinctDistractors(
     target,
-    preferredPool.length >= 4 ? preferredPool : allKanji,
-    allKanji,
+    [preferredPool, allKanji],
     (k) => k.character,
     (k) => k.meaning,
     3,
   );
+
+  const isKanjiToId = Math.random() < 0.5;
+  const firstEx = target.examples[0];
+  const readingSummary = [
+    target.kunyomi.length > 0 ? `Kun: ${target.kunyomi.join('・')}` : '',
+    target.onyomi.length > 0 ? `On: ${target.onyomi.join('・')}` : '',
+  ]
+    .filter(Boolean)
+    .join(' / ');
+
+  const explanation = [
+    `Kanji「${target.character}」= ${target.meaning}${
+      readingSummary ? ` (${readingSummary})` : ''
+    }.`,
+    firstEx
+      ? `Contoh: ${firstEx.word} (${firstEx.reading}) = ${firstEx.meaning}.`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const audioText = firstEx
+    ? resolveSpeechText(firstEx.reading, firstEx.word)
+    : resolveSpeechText(
+        target.kunyomi[0]?.replace(/[()（）]/g, '') ?? target.onyomi[0],
+        target.character,
+      );
+
+  if (isKanjiToId) {
+    const shortMeaning = shortenIndonesianMeaning(target.meaning);
+    const options: QuizOption[] = shuffleArray([target, ...distractors]).map(
+      (k) => ({
+        id: k.id,
+        mainText: shortenIndonesianMeaning(k.meaning),
+      }),
+    );
+
+    return {
+      id: `q-kanji-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
+      itemId: target.id,
+      itemType: 'kanji',
+      layout: 'kanji_to_id',
+      chapter: target.chapter,
+      categoryLabel: `Kanji ${target.level}`,
+      promptTitle: 'Arti dari Kanji:',
+      promptMain: target.character,
+      promptReading: target.kunyomi[0] ?? target.onyomi[0],
+      optionsAreJapanese: false,
+      audioText,
+      options,
+      correctOptionId: target.id,
+      hint: buildSafeKanjiHint(target, true, false),
+      explanation,
+      correctLabel: shortMeaning,
+      correctMeaning: target.meaning,
+    };
+  }
 
   const options: QuizOption[] = shuffleArray([target, ...distractors]).map(
     (k) => ({
@@ -240,46 +642,33 @@ function buildKanjiQuestion(
     }),
   );
 
-  const firstEx = target.examples[0];
-  const hintParts = [
-    target.onyomi.length > 0 ? `On: ${target.onyomi.join('・')}` : '',
-    target.kunyomi.length > 0 ? `Kun: ${target.kunyomi.join('・')}` : '',
-    firstEx ? `Contoh: ${firstEx.word} (${firstEx.reading})` : '',
-    target.mnemonic ? `Ingat: ${target.mnemonic}` : '',
-  ].filter(Boolean);
-
-  const readingSummary = [
-    target.kunyomi.length > 0 ? `Kun: ${target.kunyomi.join('・')}` : '',
-    target.onyomi.length > 0 ? `On: ${target.onyomi.join('・')}` : '',
-  ]
-    .filter(Boolean)
-    .join(' / ');
-
   return {
     id: `q-kanji-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
     itemId: target.id,
     itemType: 'kanji',
+    layout: 'id_to_kanji',
     chapter: target.chapter,
     categoryLabel: `Kanji ${target.level}`,
-    promptPrefix: 'Pilihlah huruf Kanji yang bermakna ',
-    promptHighlight: target.meaning,
-    promptSuffix: '?',
-    audioText: firstEx
-      ? resolveSpeechText(firstEx.reading, firstEx.word)
-      : resolveSpeechText(
-          target.kunyomi[0]?.replace(/[()（）]/g, '') ?? target.onyomi[0],
-          target.character,
-        ),
+    promptTitle: 'Pilih Kanji untuk:',
+    promptMain: shortenIndonesianMeaning(target.meaning),
+    optionsAreJapanese: true,
+    audioText,
     options,
     correctOptionId: target.id,
-    hint: hintParts.join(' • '),
-    explanation: `Kanji「${target.character}」berarti "${target.meaning}"${
-      readingSummary ? ` (${readingSummary})` : ''
-    }.`,
+    hint: buildSafeKanjiHint(target, false, true),
+    explanation,
     correctLabel: target.character,
     correctReading: target.kunyomi[0] ?? target.onyomi[0],
     correctMeaning: target.meaning,
   };
+}
+
+function sanitizeCustomBunpoPattern(pattern: string): string {
+  return pattern
+    .replace(/\([^)]*\)/g, '')
+    .replace(/（[^）]*）/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 function buildBunpoQuestion(
@@ -287,44 +676,97 @@ function buildBunpoQuestion(
   chapterPool: BunpoItem[],
   allBunpo: BunpoItem[],
 ): QuizQuestion {
+  const curated = BUNPO_QUIZ_MAP.get(target.id);
+  if (curated) {
+    const taggedOptions = [
+      { id: `${target.id}-opt-0`, spec: curated.correct, isCorrect: true },
+      ...curated.distractors.map((spec, idx) => ({
+        id: `${target.id}-opt-${idx + 1}`,
+        spec,
+        isCorrect: false,
+      })),
+    ];
+    const shuffled = shuffleArray(taggedOptions);
+    const correctOpt = shuffled.find((o) => o.isCorrect)!;
+
+    const fullSentenceNoSpace = `${curated.sentenceBefore}${curated.correct.text}${curated.sentenceAfter}`
+      .replace(/\s+/g, '')
+      .trim();
+    const furiBefore = curated.furiganaBefore ?? curated.sentenceBefore;
+    const furiAfter = curated.furiganaAfter ?? curated.sentenceAfter;
+    const furiOpt = curated.correct.furigana ?? curated.correct.text;
+    const fullFuriganaNoSpace = `${furiBefore}${furiOpt}${furiAfter}`
+      .replace(/\s+/g, '')
+      .trim();
+
+    return {
+      id: `q-bunpo-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
+      itemId: target.id,
+      itemType: 'bunpo',
+      layout: 'bunpo_cloze',
+      chapter: target.chapter,
+      categoryLabel: 'Bunpou',
+      promptTitle: 'Pilih pola yang tepat:',
+      promptMain: `${curated.sentenceBefore}(   )${curated.sentenceAfter}`,
+      clozeBefore: curated.sentenceBefore,
+      clozeAfter: curated.sentenceAfter,
+      clozeFuriganaBefore: curated.furiganaBefore,
+      clozeFuriganaAfter: curated.furiganaAfter,
+      sentenceMeaning: curated.meaning,
+      optionsAreJapanese: true,
+      audioText: resolveSpeechText(fullFuriganaNoSpace, fullSentenceNoSpace),
+      options: shuffled.map((o) => ({
+        id: o.id,
+        mainText: o.spec.text,
+        subText:
+          o.spec.furigana && o.spec.furigana !== o.spec.text
+            ? o.spec.furigana
+            : undefined,
+      })),
+      correctOptionId: correctOpt.id,
+      hint: curated.hint,
+      explanation: curated.explanation,
+      correctLabel: curated.correct.text,
+      correctReading: curated.correct.furigana,
+      correctMeaning: curated.meaning,
+    };
+  }
+
+  // Fallback for user-added custom Bunpo items not in bunpoQuiz.json
   const distractors = pickDistinctDistractors(
     target,
-    chapterPool.length >= 4 ? chapterPool : allBunpo,
-    allBunpo,
-    (b) => b.pattern,
+    [chapterPool, allBunpo],
+    (b) => sanitizeCustomBunpoPattern(b.pattern),
     (b) => b.meaning,
     3,
   );
-
   const options: QuizOption[] = shuffleArray([target, ...distractors]).map(
     (b) => ({
       id: b.id,
-      mainText: b.pattern,
+      mainText: sanitizeCustomBunpoPattern(b.pattern),
       subText: b.examples[0]?.furigana,
     }),
   );
-
   const firstEx = target.examples[0];
 
   return {
     id: `q-bunpo-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
     itemId: target.id,
     itemType: 'bunpo',
+    layout: 'vocab_id_to_jp',
     chapter: target.chapter,
     categoryLabel: 'Bunpou',
-    promptPrefix: 'Pola kalimat manakah yang berarti ',
-    promptHighlight: target.meaning,
-    promptSuffix: '?',
+    promptTitle: 'Pilih pola untuk:',
+    promptMain: shortenIndonesianMeaning(target.meaning),
+    optionsAreJapanese: true,
     audioText: firstEx
       ? resolveSpeechText(firstEx.furigana, firstEx.japanese)
       : undefined,
     options,
     correctOptionId: target.id,
-    hint: firstEx
-      ? `Contoh: ${firstEx.japanese}${firstEx.furigana ? ` (${firstEx.furigana})` : ''}`
-      : target.explanation,
+    hint: `Bab ${target.chapter} • Pola tata bahasa`,
     explanation: target.explanation,
-    correctLabel: target.pattern,
+    correctLabel: sanitizeCustomBunpoPattern(target.pattern),
     correctReading: firstEx?.japanese,
     correctMeaning: target.meaning,
   };
@@ -442,36 +884,73 @@ export function generateQuizQuestions(params: {
   );
   const bunpoPool = pool.bunpo.filter((b) => chapterSet.has(b.chapter));
 
-  const generated: QuizQuestion[] = [];
-
-  if (
-    category === 'vocab_main' ||
-    category === 'vocab_reference' ||
-    category === 'mixed'
-  ) {
-    const candidateVocab =
-      category === 'vocab_main'
-        ? vocabPool.filter((v) => v.category === 'main')
-        : category === 'vocab_reference'
-          ? vocabPool.filter((v) => v.category === 'reference')
-          : vocabPool;
-
-    deduplicateVocabByPair(shuffleArray(candidateVocab)).forEach((v) =>
-      generated.push(buildVocabQuestion(v, vocabPool, pool.vocab)),
+  if (category === 'vocab_main' || category === 'vocab_reference') {
+    const candidateVocab = deduplicateVocabByPair(
+      shuffleArray(
+        vocabPool.filter((v) =>
+          category === 'vocab_main'
+            ? v.category === 'main'
+            : v.category === 'reference',
+        ),
+      ),
     );
+    return candidateVocab
+      .slice(0, safeCount)
+      .map((v) => buildVocabQuestion(v, vocabPool, pool.vocab));
   }
 
-  if (category === 'mixed') {
-    kanjiPool.forEach((k) =>
-      generated.push(buildKanjiQuestion(k, kanjiPool, pool.kanji)),
-    );
+  if (category === 'bunpo') {
+    return shuffleArray(bunpoPool)
+      .slice(0, safeCount)
+      .map((b) => buildBunpoQuestion(b, bunpoPool, pool.bunpo));
   }
 
-  if (category === 'bunpo' || category === 'mixed') {
-    bunpoPool.forEach((b) =>
-      generated.push(buildBunpoQuestion(b, bunpoPool, pool.bunpo)),
-    );
+  // Stratified mixed mode: balance Vocab (~50%), Kanji (~25%), Bunpou (~25%)
+  const dedupVocab = deduplicateVocabByPair(shuffleArray(vocabPool));
+  const shuffledKanji = shuffleArray(kanjiPool);
+  const shuffledBunpo = shuffleArray(bunpoPool);
+
+  let bunpoTake =
+    shuffledBunpo.length > 0 && safeCount >= 3
+      ? Math.min(shuffledBunpo.length, Math.max(1, Math.round(safeCount * 0.25)))
+      : 0;
+  let kanjiTake =
+    shuffledKanji.length > 0 && safeCount >= 2
+      ? Math.min(shuffledKanji.length, Math.max(1, Math.round(safeCount * 0.25)))
+      : 0;
+  let vocabTake = Math.min(
+    dedupVocab.length,
+    Math.max(0, safeCount - bunpoTake - kanjiTake),
+  );
+
+  // Fill any remaining slots if a bucket was smaller than its quota
+  let remaining = safeCount - (vocabTake + kanjiTake + bunpoTake);
+  if (remaining > 0 && dedupVocab.length > vocabTake) {
+    const add = Math.min(remaining, dedupVocab.length - vocabTake);
+    vocabTake += add;
+    remaining -= add;
   }
+  if (remaining > 0 && shuffledBunpo.length > bunpoTake) {
+    const add = Math.min(remaining, shuffledBunpo.length - bunpoTake);
+    bunpoTake += add;
+    remaining -= add;
+  }
+  if (remaining > 0 && shuffledKanji.length > kanjiTake) {
+    const add = Math.min(remaining, shuffledKanji.length - kanjiTake);
+    kanjiTake += add;
+  }
+
+  const generated: QuizQuestion[] = [
+    ...dedupVocab
+      .slice(0, vocabTake)
+      .map((v) => buildVocabQuestion(v, vocabPool, pool.vocab)),
+    ...shuffledKanji
+      .slice(0, kanjiTake)
+      .map((k) => buildKanjiQuestion(k, kanjiPool, pool.kanji)),
+    ...shuffledBunpo
+      .slice(0, bunpoTake)
+      .map((b) => buildBunpoQuestion(b, bunpoPool, pool.bunpo)),
+  ];
 
   return shuffleArray(generated).slice(0, safeCount);
 }
@@ -486,14 +965,17 @@ export interface TypingQuizQuestion {
   japanese: string;
   furigana: string;
   meaning: string;
+  shortMeaning: string;
   notes?: string;
   audioText: string;
   hint: string;
+  isVerb?: boolean;
+  acceptedExtraAnswers?: string[];
 }
 
 function getVocabTypingHint(target: VocabItem): string {
   const baseReading = (target.furigana || target.japanese)
-    .replace(/[〜～~]/g, '')
+    .replace(/[〜～~…]/g, '')
     .replace(/（[^）]*）/g, '')
     .replace(/\([^)]*\)/g, '')
     .trim();
@@ -502,7 +984,28 @@ function getVocabTypingHint(target: VocabItem): string {
     baseReading.length > 0
       ? `Diawali "${firstChar}..." (${baseReading.length} huruf kana)`
       : '';
-  return [lengthTip, target.notes].filter(Boolean).join(' • ');
+  const lexLabel = LEXICAL_CLASS_LABEL[getVocabLexicalClass(target)];
+  return [lengthTip, lexLabel].filter(Boolean).join(' • ');
+}
+
+function buildSafeDictationHint(target: VocabItem, shortMeaning: string): string {
+  if (!target.notes) return `Arti: "${shortMeaning}"`;
+  const leaksWord =
+    target.notes.includes(target.japanese) ||
+    (target.furigana && target.notes.includes(target.furigana));
+  if (!leaksWord) {
+    return `Arti: "${shortMeaning}" • ${target.notes}`;
+  }
+  const cleanNote = target.notes
+    .replace(/\([^)]*\)/g, '')
+    .replace(/（[^）]*）/g, '')
+    .trim();
+  const stillLeaks =
+    cleanNote.includes(target.japanese) ||
+    (target.furigana && cleanNote.includes(target.furigana));
+  return !stillLeaks && cleanNote.length >= 4
+    ? `Arti: "${shortMeaning}" • ${cleanNote}`
+    : `Arti: "${shortMeaning}"`;
 }
 
 function buildTypingQuestion(
@@ -510,10 +1013,23 @@ function buildTypingQuestion(
   mode: 'typing' | 'dictation',
 ): TypingQuizQuestion {
   const audioText = resolveSpeechText(target.furigana, target.japanese);
+  const shortMeaning = formatPromptMeaning(target.meaning);
   const hint =
     mode === 'typing'
       ? getVocabTypingHint(target)
-      : [`Arti: "${target.meaning}"`, target.notes].filter(Boolean).join(' • ');
+      : buildSafeDictationHint(target, shortMeaning);
+
+  const matchedVerb =
+    VERB_BY_ID.get(target.id) ??
+    VERB_BY_PAIR.get(makeVocabPairKey(target.japanese, target.furigana));
+
+  let acceptedExtraAnswers: string[] | undefined;
+  if (mode === 'typing' && matchedVerb) {
+    const jisho = conjugateVerb(matchedVerb, 'jisho');
+    acceptedExtraAnswers = Array.from(
+      new Set([jisho.japanese, jisho.furigana]),
+    );
+  }
 
   return {
     id: `q-${mode}-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
@@ -526,9 +1042,12 @@ function buildTypingQuestion(
     japanese: target.japanese,
     furigana: target.furigana,
     meaning: target.meaning,
+    shortMeaning,
     notes: target.notes,
     audioText,
     hint,
+    ...(matchedVerb ? { isVerb: true } : {}),
+    ...(acceptedExtraAnswers ? { acceptedExtraAnswers } : {}),
   };
 }
 

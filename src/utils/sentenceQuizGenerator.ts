@@ -31,10 +31,14 @@ export interface ParticleQuizQuestion {
   sourceLabel: string;
   beforeBlank: string;
   afterBlank: string;
+  spacedBeforeBlank: string;
+  spacedAfterBlank: string;
   correctParticle: TargetParticle;
   options: TargetParticle[];
   fullSentence: string;
+  spacedFullSentence: string;
   furigana: string;
+  spacedFurigana: string;
   meaning: string;
   audioText: string;
   hint: string;
@@ -55,7 +59,9 @@ export interface SentenceOrderQuestion {
   chunks: SentenceChunk[];
   shuffledChunks: SentenceChunk[];
   fullSentence: string;
+  spacedFullSentence: string;
   furigana: string;
+  spacedFurigana: string;
   meaning: string;
   audioText: string;
   hint: string;
@@ -76,6 +82,12 @@ interface ParticleHit {
   index: number;
   len: number;
 }
+
+const MAX_SENTENCE_LENGTH = 28;
+const MAX_CHUNK_LENGTH = 13;
+
+const HANGING_CONJ_START_RE =
+  /^(それで|そして|しかし|でも|だから|それから|それに|また|ところが|ところで)、/;
 
 const KANJI_OR_KATA_RE = /[\u4E00-\u9FFF\u30A1-\u30FA\u30FC0-9A-Za-z０-９々]/;
 const SAFE_HIRA_PREFIXES = [
@@ -149,28 +161,28 @@ const GA_OKURIGANA_KANJI = new Set([
 ]);
 
 const PARTICLE_WEIGHTS: Record<TargetParticle, number> = {
-  は: 1,
-  の: 1.2,
-  に: 1.5,
-  が: 1.5,
-  を: 1.8,
+  は: 1.0,
+  の: 1.1,
+  を: 1.1,
+  に: 1.6,
+  が: 1.6,
   で: 1.9,
-  へ: 2.1,
-  と: 2.2,
-  も: 2.3,
-  から: 2.5,
-  まで: 2.5,
+  へ: 2.0,
+  と: 2.1,
+  も: 2.0,
+  から: 2.3,
+  まで: 2.3,
 };
 
 const DISTRACTOR_PRIORITY: Record<TargetParticle, TargetParticle[]> = {
-  は: ['を', 'に', 'で', 'と', 'も', 'の'],
+  は: ['を', 'に', 'で', 'と', 'の', 'から'],
   が: ['を', 'に', 'で', 'と', 'の', 'から'],
   を: ['は', 'が', 'に', 'で', 'と', 'へ'],
   に: ['で', 'を', 'から', 'まで', 'と', 'は'],
   で: ['に', 'を', 'へ', 'から', 'と', 'は'],
   へ: ['で', 'を', 'から', 'まで', 'と', 'は'],
   と: ['に', 'で', 'を', 'も', 'の', 'は'],
-  も: ['は', 'を', 'に', 'で', 'と', 'が'],
+  も: ['を', 'に', 'で', 'と', 'の', 'から'],
   の: ['は', 'が', 'に', 'で', 'と', 'を'],
   から: ['まで', 'に', 'で', 'へ', 'と', 'を'],
   まで: ['から', 'に', 'で', 'へ', 'と', 'は'],
@@ -243,11 +255,12 @@ function stripLatinAnnotations(raw: string): string {
 }
 
 function isCleanSingleSentence(cleaned: string): boolean {
-  if (cleaned.length < 6 || cleaned.length > 42) return false;
+  if (cleaned.length < 6 || cleaned.length > MAX_SENTENCE_LENGTH) return false;
   if (cleaned.includes('―') || cleaned.includes('「') || cleaned.includes('」')) {
     return false;
   }
   if (/\s/.test(cleaned)) return false;
+  if (HANGING_CONJ_START_RE.test(cleaned)) return false;
   const sentenceEnds = cleaned.match(/[。！？]/g) ?? [];
   if (sentenceEnds.length > 1) return false;
   const endIdx = cleaned.search(/[。！？]/);
@@ -295,10 +308,23 @@ function findSafeParticles(sentence: string): ParticleHit[] {
     if (ch !== 'を' && !isSafeBefore(sentence, i)) continue;
 
     const prev = sentence[i - 1];
+    const before = sentence.slice(0, i);
     const after = sentence.slice(i + 1);
     if (after.length < 2) continue;
 
-    if (ch === 'で' && /^(す|し|は|き|も|あ|な)/.test(after)) continue;
+    // Prevent splitting demonstrative conjunctions (それで、/ それに、/ これで、)
+    if (
+      (before === 'それ' || before === 'これ' || before === 'あれ') &&
+      after.startsWith('、')
+    ) {
+      continue;
+    }
+
+    // Prevent splitting na-adjective te-form (複雑で、 / 大変で、 / 丈夫で、) or copula で、
+    if (ch === 'で' && (after.startsWith('、') || /^(す|し|は|き|も|あ|な)/.test(after))) {
+      continue;
+    }
+
     if (
       ch === 'が' &&
       GA_OKURIGANA_KANJI.has(prev) &&
@@ -315,7 +341,15 @@ function findSafeParticles(sentence: string): ParticleHit[] {
     if (ch === 'も' && /^(し|う|っ|ち|ら|の|る|り|れ)/.test(after)) continue;
     if (ch === 'へ' && /^(や|ん|た|も)/.test(after)) continue;
     if (ch === 'は' && /^(い|じ|た|し|な)/.test(after)) continue;
-    if (ch === 'に' && /^(ほ|ち|が|く|は|も)/.test(after)) continue;
+    if (
+      ch === 'に' &&
+      (/^(ほ|ち|が|く|は|も)/.test(after) ||
+        /^(ついて|よって|よると|対して|とって|関して|比べて|なりました|なります|なって|なる|なり)/.test(
+          after,
+        ))
+    ) {
+      continue;
+    }
 
     hits.push({ particle: ch, index: i, len: 1 });
   }
@@ -382,18 +416,28 @@ function extractCleanSentences(
   return entries;
 }
 
-function pickWeightedParticleHit(hits: ParticleHit[]): ParticleHit {
+function pickWeightedParticleHit(
+  hits: ParticleHit[],
+  sentence: string,
+): ParticleHit {
   if (hits.length === 1) return hits[0];
-  const totalWeight = hits.reduce(
+
+  // Avoid testing を when another を already gives away the transitive pattern
+  const oCount = sentence.split('を').length - 1;
+  const preferredHits =
+    oCount >= 2 ? hits.filter((h) => h.particle !== 'を') : hits;
+  const pool = preferredHits.length > 0 ? preferredHits : hits;
+
+  const totalWeight = pool.reduce(
     (sum, h) => sum + PARTICLE_WEIGHTS[h.particle],
     0,
   );
   let cursor = Math.random() * totalWeight;
-  for (const hit of hits) {
+  for (const hit of pool) {
     cursor -= PARTICLE_WEIGHTS[hit.particle];
     if (cursor <= 0) return hit;
   }
-  return hits[hits.length - 1];
+  return pool[pool.length - 1];
 }
 
 function buildParticleDistractors(
@@ -401,12 +445,22 @@ function buildParticleDistractors(
   afterBlank: string,
 ): TargetParticle[] {
   const excluded = new Set<TargetParticle>([correctParticle]);
-  if (correctParticle === 'は') excluded.add('が');
-  if (correctParticle === 'が') excluded.add('は');
+  if (correctParticle === 'は') {
+    excluded.add('が');
+    excluded.add('も');
+  }
+  if (correctParticle === 'が') {
+    excluded.add('は');
+    excluded.add('も');
+  }
+  if (correctParticle === 'も') {
+    excluded.add('は');
+    excluded.add('が');
+  }
   if (correctParticle === 'へ') excluded.add('に');
   if (
     correctParticle === 'に' &&
-    /^(行|来|帰|い|き|かえ)/.test(afterBlank)
+    /^(行|来|帰|い|き|かえ|向|むか|入|はい|出|で)/.test(afterBlank)
   ) {
     excluded.add('へ');
   }
@@ -425,6 +479,17 @@ function buildParticleDistractors(
   return distractors;
 }
 
+/**
+ * Format a Japanese sentence with comfortable spaces along phrase boundaries.
+ */
+export function formatSpacedJapanese(sentence: string): string {
+  const cleaned = stripLatinAnnotations(sentence);
+  if (!cleaned) return '';
+  if (/\s/.test(cleaned)) return cleaned;
+  const chunks = splitSentenceIntoChunks(cleaned);
+  return chunks.length > 1 ? chunks.join(' ') : cleaned;
+}
+
 function buildParticleQuestion(
   entry: CleanSentenceEntry,
   hit: ParticleHit,
@@ -434,6 +499,9 @@ function buildParticleQuestion(
   const distractors = buildParticleDistractors(hit.particle, afterBlank);
   const info = PARTICLE_EXPLANATION[hit.particle];
 
+  const spacedBeforeBlank = formatSpacedJapanese(beforeBlank);
+  const spacedAfterBlank = formatSpacedJapanese(afterBlank);
+
   return {
     id: `q-particle-${entry.sourceId}-${Math.random().toString(36).slice(2, 7)}`,
     source: entry.source,
@@ -442,14 +510,18 @@ function buildParticleQuestion(
     sourceLabel: entry.sourceLabel,
     beforeBlank,
     afterBlank,
+    spacedBeforeBlank,
+    spacedAfterBlank,
     correctParticle: hit.particle,
     options: shuffleArray([hit.particle, ...distractors]),
     fullSentence: entry.japanese,
+    spacedFullSentence: formatSpacedJapanese(entry.japanese),
     furigana: entry.furigana,
+    spacedFurigana: formatSpacedJapanese(entry.furigana),
     meaning: entry.meaning,
     audioText: resolveSpeechText(entry.furigana, entry.japanese),
     hint: info.hint,
-    explanation: `${info.desc} (${entry.japanese})`,
+    explanation: info.desc,
   };
 }
 
@@ -513,14 +585,14 @@ export function generateParticleQuestions(params: {
     if (questions.length >= safeCount) break;
     const hits = findSafeParticles(entry.japanese);
     if (hits.length === 0) continue;
-    const chosenHit = pickWeightedParticleHit(hits);
+    const chosenHit = pickWeightedParticleHit(hits, entry.japanese);
     questions.push(buildParticleQuestion(entry, chosenHit));
   }
   return questions;
 }
 
 /**
- * Split a clean Japanese sentence into 3-7 phrase chunks along particle and
+ * Split a clean Japanese sentence into natural phrase chunks along particle and
  * copula/predicate boundaries.
  */
 export function splitSentenceIntoChunks(rawSentence: string): string[] {
@@ -546,6 +618,15 @@ export function splitSentenceIntoChunks(rawSentence: string): string[] {
         i += 1;
       }
       continue;
+    }
+
+    if (two === 'のは') {
+      const after = sentence.slice(i + 2);
+      if (after.length >= 2 && !/^[、。？！らじず]/.test(after)) {
+        cuts.add(i + 2);
+        i += 1;
+        continue;
+      }
     }
 
     if (
@@ -574,7 +655,10 @@ export function splitSentenceIntoChunks(rawSentence: string): string[] {
       }
       if (
         ch === 'の' &&
-        /^(で|に|は|が|み|り|る|む|ん|だ|か|ほう)/.test(after)
+        (/^(で|に|は|が|み|り|る|む|ん|だ|か|ほう)/.test(after) ||
+          /^(近く|上|下|中|外|前|後ろ|隣|間|横|そば|あと|まえ|ため|うち)[にでへをから]/.test(
+            after,
+          ))
       ) {
         continue;
       }
@@ -584,7 +668,13 @@ export function splitSentenceIntoChunks(rawSentence: string): string[] {
       if (ch === 'も' && /^(し|う|っ|ち|ら|の|る|り|れ)/.test(after)) continue;
       if (ch === 'へ' && /^(や|ん|た|も)/.test(after)) continue;
       if (ch === 'は' && /^(い|じ|た|し|な)/.test(after)) continue;
-      if (ch === 'に' && /^(ほ|ち|が|く|は|も)/.test(after)) continue;
+      if (
+        ch === 'に' &&
+        (/^(ほ|ち|が|く|は|も)/.test(after) ||
+          /^(よると|よって|ついて)/.test(after))
+      ) {
+        continue;
+      }
 
       if ((ch === 'に' || ch === 'で' || ch === 'へ') && /^[はも]/.test(after)) {
         cuts.add(i + 2);
@@ -644,7 +734,10 @@ function shuffleChunksDifferentFromOriginal(
   fullSentence: string,
 ): SentenceChunk[] {
   let shuffled = shuffleArray(chunks);
-  if (shuffled.map((c) => c.text).join('') === fullSentence && chunks.length >= 2) {
+  if (
+    shuffled.map((c) => c.text).join('') === fullSentence &&
+    chunks.length >= 2
+  ) {
     shuffled = [...chunks.slice(1), chunks[0]];
   }
   return shuffled;
@@ -659,6 +752,11 @@ function buildSentenceOrderQuestion(
     text,
   }));
 
+  const hint =
+    chunks.length <= 4
+      ? `Kalimat diawali dengan "${chunks[0].text}".`
+      : `Kalimat diawali dengan "${chunks[0].text}" dan diakhiri "${chunks[chunks.length - 1].text}".`;
+
   return {
     id: `q-order-${entry.sourceId}-${Math.random().toString(36).slice(2, 7)}`,
     source: entry.source,
@@ -668,10 +766,12 @@ function buildSentenceOrderQuestion(
     chunks,
     shuffledChunks: shuffleChunksDifferentFromOriginal(chunks, entry.japanese),
     fullSentence: entry.japanese,
+    spacedFullSentence: chunkTexts.join(' '),
     furigana: entry.furigana,
+    spacedFurigana: formatSpacedJapanese(entry.furigana),
     meaning: entry.meaning,
     audioText: resolveSpeechText(entry.furigana, entry.japanese),
-    hint: `Kalimat diawali dengan "${chunks[0].text}" dan diakhiri "${chunks[chunks.length - 1].text}".`,
+    hint,
   };
 }
 
@@ -705,7 +805,11 @@ export function getAvailableSentenceOrderPoolSize(params: {
   );
   return entries.filter((entry) => {
     const chunks = splitSentenceIntoChunks(entry.japanese);
-    return chunks.length >= 3 && chunks.length <= 7;
+    return (
+      chunks.length >= 3 &&
+      chunks.length <= 7 &&
+      chunks.every((c) => c.length <= MAX_CHUNK_LENGTH)
+    );
   }).length;
 }
 
@@ -736,7 +840,13 @@ export function generateSentenceOrderQuestions(params: {
   for (const entry of entries) {
     if (questions.length >= safeCount) break;
     const chunkTexts = splitSentenceIntoChunks(entry.japanese);
-    if (chunkTexts.length < 3 || chunkTexts.length > 7) continue;
+    if (
+      chunkTexts.length < 3 ||
+      chunkTexts.length > 7 ||
+      chunkTexts.some((c) => c.length > MAX_CHUNK_LENGTH)
+    ) {
+      continue;
+    }
     questions.push(buildSentenceOrderQuestion(entry, chunkTexts));
   }
   return questions;
