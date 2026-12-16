@@ -41,6 +41,7 @@ export interface BunpoQuizOptionSpec {
 }
 
 export interface BunpoQuizEntry {
+  id?: string;
   bunpoId: string;
   sentenceBefore: string;
   sentenceAfter: string;
@@ -53,9 +54,15 @@ export interface BunpoQuizEntry {
   explanation: string;
 }
 
-const BUNPO_QUIZ_MAP = new Map<string, BunpoQuizEntry>(
-  (bunpoQuizJson as BunpoQuizEntry[]).map((entry) => [entry.bunpoId, entry]),
-);
+const BUNPO_QUIZ_VARIANTS_MAP = new Map<string, BunpoQuizEntry[]>();
+for (const entry of bunpoQuizJson as BunpoQuizEntry[]) {
+  const list = BUNPO_QUIZ_VARIANTS_MAP.get(entry.bunpoId);
+  if (list) {
+    list.push(entry);
+  } else {
+    BUNPO_QUIZ_VARIANTS_MAP.set(entry.bunpoId, [entry]);
+  }
+}
 
 const VERB_BY_ID = new Map<string, VerbEntry>(
   VERBS_LIST.map((v) => [v.vocabId, v]),
@@ -671,67 +678,101 @@ function sanitizeCustomBunpoPattern(pattern: string): string {
     .trim();
 }
 
-function buildBunpoQuestion(
+type BunpoQuestionCandidate =
+  | { kind: 'curated'; target: BunpoItem; curated: BunpoQuizEntry }
+  | { kind: 'custom'; target: BunpoItem };
+
+/**
+ * Expand chapter Bunpou patterns into every curated variant in bunpoQuiz.json,
+ * falling back to 1 custom-item candidate when no curated entries exist.
+ */
+function collectBunpoQuestionCandidates(
+  bunpoPool: BunpoItem[],
+): BunpoQuestionCandidate[] {
+  const candidates: BunpoQuestionCandidate[] = [];
+  const seenBunpoIds = new Set<string>();
+
+  for (const target of bunpoPool) {
+    if (seenBunpoIds.has(target.id)) continue;
+    seenBunpoIds.add(target.id);
+
+    const variants = BUNPO_QUIZ_VARIANTS_MAP.get(target.id);
+    if (variants && variants.length > 0) {
+      for (const curated of variants) {
+        candidates.push({ kind: 'curated', target, curated });
+      }
+    } else {
+      candidates.push({ kind: 'custom', target });
+    }
+  }
+
+  return candidates;
+}
+
+function buildCuratedBunpoQuestion(
+  target: BunpoItem,
+  curated: BunpoQuizEntry,
+): QuizQuestion {
+  const optPrefix = curated.id ?? target.id;
+  const taggedOptions = [
+    { id: `${optPrefix}-opt-0`, spec: curated.correct, isCorrect: true },
+    ...curated.distractors.map((spec, idx) => ({
+      id: `${optPrefix}-opt-${idx + 1}`,
+      spec,
+      isCorrect: false,
+    })),
+  ];
+  const shuffled = shuffleArray(taggedOptions);
+  const correctOpt = shuffled.find((o) => o.isCorrect)!;
+
+  const fullSentenceNoSpace = `${curated.sentenceBefore}${curated.correct.text}${curated.sentenceAfter}`
+    .replace(/\s+/g, '')
+    .trim();
+  const furiBefore = curated.furiganaBefore ?? curated.sentenceBefore;
+  const furiAfter = curated.furiganaAfter ?? curated.sentenceAfter;
+  const furiOpt = curated.correct.furigana ?? curated.correct.text;
+  const fullFuriganaNoSpace = `${furiBefore}${furiOpt}${furiAfter}`
+    .replace(/\s+/g, '')
+    .trim();
+
+  return {
+    id: `q-bunpo-${optPrefix}-${Math.random().toString(36).slice(2, 7)}`,
+    itemId: target.id,
+    itemType: 'bunpo',
+    layout: 'bunpo_cloze',
+    chapter: target.chapter,
+    categoryLabel: 'Bunpou',
+    promptTitle: 'Pilih pola yang tepat:',
+    promptMain: `${curated.sentenceBefore}(   )${curated.sentenceAfter}`,
+    clozeBefore: curated.sentenceBefore,
+    clozeAfter: curated.sentenceAfter,
+    clozeFuriganaBefore: curated.furiganaBefore,
+    clozeFuriganaAfter: curated.furiganaAfter,
+    sentenceMeaning: curated.meaning,
+    optionsAreJapanese: true,
+    audioText: resolveSpeechText(fullFuriganaNoSpace, fullSentenceNoSpace),
+    options: shuffled.map((o) => ({
+      id: o.id,
+      mainText: o.spec.text,
+      subText:
+        o.spec.furigana && o.spec.furigana !== o.spec.text
+          ? o.spec.furigana
+          : undefined,
+    })),
+    correctOptionId: correctOpt.id,
+    hint: curated.hint,
+    explanation: curated.explanation,
+    correctLabel: curated.correct.text,
+    correctReading: curated.correct.furigana,
+    correctMeaning: curated.meaning,
+  };
+}
+
+function buildCustomBunpoQuestion(
   target: BunpoItem,
   chapterPool: BunpoItem[],
   allBunpo: BunpoItem[],
 ): QuizQuestion {
-  const curated = BUNPO_QUIZ_MAP.get(target.id);
-  if (curated) {
-    const taggedOptions = [
-      { id: `${target.id}-opt-0`, spec: curated.correct, isCorrect: true },
-      ...curated.distractors.map((spec, idx) => ({
-        id: `${target.id}-opt-${idx + 1}`,
-        spec,
-        isCorrect: false,
-      })),
-    ];
-    const shuffled = shuffleArray(taggedOptions);
-    const correctOpt = shuffled.find((o) => o.isCorrect)!;
-
-    const fullSentenceNoSpace = `${curated.sentenceBefore}${curated.correct.text}${curated.sentenceAfter}`
-      .replace(/\s+/g, '')
-      .trim();
-    const furiBefore = curated.furiganaBefore ?? curated.sentenceBefore;
-    const furiAfter = curated.furiganaAfter ?? curated.sentenceAfter;
-    const furiOpt = curated.correct.furigana ?? curated.correct.text;
-    const fullFuriganaNoSpace = `${furiBefore}${furiOpt}${furiAfter}`
-      .replace(/\s+/g, '')
-      .trim();
-
-    return {
-      id: `q-bunpo-${target.id}-${Math.random().toString(36).slice(2, 7)}`,
-      itemId: target.id,
-      itemType: 'bunpo',
-      layout: 'bunpo_cloze',
-      chapter: target.chapter,
-      categoryLabel: 'Bunpou',
-      promptTitle: 'Pilih pola yang tepat:',
-      promptMain: `${curated.sentenceBefore}(   )${curated.sentenceAfter}`,
-      clozeBefore: curated.sentenceBefore,
-      clozeAfter: curated.sentenceAfter,
-      clozeFuriganaBefore: curated.furiganaBefore,
-      clozeFuriganaAfter: curated.furiganaAfter,
-      sentenceMeaning: curated.meaning,
-      optionsAreJapanese: true,
-      audioText: resolveSpeechText(fullFuriganaNoSpace, fullSentenceNoSpace),
-      options: shuffled.map((o) => ({
-        id: o.id,
-        mainText: o.spec.text,
-        subText:
-          o.spec.furigana && o.spec.furigana !== o.spec.text
-            ? o.spec.furigana
-            : undefined,
-      })),
-      correctOptionId: correctOpt.id,
-      hint: curated.hint,
-      explanation: curated.explanation,
-      correctLabel: curated.correct.text,
-      correctReading: curated.correct.furigana,
-      correctMeaning: curated.meaning,
-    };
-  }
-
   // Fallback for user-added custom Bunpo items not in bunpoQuiz.json
   const distractors = pickDistinctDistractors(
     target,
@@ -770,6 +811,33 @@ function buildBunpoQuestion(
     correctReading: firstEx?.japanese,
     correctMeaning: target.meaning,
   };
+}
+
+function buildBunpoQuestionFromCandidate(
+  candidate: BunpoQuestionCandidate,
+  chapterPool: BunpoItem[],
+  allBunpo: BunpoItem[],
+): QuizQuestion {
+  if (candidate.kind === 'curated') {
+    return buildCuratedBunpoQuestion(candidate.target, candidate.curated);
+  }
+  return buildCustomBunpoQuestion(candidate.target, chapterPool, allBunpo);
+}
+
+function buildBunpoQuestion(
+  target: BunpoItem,
+  chapterPool: BunpoItem[],
+  allBunpo: BunpoItem[],
+): QuizQuestion {
+  const variants = BUNPO_QUIZ_VARIANTS_MAP.get(target.id);
+  const curated =
+    variants && variants.length > 0
+      ? variants[Math.floor(Math.random() * variants.length)]
+      : undefined;
+  if (curated) {
+    return buildCuratedBunpoQuestion(target, curated);
+  }
+  return buildCustomBunpoQuestion(target, chapterPool, allBunpo);
 }
 
 export function buildQuestionForItem(
@@ -823,7 +891,8 @@ export function getAvailableQuestionPoolSize(
   const kanjiCount = pool.kanji.filter(
     (k) => k.chapter !== undefined && chapterSet.has(k.chapter),
   ).length;
-  const bunpoCount = pool.bunpo.filter((b) => chapterSet.has(b.chapter)).length;
+  const bunpoInChapters = pool.bunpo.filter((b) => chapterSet.has(b.chapter));
+  const bunpoCount = collectBunpoQuestionCandidates(bunpoInChapters).length;
 
   switch (category) {
     case 'vocab_main':
@@ -883,6 +952,7 @@ export function generateQuizQuestions(params: {
     (k) => k.chapter !== undefined && chapterSet.has(k.chapter),
   );
   const bunpoPool = pool.bunpo.filter((b) => chapterSet.has(b.chapter));
+  const bunpoCandidates = collectBunpoQuestionCandidates(bunpoPool);
 
   if (category === 'vocab_main' || category === 'vocab_reference') {
     const candidateVocab = deduplicateVocabByPair(
@@ -900,15 +970,17 @@ export function generateQuizQuestions(params: {
   }
 
   if (category === 'bunpo') {
-    return shuffleArray(bunpoPool)
+    return shuffleArray(bunpoCandidates)
       .slice(0, safeCount)
-      .map((b) => buildBunpoQuestion(b, bunpoPool, pool.bunpo));
+      .map((candidate) =>
+        buildBunpoQuestionFromCandidate(candidate, bunpoPool, pool.bunpo),
+      );
   }
 
   // Stratified mixed mode: balance Vocab (~50%), Kanji (~25%), Bunpou (~25%)
   const dedupVocab = deduplicateVocabByPair(shuffleArray(vocabPool));
   const shuffledKanji = shuffleArray(kanjiPool);
-  const shuffledBunpo = shuffleArray(bunpoPool);
+  const shuffledBunpo = shuffleArray(bunpoCandidates);
 
   let bunpoTake =
     shuffledBunpo.length > 0 && safeCount >= 3
@@ -949,7 +1021,9 @@ export function generateQuizQuestions(params: {
       .map((k) => buildKanjiQuestion(k, kanjiPool, pool.kanji)),
     ...shuffledBunpo
       .slice(0, bunpoTake)
-      .map((b) => buildBunpoQuestion(b, bunpoPool, pool.bunpo)),
+      .map((candidate) =>
+        buildBunpoQuestionFromCandidate(candidate, bunpoPool, pool.bunpo),
+      ),
   ];
 
   return shuffleArray(generated).slice(0, safeCount);
